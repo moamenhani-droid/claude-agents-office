@@ -17,7 +17,7 @@ office page shows every member at his desk, along with what he is reading, editi
 ## Install
 
 ```bash
-git clone https://github.com/<you>/claude-agents-office ~/.claude/skills/agents-office
+git clone https://github.com/moamenhani-droid/claude-agents-office ~/.claude/skills/agents-office
 cd /path/to/your/project
 bash ~/.claude/skills/agents-office/scripts/setup.sh "$PWD"
 ```
