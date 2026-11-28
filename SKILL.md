@@ -1,20 +1,22 @@
 ---
 name: agents-office
-description: Run a project's coding work as a visible team of AI agents inside a 3D "virtual office". Use when the user wants to manage work through named agent employees (architect, builders, tester, judge), hand tasks to specific members, watch each agent's live screen at its desk, chat with an agent or hold a team meeting, or queue work orders from a browser page that the main Claude Code session then picks up and runs as workflows. Triggers include "virtual office", "agents office", "team of agents", "give this task to <member>", "المكتب", "الموظفين", "وزّع المهام على الفريق".
+description: Run a project's coding work as a visible team of AI agents inside a 3D "virtual office". Use when the user wants to manage work through named agent employees (executive manager, planner, builders, tester, judge), hand tasks to specific members, watch each agent's live screen at its desk, chat with an agent or hold a team meeting, or queue work orders from a browser page that the main Claude Code session then picks up and runs as workflows. Triggers include "virtual office", "agents office", "team of agents", "give this task to <member>", "المكتب", "الموظفين", "وزّع المهام على الفريق".
 ---
 
 # Agents Office
 
 A way of working, plus the small app that makes it visible. The main Claude Code session is the
-team lead. It never writes the big changes itself: it hands each piece to a named member, runs them
-as Workflow agents, and the office page (node, no dependencies) shows every member at a desk with
-what he is reading, editing and running, live.
+**Executive Manager** (key `manager`). Every request from the owner goes to him. He never writes the
+big changes himself: the **Planner** (key `architect`) writes the execution plan first, then the
+manager hands each piece to a named member, runs them as Workflow agents, and the office page (node,
+no dependencies) shows every member at a desk with what he is reading, editing and running, live.
+Set `mainSession` in the config so the manager's desk shows the main session's own work.
 
 ```
 owner (browser, office page)            main session (team lead)                 members (workflow agents)
   add / change a task  ── team.json ──>  watcher sees status "new"
                                           accepts, writes the brief      ──>   task:<member>:<order>
-                                          status "working"                      architect -> builders -> tester -> judge
+                                          status "working"                      planner -> builder(s) -> tester -> judge
   sees each desk live  <── transcripts ─  reads the result, verifies     <──   structured report
                                           status "done" + note, tells owner
 ```
@@ -38,7 +40,8 @@ For a one-file fix, do it directly; the office adds nothing.
    It creates `.claude/office/office.config.json` from the template (if missing), adds an
    "Agents Office" entry to `.claude/launch.json`, and git-ignores the office's runtime files.
 3. Edit `.claude/office/office.config.json`: product name, team language, extra rules, the
-   contract path, and the members (up to 5 builders + `architect`, `tester`, `arbiter`).
+   contract path, `mainSession`, and the members (up to 5 builders + `manager`, `architect`,
+   `tester`, `arbiter`).
    See [references/config.md](references/config.md).
 4. Open it: `preview_start` with name "Agents Office" in the desktop app, or
    `node ~/.claude/skills/agents-office/office/server.js "$PWD" 8099` and open http://localhost:8099.
@@ -48,7 +51,8 @@ For a one-file fix, do it directly; the office adds nothing.
 
 | key | role | label(s) it works under |
 |---|---|---|
-| `architect` | Writes the shared contract before anyone builds: data, interfaces, who owns which file. | `architect`, `task:architect:<order>` |
+| `manager` | Executive Manager = the main session. Takes every request, routes it, verifies and reports. | (the main session itself) |
+| `architect` | Planner. First step of every order: writes `.claude/office/PLAN-<orderId>.md` (steps, files, tests, who builds it) and, for multi-area work, the shared contract. | `task:architect:<order>`, `architect` |
 | builders (≤5, your keys) | Each owns a set of files and builds only there, against the contract. | `build:<key>`, `task:<key>:<order>`, `fix:<key>:r<N>` |
 | `tester` | Reads everyone's work, runs tests on staging only, files issues with a severity and an owner. | `tester:r<N>`, `task:tester:<order>` |
 | `arbiter` (judge) | Reads the builders' and tester's reports, rules ready / not ready, sends real fixes back. | `arbiter:r<N>`, `task:arbiter:<order>` |
@@ -81,9 +85,10 @@ a push, or anything outward-facing.** Those still need the user's explicit yes i
 
 ## Running the work
 
-Default chain for one order: builder → tester → judge, with fix rounds while the judge says "not
-ready" (cap at 3 rounds, then report to the owner). For a new feature across several areas:
-architect → builders in parallel → tester → judge → fix rounds. Full scripts, report schemas and
+Default chain for one order: planner → builder → tester → judge, with fix rounds while the judge
+says "not ready" (cap at 3 rounds, then report to the owner). The planner's agent writes the plan to
+`.claude/office/PLAN-<orderId>.md`; the office shows it on the order. For a new feature across several
+areas: planner (plan + contract) → builders in parallel → tester → judge → fix rounds. Full scripts, report schemas and
 the brief template: [references/workflow-patterns.md](references/workflow-patterns.md).
 
 Rules every brief carries (details in [references/rules.md](references/rules.md)):
@@ -122,7 +127,8 @@ decision. Never report a member's claim as fact before checking it.
 
 ## Files
 
-- `office/server.js`, `office/index.html` — the office (Node ≥18, no npm install; three.js from a CDN).
+- `office/server.js`, `office/index.html` — the office (Node ≥18, no npm install; three.js, the
+  Rocketbox people and the Poly Haven furniture load from pinned CDN URLs, see `CREDITS.md`).
 - `office/assets/*.svg` — default logos; override with `logos` in the config.
 - `templates/office.config.example.json` — starting config.
 - `scripts/setup.sh`, `scripts/watch-orders.sh`, `scripts/order-status.sh`.

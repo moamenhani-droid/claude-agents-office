@@ -30,7 +30,7 @@ print("launch entry 'Agents Office' on port", port, "in", path)
 PY
 # runtime files stay out of git
 IGN="$PROJECT/.gitignore"
-for f in team.json chat.jsonl meeting.jsonl meeting-actions.json meeting-minutes.md; do
+for f in team.json chat.jsonl meeting.jsonl meeting-actions.json meeting-minutes.md "PLAN-*.md"; do
   line=".claude/office/$f"
   grep -qxF "$line" "$IGN" 2>/dev/null || echo "$line" >> "$IGN"
 done

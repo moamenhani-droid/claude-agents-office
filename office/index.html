@@ -31,8 +31,9 @@ canvas{display:block;outline:none}
 .tag .st{font-size:11px}
 .bub{max-width:210px;font-size:11.5px;line-height:1.45;padding:7px 10px;border-radius:14px;color:#18181B;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bub b{direction:ltr;unicode-bidi:isolate;font-weight:600;color:#C2410C}
-.talk{pointer-events:auto;cursor:pointer;font-size:12px;font-weight:700;color:#fff;padding:6px 12px;border-radius:999px;background:linear-gradient(180deg,#FB923C,#EA580C);box-shadow:0 8px 20px -8px #EA580C;opacity:0;transform:translateY(6px) scale(.96);transition:all .18s}
-.talk.on{opacity:1;transform:none}
+.talk{pointer-events:auto;cursor:pointer;font-size:12px;font-weight:700;color:#fff;padding:6px 12px;border-radius:999px;background:linear-gradient(180deg,#FB923C,#EA580C);box-shadow:0 8px 20px -8px #EA580C;opacity:0;transition:opacity .2s}
+.talk.on{opacity:1}
+@media (prefers-reduced-motion: reduce){.talk{transition:none}.dock button{transition:none!important}}
 .room-name{font-size:11px;font-weight:600;color:#3F3F46;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px var(--ring)}
 .sheet{position:fixed;top:14px;bottom:14px;left:14px;width:min(440px,calc(100vw - 28px));border-radius:22px;display:flex;flex-direction:column;transform:translateX(calc(-100% - 30px));transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s;z-index:8;overflow:hidden}
 .sheet.open{transform:none}.sheet.wide{width:min(1060px,calc(100vw - 28px))}
@@ -84,6 +85,18 @@ canvas{display:block;outline:none}
 .seg button{display:flex;align-items:center;justify-content:center;gap:6px}
 .sh .x{display:inline-flex;align-items:center;gap:4px}
 .chip .ic{color:#71717A}
+.chip.btn{cursor:pointer;border:0;font:inherit;color:inherit;transition:background .15s}
+.chip.btn:hover,.chip.btn.on{background:#fff;box-shadow:0 0 0 1px #F97316}
+#wpop{position:fixed;z-index:80;width:290px;max-height:60vh;overflow:auto;padding:6px;border-radius:14px;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--ring),0 14px 34px rgba(0,0,0,.16);display:none;direction:rtl}
+#wpop .hd{font-size:11.5px;color:#71717A;padding:6px 8px 4px}
+#wpop .row{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;cursor:pointer;border:0;background:none;width:100%;text-align:right;font:inherit;color:inherit}
+#wpop .row:hover{background:#F4F4F5}
+#wpop .av{width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+#wpop .tx{min-width:0;flex:1}
+#wpop .t{font-size:13px;font-weight:600}#wpop .t span{font-weight:400;color:#71717A;font-size:12px}
+#wpop .s{font-size:11.5px;color:#71717A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wpop .go{color:#A1A1AA;flex:none}
+#wpop .empty{padding:12px 8px;font-size:12.5px;color:#71717A}
 .msg .hd .ic{color:#71717A}
 .li-ic{display:inline-flex;vertical-align:-.2em;margin-inline-end:4px}
 .act .ic{color:#858585}
@@ -115,13 +128,15 @@ body.nocards .dcard{display:none}
 .mg .btns button.pri{background:linear-gradient(180deg,#FB923C,#EA580C);color:#fff;box-shadow:none}
 .mg form{margin-top:8px;display:flex;flex-direction:column;gap:6px}
 .mg label{font-size:11.5px;color:var(--muted)}
-.mg input,.mg textarea{font:inherit;font-size:13px;border:0;border-radius:10px;padding:7px 9px;background:#FAFAFA;box-shadow:0 0 0 1px var(--ring);resize:vertical}
+.mg input,.mg textarea,.mg select{font:inherit;font-size:13px;border:0;border-radius:10px;padding:7px 9px;background:#FAFAFA;box-shadow:0 0 0 1px var(--ring);resize:vertical}
 .mg textarea{min-height:56px}
 .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#F4F4F5;color:#52525B;white-space:nowrap}
 .badge.new{background:#FEF3C7;color:#92400E}.badge.accepted,.badge.working{background:#FFEDD5;color:#9A3412}.badge.done{background:#DCFCE7;color:#166534}.badge.declined{background:#FEE2E2;color:#991B1B}
 .mg .row{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:7px 10px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--ring);margin-bottom:6px}
 .mg .row .grow{flex:1;min-width:0}.mg .row .sub{color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mg .intro{font-size:12.5px;color:var(--muted);background:#FFF7ED;border-radius:12px;padding:8px 10px}
+.avload{position:fixed;left:16px;bottom:18px;z-index:5;display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 12px 10px;border-radius:12px;transition:opacity .5s;overflow:hidden}
+.avload i{position:absolute;left:0;bottom:0;height:2px;width:var(--p);background:#F97316;transition:width .4s}.avload.gone{opacity:0;pointer-events:none}.avload:empty{display:none}
 .loading{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted);z-index:1}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -131,10 +146,11 @@ body.nocards .dcard{display:none}
 <div id="app"></div>
 <header class="top glass">
   <div class="logo"><img src="/logo.svg" alt=""></div>
-  <div><h1 id="offTitle">مكتب الفريق</h1><div class="sub">WASD أو الأسهم للمشي · اسحب لتدوير الكاميرا · E للتحدث · غرفة الاجتماعات لاجتماع الفريق كله</div></div>
+  <div><h1 id="offTitle">مكتب الفريق</h1></div>
   <div class="chips" id="chips"></div>
 </header>
 <div class="hint glass" id="hint">أنت في الممر</div>
+<div class="avload glass" id="avload"></div>
 <nav class="dock glass" id="dock">
   <button data-tip="البريد الداخلي" onclick="openMail()" data-ic="mail" data-s="20"></button>
   <button data-tip="العقد المشترك" onclick="showContract()" data-ic="file" data-s="20"></button>
@@ -161,6 +177,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
 
 const ICONS={
  mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
@@ -204,150 +228,365 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---------------- layout (plan units) ----------------
 const W=308, TOP={y0:30,y1:410}, BOT={y0:540,y1:970}, COR={x0:30,y0:410,x1:1570,y1:540}, DOOR_W=90;
 const roomX=i=>30+i*W;
-// Desk slots: up to 5 builders in the top row, then architect / tester / arbiter in the bottom row.
-// Names, titles and builder keys come from team.json through GET /team.
+// Desks: up to 5 builders in the top row; the Planner, tester and judge in the bottom row, the Executive Manager in the
+// bottom-right office (slot 3 of the bottom row is the meeting room). Names, titles and builder keys come from GET /team.
 const LOOKS=[
  {shirt:0x0F766E,hair:0x111827,skin:0xC68863,tint:0xDCE7F0},{shirt:0x7C3AED,hair:0x5B3A1E,skin:0xF1C6A4,tint:0xEDE3F3},
  {shirt:0xB45309,hair:0x1F2937,skin:0xD9A07A,tint:0xF2E8DA},{shirt:0xB91C1C,hair:0x3B2314,skin:0xEFC09A,tint:0xF5E2EA},
  {shirt:0x2563EB,hair:0x4B2E1A,skin:0xCF9670,tint:0xE0E7F5},{shirt:0x1E3A8A,hair:0x2B1B12,skin:0xE0AC82,tint:0xD5DAE3},
- {shirt:0x16A34A,hair:0x2A1A10,skin:0xE8B58E,tint:0xE3EEE6},{shirt:0x374151,hair:0x9CA3AF,skin:0xD4A17C,tint:0xE9DFD6}];
-const CORE=['architect','tester','arbiter'];
+ {shirt:0x16A34A,hair:0x2A1A10,skin:0xE8B58E,tint:0xE3EEE6},{shirt:0x374151,hair:0x9CA3AF,skin:0xD4A17C,tint:0xE9DFD6},
+ {shirt:0x1E293B,hair:0x1F2937,skin:0xD2A07C,tint:0xE7E2D8}];
+const CORE=['architect','tester','arbiter','manager'],CORE_SLOT={architect:0,tester:1,arbiter:2,manager:4};
 let TEAM=null;try{TEAM=await (await fetch('/team',{cache:'no-store'})).json();}catch(e){}
 const CFG=(TEAM&&TEAM.config)||{};
 const MEM=(TEAM&&TEAM.members)||{};
 const BUILDERS=Object.keys(MEM).filter(k=>!CORE.includes(k)).slice(0,5);
-const STAFF=[...BUILDERS.map((k,i)=>({key:k,row:'top',i})),...CORE.map((k,i)=>({key:k,row:'bot',i}))]
+const STAFF=[...BUILDERS.map((k,i)=>({key:k,row:'top',i})),...CORE.map(k=>({key:k,row:'bot',i:CORE_SLOT[k]}))]
  .map((s,j)=>({...LOOKS[j],...s,name:(MEM[s.key]||{}).name||s.key,title:(MEM[s.key]||{}).title||''}));
 const BY=Object.fromEntries(STAFF.map(s=>[s.key,s]));
 if(CFG.title){document.title=CFG.title;const h=document.getElementById('offTitle');if(h)h.textContent=CFG.title;}
 for(const s of STAFF){const x0=roomX(s.i),cx=x0+W/2;s.room=s.row==='top'?{x0,y0:TOP.y0,x1:x0+W,y1:TOP.y1}:{x0,y0:BOT.y0,x1:x0+W,y1:BOT.y1};
  s.desk=s.row==='top'?{x:cx,y:150}:{x:cx,y:720}; s.seat={x:cx,y:s.desk.y+46}; s.door={x:cx,y:s.row==='top'?TOP.y1:BOT.y0};}
-const MEETR={x0:roomX(3),y0:BOT.y0,x1:roomX(3)+W,y1:BOT.y1}, LOUNGER={x0:roomX(4),y0:BOT.y0,x1:1570,y1:BOT.y1};
-const ROOMS=[...STAFF.map(s=>({...s.room,door:s.door,row:s.row,name:'مكتب '+s.name,key:s.key})),{...MEETR,door:{x:MEETR.x0+W/2,y:BOT.y0},row:'bot',name:'غرفة الاجتماعات'},{...LOUNGER,door:{x:LOUNGER.x0+W/2,y:BOT.y0},row:'bot',name:'الاستراحة'}];
-const R=14;
-const WALK=[{x0:COR.x0+R,y0:COR.y0+8,x1:COR.x1-R,y1:COR.y1-8}];
-for(const r of ROOMS){WALK.push({x0:r.x0+10+R,y0:r.y0+10+R,x1:r.x1-10-R,y1:r.y1-10-R});WALK.push({x0:r.door.x-DOOR_W/2+R,y0:r.door.y-26,x1:r.door.x+DOOR_W/2-R,y1:r.door.y+26});}
-const OBST=[];for(const s of STAFF)OBST.push({x0:s.desk.x-60,y0:s.desk.y-28,x1:s.desk.x+60,y1:s.desk.y+18},{x0:s.seat.x-14,y0:s.seat.y-6,x1:s.seat.x+14,y1:s.seat.y+22});
-OBST.push({x0:MEETR.x0+W/2-80,y0:760-40,x1:MEETR.x0+W/2+80,y1:760+40},{x0:MEETR.x0,y0:735,x1:MEETR.x0+24,y1:785});
-const inR=(p,r)=>p.x>=r.x0&&p.x<=r.x1&&p.y>=r.y0&&p.y<=r.y1;
-const free=p=>WALK.some(r=>inR(p,r))&&!OBST.some(o=>inR(p,{x0:o.x0-R,y0:o.y0-R,x1:o.x1+R,y1:o.y1+R}));
+const MEETR={x0:roomX(3),y0:BOT.y0,x1:roomX(3)+W,y1:BOT.y1}, MGR=BY.manager.room;
+const ROOMS=[...STAFF.map(s=>({...s.room,door:s.door,row:s.row,name:'مكتب '+s.name,key:s.key})),{...MEETR,door:{x:MEETR.x0+W/2,y:BOT.y0},row:'bot',name:'غرفة الاجتماعات'}];
+// talk stand-off: beside the desk on the open side, never inside it
+for(const s of STAFF)s.visit=s.key==='manager'?{x:1416,y:662}:{x:s.seat.x+78,y:s.seat.y};
+// meeting room : rectangular boardroom table, the owner's head chair (H) and 10 side chairs; every member has a fixed seat
+const MCX=MEETR.x0+W/2,MCY=770;
+const SEATS={H:{x:1108,y:646,h:0,tuck:{x:1108,y:652},pull:{x:1108,y:632},app:{x:1108,y:610},head:true}};
+for(let r=0;r<5;r++){const y=694+r*38;
+ SEATS['W'+(r+1)]={x:1060,y,h:Math.PI/2,tuck:{x:1066,y},pull:{x:1046,y},app:{x:1024,y}};
+ SEATS['E'+(r+1)]={x:1156,y,h:-Math.PI/2,tuck:{x:1150,y},pull:{x:1170,y},app:{x:1192,y}};}
+const SEAT_OF={manager:'W1',architect:'E1',tester:'E4',arbiter:'W5'};BUILDERS.forEach((k,i)=>SEAT_OF[k]=['W2','E2','W3','E3','W4'][i]);
 const roomOf=p=>ROOMS.find(r=>p.x>r.x0&&p.x<r.x1&&p.y>r.y0+2&&p.y<r.y1);
 const S=1/40; const V=(x,y,h=0)=>new THREE.Vector3((x-800)*S,h,(y-500)*S);
 
+// ---------------- navigation : one collision map for walls, glass and furniture ----------------
+// A 12.5 cm grid of the walkable floor (rooms, corridor, door openings) minus every furniture footprint.
+// A signed distance field gives, for any point, how far the nearest obstacle is and which way is "out":
+// walkers slide along that edge instead of stopping, and A* finds routes around desks and tables.
+// h = how tall the thing is (m) and cm = extra room the camera keeps from it (plan units, for leafy plants): the camera map below
+const OB=[];const obRect=(cx,cy,hw,hh,h=1.6,cm=0)=>OB.push({t:'r',cx,cy,hw,hh,h,cm}),obCirc=(x,y,r,h=1.6,cm=0)=>OB.push({t:'c',x,y,r,h,cm});
+const BODY=12; // body radius in plan units (0.30 m), the same for everyone
+const NAV=(()=>{const C=5,X0=20,Y0=20,NX=312,NY=192,N=NX*NY;
+ const open=new Uint8Array(N),D=new Float32Array(N),K=new Float32Array(N);
+ // DO = D plus the seated staff : the owner's own field. A points at the field in use: NAV.mode(true) for the owner, false for staff.
+ const DO=new Float32Array(N);let A=D,dynKey='';
+ const ix=x=>(x-X0)/C-.5,iy=y=>(y-Y0)/C-.5;
+ function fill(x0,y0,x1,y1,v){const i0=Math.max(0,Math.ceil(ix(x0))),i1=Math.min(NX-1,Math.floor(ix(x1))),j0=Math.max(0,Math.ceil(iy(y0))),j1=Math.min(NY-1,Math.floor(iy(y1)));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)open[j*NX+i]=v;}
+ function fillC(x,y,r){const i0=Math.max(0,Math.ceil(ix(x-r))),i1=Math.min(NX-1,Math.floor(ix(x+r))),j0=Math.max(0,Math.ceil(iy(y-r))),j1=Math.min(NY-1,Math.floor(iy(y+r)));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const cx=X0+(i+.5)*C,cy=Y0+(j+.5)*C;if((cx-x)**2+(cy-y)**2<=r*r)open[j*NX+i]=0;}}
+ // exact Euclidean distance transform (Felzenszwalb & Huttenlocher), squared, in cells
+ function edt(src,want){const INF=1e20,f=new Float64Array(Math.max(NX,NY)),d=new Float64Array(Math.max(NX,NY)),v=new Int32Array(Math.max(NX,NY)),z=new Float64Array(Math.max(NX,NY)+1),out=new Float64Array(N);
+  const tr=n=>{let k=0;v[0]=0;z[0]=-INF;z[1]=INF;
+   for(let q=1;q<n;q++){let s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]);
+    while(s<=z[k]){k--;s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]);}
+    k++;v[k]=q;z[k]=s;z[k+1]=INF;}
+   k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;d[q]=(q-v[k])**2+f[v[k]];}};
+  for(let i=0;i<N;i++)out[i]=src[i]===want?0:INF;
+  for(let i=0;i<NX;i++){for(let j=0;j<NY;j++)f[j]=out[j*NX+i];tr(NY);for(let j=0;j<NY;j++)out[j*NX+i]=d[j];}
+  for(let j=0;j<NY;j++){for(let i=0;i<NX;i++)f[i]=out[j*NX+i];tr(NX);for(let i=0;i<NX;i++)out[j*NX+i]=d[i];}
+  return out;}
+ function build(){open.fill(0);
+  for(const r of ROOMS)fill(r.x0+4,r.y0+4,r.x1-4,r.y1-4,1);
+  fill(COR.x0+4,COR.y0+4,COR.x1-4,COR.y1-4,1);
+  for(const r of ROOMS)fill(r.door.x-DOOR_W/2,r.door.y-8,r.door.x+DOOR_W/2,r.door.y+8,1);
+  for(const o of OB)if(o.t==='r')fill(o.cx-o.hw,o.cy-o.hh,o.cx+o.hw,o.cy+o.hh,0);else fillC(o.x,o.y,o.r);
+  buildCam();
+  const dOut=edt(open,0),dIn=edt(open,1);
+  for(let i=0;i<N;i++){D[i]=open[i]?Math.sqrt(dOut[i])*C-C/2:-(Math.sqrt(dIn[i])*C-C/2);K[i]=1+2*Math.max(0,(30-D[i])/30);}DO.set(D);dynKey='';}
+ // seated men are fixed circles for the owner: an obstacle of radius BODY, so the owner's centre stays 2*BODY (0.6 m) from theirs
+ function setDyn(list){const key=list.map(c=>c.x.toFixed(1)+','+c.y.toFixed(1)).join(';');if(key===dynKey)return;dynKey=key;DO.set(D);
+  for(const c of list){const R=c.r+40,i0=Math.max(0,Math.ceil(ix(c.x-R))),i1=Math.min(NX-1,Math.floor(ix(c.x+R))),j0=Math.max(0,Math.ceil(iy(c.y-R))),j1=Math.min(NY-1,Math.floor(iy(c.y+R)));
+   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*NX+i,d=Math.hypot(X0+(i+.5)*C-c.x,Y0+(j+.5)*C-c.y)-c.r;if(d<DO[k])DO[k]=d;}}}
+ function mode(owner){A=owner?DO:D;}
+ // bilinear sample of the signed distance (plan units); outside the grid counts as deep inside a wall
+ function dist(x,y){const fx=ix(x),fy=iy(y);if(fx<0||fy<0||fx>=NX-1||fy>=NY-1)return -50;const i=Math.floor(fx),j=Math.floor(fy),a=fx-i,b=fy-j,k=j*NX+i;
+  return (A[k]*(1-a)+A[k+1]*a)*(1-b)+(A[k+NX]*(1-a)+A[k+NX+1]*a)*b;}
+ function grad(x,y){const h=2.5;const gx=dist(x+h,y)-dist(x-h,y),gy=dist(x,y+h)-dist(x,y-h),l=Math.hypot(gx,gy);return l<1e-6?null:{x:gx/l,y:gy/l};}
+ const ok=(x,y,r=BODY)=>dist(x,y)>=r;
+ function los(a,b,r=BODY){const L=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(L/2.5));for(let k=0;k<=n;k++){const t=k/n;if(dist(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)<r)return false;}return true;}
+ const cell=(x,y)=>{const i=Math.max(0,Math.min(NX-1,Math.round(ix(x)))),j=Math.max(0,Math.min(NY-1,Math.round(iy(y))));return j*NX+i;};
+ const ctr=c=>({x:X0+(c%NX+.5)*C,y:Y0+(Math.floor(c/NX)+.5)*C});
+ // nearest cell a body fits in, searched outward; "prefer" breaks ties toward a point (the walker's side of a desk)
+ function snap(x,y,prefer){const c0=cell(x,y);if(A[c0]>=BODY&&ok(x,y))return{x,y,c:c0};
+  const seen=new Uint8Array(N),q=[c0];seen[c0]=1;let found=null,stopAt=1e9;const cand=[];
+  for(let h=0;h<q.length&&h<60000;h++){const c=q[h],p=ctr(c),dd=Math.hypot(p.x-x,p.y-y);if(dd>stopAt)break;
+   if(A[c]>=BODY+1){cand.push({c,p,dd});if(!found){found=c;stopAt=dd+20;}}
+   const i=c%NX,j=(c-i)/NX;for(const [di,dj] of[[1,0],[-1,0],[0,1],[0,-1]]){const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=NX||nj>=NY)continue;const n=nj*NX+ni;if(!seen[n]){seen[n]=1;q.push(n);}}}
+  if(!cand.length)return null;let best=cand[0],bs=1e9;for(const k of cand){const sc=k.dd+(prefer?.35*Math.hypot(k.p.x-prefer.x,k.p.y-prefer.y):0);if(sc<bs){bs=sc;best=k;}}
+  return{x:best.p.x,y:best.p.y,c:best.c};}
+ // A*: 8-connected, octile heuristic, diagonal only when both sides are clear, extra cost near obstacles (walk the middle of aisles)
+ const G=new Float32Array(N),FROM=new Int32Array(N),CLOSED=new Uint8Array(N),HP=new Int32Array(N*4),HF=new Float32Array(N*4);let stamp=null;
+ function astar(s,g,block){G.fill(Infinity);CLOSED.fill(0);FROM.fill(-1);let n=0;
+  const push=(c,f)=>{let i=n++;HP[i]=c;HF[i]=f;while(i>0){const p=(i-1)>>1;if(HF[p]<=HF[i])break;[HP[p],HP[i]]=[HP[i],HP[p]];[HF[p],HF[i]]=[HF[i],HF[p]];i=p;}};
+  const pop=()=>{const c=HP[0];n--;HP[0]=HP[n];HF[0]=HF[n];let i=0;while(true){const l=2*i+1,r=l+1;let m=i;if(l<n&&HF[l]<HF[m])m=l;if(r<n&&HF[r]<HF[m])m=r;if(m===i)break;[HP[m],HP[i]]=[HP[i],HP[m]];[HF[m],HF[i]]=[HF[i],HF[m]];i=m;}return c;};
+  const gi=g%NX,gj=(g-gi)/NX,h=c=>{const dx=Math.abs(c%NX-gi),dy=Math.abs((c-c%NX)/NX-gj);return (dx+dy+(Math.SQRT2-2)*Math.min(dx,dy))*C;};
+  const walk=c=>A[c]>=BODY&&!(block&&block[c]);
+  G[s]=0;push(s,h(s));let iter=0;
+  while(n>0&&iter++<N){const c=pop();if(CLOSED[c])continue;CLOSED[c]=1;if(c===g)break;
+   const i=c%NX,j=(c-i)/NX;
+   for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=NX||nj>=NY)continue;const m=nj*NX+ni;if(CLOSED[m]||!walk(m))continue;
+    if(di&&dj&&(!walk(j*NX+ni)||!walk(nj*NX+i)))continue;
+    const cost=G[c]+(di&&dj?Math.SQRT2:1)*C*(K[c]+K[m])/2;if(cost<G[m]){G[m]=cost;FROM[m]=c;push(m,cost+h(m));}}}
+  if(!CLOSED[g])return null;const out=[];for(let c=g;c!==-1;c=FROM[c])out.push(c);return out.reverse();}
+ // route between two points: snapped ends, A*, then string-pulled with a line-of-sight test (keeps ~0.45 m from things when there is room)
+ function path(a,b,{prefer,block}={}){const t0=performance.now();
+  const s=snap(a.x,a.y),g=snap(b.x,b.y,prefer||a);if(!s||!g)return null;
+  const cells=astar(s.c,g.c,block);if(!cells)return null;
+  const pts=[{x:a.x,y:a.y},...cells.slice(1,-1).map(ctr),{x:g.x,y:g.y}];
+  const out=[pts[0]];let anchor=pts[0];
+  for(let i=1;i<pts.length-1;i++){const th=Math.min(BODY+6,dist(anchor.x,anchor.y),dist(pts[i+1].x,pts[i+1].y))-.5;if(!los(anchor,pts[i+1],th)){out.push(pts[i]);anchor=pts[i];}}
+  out.push(pts[pts.length-1]);let len=0;for(let i=1;i<out.length;i++)len+=Math.hypot(out[i].x-out[i-1].x,out[i].y-out[i-1].y);
+  NAV.lastMs=performance.now()-t0;return{pts:out,len,goal:g};}
+ // camera map (owner: "a planter filled the whole screen"): the height of whatever stands on each cell.
+ // TOPF = furniture, plants and fittings only (what can block the view of the owner); TOPC = TOPF plus the glass
+ // partitions, spread out by 0.65 m, so a camera above TOPC + 0.6 m is at least 0.6 m from every object.
+ const TOPF=new Float32Array(N),TOPC=new Float32Array(N),CAMR=Math.ceil(26/C);
+ function topBox(x0,y0,x1,y1,h){const i0=Math.max(0,Math.ceil(ix(x0))),i1=Math.min(NX-1,Math.floor(ix(x1))),j0=Math.max(0,Math.ceil(iy(y0))),j1=Math.min(NY-1,Math.floor(iy(y1)));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*NX+i;if(TOPF[k]<h)TOPF[k]=h;}}
+ function topCirc(x,y,r,h){const i0=Math.max(0,Math.ceil(ix(x-r))),i1=Math.min(NX-1,Math.floor(ix(x+r))),j0=Math.max(0,Math.ceil(iy(y-r))),j1=Math.min(NY-1,Math.floor(iy(y+r)));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const cx=X0+(i+.5)*C,cy=Y0+(j+.5)*C,k=j*NX+i;if((cx-x)**2+(cy-y)**2<=r*r&&TOPF[k]<h)TOPF[k]=h;}}
+ function buildCam(){TOPF.fill(0);
+  for(const o of OB)if(o.t==='r')topBox(o.cx-o.hw-o.cm,o.cy-o.hh-o.cm,o.cx+o.hw+o.cm,o.cy+o.hh+o.cm,o.h);else topCirc(o.x,o.y,o.r+o.cm,o.h);
+  const T=new Float32Array(N);
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,x=X0+(i+.5)*C,y=Y0+(j+.5)*C;
+   // glass partitions (2.3 m): blocked cells away from the outer walls (the camera box already keeps 0.6 m from those)
+   const glass=!open[k]&&x>36&&x<1564&&y>36&&y<964?2.35:0;T[k]=Math.max(TOPF[k],glass);}
+  // separable max filter: rows, then columns
+  const R=new Float32Array(N);
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){let m=0;for(let d=-CAMR;d<=CAMR;d++){const ii=i+d;if(ii<0||ii>=NX)continue;const v=T[j*NX+ii];if(v>m)m=v;}R[j*NX+i]=m;}
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){let m=0;for(let d=-CAMR;d<=CAMR;d++){const jj=j+d;if(jj<0||jj>=NY)continue;const v=R[jj*NX+i];if(v>m)m=v;}TOPC[j*NX+i]=m;}}
+ const camIdx=(x,y)=>{const i=Math.round(ix(x)),j=Math.round(iy(y));return i<0||j<0||i>=NX||j>=NY?-1:j*NX+i;};
+ const camTop=(x,y)=>{const k=camIdx(x,y);return k<0?0:TOPC[k];},furnTop=(x,y)=>{const k=camIdx(x,y);return k<0?0:TOPF[k];};
+ return{build,dist,grad,ok,los,snap,path,cell,ctr,camTop,furnTop,setDyn,mode,NX,NY,C,X0,Y0,D,lastMs:0};})();
+// run fn with the owner's field (static world + seated staff), then go back to the staff field
+const asOwner=fn=>{NAV.mode(true);try{return fn();}finally{NAV.mode(false);}};
+// collide-and-slide: push a body out of anything it overlaps along the distance-field normal and keep only the tangential part of its velocity
+function slideOut(p,v,r=BODY){for(let k=0;k<3;k++){const d=NAV.dist(p.x,p.y);if(d>=r)return;const n=NAV.grad(p.x,p.y);if(!n)return;p.x+=n.x*(r-d+.01);p.y+=n.y*(r-d+.01);
+ if(v){const vn=v.x*n.x+v.y*n.y;if(vn<0){v.x-=n.x*vn;v.y-=n.y*vn;}}}}
+
 // ---------------- renderer / scene ----------------
+// Realistic pass : PBR materials, Poly Haven HDRI + textures (CC0), ACES, soft shadows, GTAO,
+// Rocketbox rigged men (MIT). Every asset loads at runtime from a pinned CDN and falls back to the old look.
 const app=document.getElementById('app');
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05; renderer.outputColorSpace=THREE.SRGBColorSpace;
+const QS=new URLSearchParams(location.search);
+// 2 = ambient occlusion + soft shadows, 1 = no AO, 0 = low (1x pixels, smaller shadow map). Steps down by itself if frames get slow.
+let quality=QS.has('q')?Math.max(0,Math.min(2,Math.round(+QS.get('q'))||0)):2;
+const dprFor=q=>Math.min(devicePixelRatio,q===2?1.75:q===1?1.5:1);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(dprFor(quality)); renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=quality===0?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0; renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.info.autoReset=false;
 app.appendChild(renderer.domElement);
 const labels=new CSS2DRenderer(); labels.setSize(innerWidth,innerHeight); labels.domElement.className='labels'; document.body.appendChild(labels.domElement);
 const scene=new THREE.Scene();
+const BG=0xE4E1DC; scene.background=new THREE.Color(BG); scene.fog=new THREE.Fog(BG,70,170);
+const PH='https://dl.polyhaven.org/file/ph-assets/';
+const HDRI=PH+'HDRIs/hdr/1k/'+(QS.get('hdri')||'small_empty_room_3')+'_1k.hdr';
 const pmrem=new THREE.PMREMGenerator(renderer); scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.1,200);
+new RGBELoader().load(HDRI,t=>{const e=pmrem.fromEquirectangular(t).texture;t.dispose();scene.environment=e;},undefined,()=>{});
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.1,220);
 const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true; controls.dampingFactor=.08; controls.enablePan=false; controls.minDistance=6; controls.maxDistance=80; controls.maxPolarAngle=1.28; controls.minPolarAngle=.35;
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);labels.setSize(innerWidth,innerHeight);});
+controls.enableDamping=true; controls.dampingFactor=.08; controls.enablePan=false; controls.minDistance=2.5; controls.maxDistance=28; controls.maxPolarAngle=1.2; controls.minPolarAngle=.12; // 1.2: the top edge of the view always looks a little down
+let composer=null,gtao=null;const noAO=[];
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);labels.setSize(innerWidth,innerHeight);if(composer)composer.setSize(innerWidth,innerHeight);});
 
-scene.add(new THREE.HemisphereLight(0xffffff,0xd6cfc4,.75));
-const sun=new THREE.DirectionalLight(0xfff4e6,1.35); sun.position.set(-14,26,12); sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-24,right:24,top:16,bottom:-16,near:1,far:70}); sun.shadow.bias=-.0004; sun.shadow.radius=4; scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xF2F5FA,0xC9B9A4,.3));
+const sun=new THREE.DirectionalLight(0xFFEDD6,2.9); sun.position.set(-13,24,13); sun.castShadow=true;
+const SH=quality===0?1024:2048; sun.shadow.mapSize.set(SH,SH); Object.assign(sun.shadow.camera,{left:-23,right:23,top:15,bottom:-15,near:1,far:70});
+sun.shadow.bias=-.0002; sun.shadow.normalBias=.025; sun.shadow.radius=3; scene.add(sun);
+{const fill=new THREE.DirectionalLight(0xDCEAFF,.5);fill.position.set(8,14,-22);scene.add(fill);} // daylight from the north windows
 
-const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.75,metalness:0,...o});
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.75,metalness:0,envMapIntensity:.7,...o});
 const mesh=(g,m,{x=0,y=0,z=0,cast=true,recv=true}={})=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=recv;return o;};
 const rbox=(w,h,d,r=.04)=>new RoundedBoxGeometry(w,h,d,3,r);
+const _mc={};const MC=(c,o={})=>_mc[c+JSON.stringify(o)]||(_mc[c+JSON.stringify(o)]=M(c,o)); // shared, never mutated
+// Poly Haven PBR sets. A material starts as a plain colour and gains its maps once they arrive, so nothing renders black while loading or if the CDN is down.
+const texL=new THREE.TextureLoader(); const ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy()); const texP={};
+function phTex(id,kind,srgb){const url=`${PH}Textures/jpg/1k/${id}/${id}_${kind}_1k.jpg`;
+ return texP[url]||(texP[url]=new Promise((res,rej)=>texL.load(url,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANISO;if(srgb)t.colorSpace=THREE.SRGBColorSpace;res(t);},undefined,rej)));}
+function pbr(id,{color=0xffffff,base,rough=1,nScale=1,...o}={}){const m=M(base??color,{roughness:rough,...o});
+ Promise.all([phTex(id,'diff',true),phTex(id,'rough'),phTex(id,'nor_gl')]).then(([d,r,n])=>{m.map=d;m.roughnessMap=r;m.normalMap=n;m.normalScale.set(nScale,nScale);m.color.set(color);m.needsUpdate=true;}).catch(()=>{});return m;}
+const uvScale=(g,su,sv)=>{const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*su,uv.getY(i)*sv);return g;};
+// a flat textured slab (floors, rugs) with world-scaled UVs: one texture tile every `tile` metres
+const slab=(w,d,mat,tile,{x=0,y=0,z=0,h=0}={})=>{const g=h?uvScale(new THREE.BoxGeometry(w,h,d),w/tile,d/tile):uvScale(new THREE.PlaneGeometry(w,d),w/tile,d/tile).rotateX(-Math.PI/2);return mesh(g,mat,{x,y,z,cast:false});};
 
 // ---------------- building ----------------
-const building=new THREE.Group(); scene.add(building);
-building.add(mesh(rbox(40.6,.4,25.6,.12),M(0xD4D4D8),{y:-.21}));
-const oak=M(0xE9D8BF,{roughness:.62}), corridorMat=M(0xEDE6DA,{roughness:.6});
-const floor=(r,mat)=>{const w=(r.x1-r.x0)*S,d=(r.y1-r.y0)*S,c=V((r.x0+r.x1)/2,(r.y0+r.y1)/2);const f=mesh(new THREE.BoxGeometry(w,.02,d),mat,{x:c.x,y:0,z:c.z,cast:false});building.add(f);return f;};
-const floorMeshes=[floor(COR,corridorMat)];
-for(const s of STAFF)floorMeshes.push(floor(s.room,M(s.tint,{roughness:.7})));
-floorMeshes.push(floor(MEETR,M(0xF4F4F5,{roughness:.4})),floor(LOUNGER,oak));
-{const c=V(800,475);building.add(mesh(rbox(36,.02,1.25,.01),M(0xFB923C,{roughness:.9}),{x:c.x,y:.02,z:c.z,cast:false}));}
-const wallMat=M(0xFAFAFA,{roughness:.9}), glassMat=new THREE.MeshPhysicalMaterial({color:0xDDEFF7,roughness:.05,metalness:0,transparent:true,opacity:.22}), frameMat=M(0x3F3F46,{roughness:.4,metalness:.4});
-function wall(x1,y1,x2,y2,kind){
+const building=new THREE.Group(); scene.add(building); // static: merged into a few draw calls after it is built
+const live=new THREE.Group(); scene.add(live);          // things that change, are clicked, or arrive later
+building.add(mesh(rbox(40.6,.4,25.6,.06),M(0xBEB9B2,{roughness:.92}),{y:-.21}));
+const outsideGround=mesh(new THREE.PlaneGeometry(400,400),M(0xD6D2CB,{roughness:1}),{y:-.41,cast:false});outsideGround.rotation.x=-Math.PI/2;live.add(outsideGround);
+const woodFloor=pbr('laminate_floor_02',{base:0xB59877,rough:1}), corridorMat=pbr('concrete_floor_worn_001',{base:0xC9C4BC,color:0xF1EEE9,rough:.62,nScale:.5}), parquet=pbr('herringbone_parquet',{base:0xA98663,rough:1});
+const oak=woodFloor;
+const floor=(r,mat,tile=2.6)=>{const w=(r.x1-r.x0)*S,d=(r.y1-r.y0)*S,c=V((r.x0+r.x1)/2,(r.y0+r.y1)/2);const f=slab(w,d,mat,tile,{x:c.x,y:.004,z:c.z});f.userData.floor=true;live.add(f);return f;};
+const floorMeshes=[floor(COR,corridorMat,3.2)];
+for(const s of STAFF)floorMeshes.push(floor(s.room,woodFloor));
+floorMeshes.push(floor(MEETR,parquet,2.2));
+const wool=(c,base=c)=>pbr('poly_wool_herringbone',{base,color:c,rough:1,nScale:.5});
+// corridor runner with an orange inlay
+{const c=V(800,475);building.add(slab(36,1.25,wool(0x5B5B62,0x4A4A50),1.4,{x:c.x,y:.012,z:c.z,h:.012}));
+ for(const dz of[-.66,.66])building.add(mesh(new THREE.BoxGeometry(36,.014,.03),M(0xF97316,{roughness:.55}),{x:c.x,y:.013,z:c.z+dz,cast:false}));}
+
+const plaster=M(0xF3F1EC,{roughness:.93}), sillMat=M(0xFAFAF7,{roughness:.5}), aluDark=M(0x2D2F34,{roughness:.36,metalness:.75}), aluLight=M(0xC9CCD1,{roughness:.28,metalness:.9});
+const skyTex=(()=>{const c=document.createElement('canvas');c.width=8;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
+ g.addColorStop(0,'#A9CBE8');g.addColorStop(.5,'#DCEAF5');g.addColorStop(.8,'#F3F2EC');g.addColorStop(1,'#E9E4DA');x.fillStyle=g;x.fillRect(0,0,8,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+const windowGlass=new THREE.MeshStandardMaterial({color:0xffffff,map:skyTex,emissive:0xffffff,emissiveMap:skyTex,emissiveIntensity:.75,roughness:.05,metalness:0,envMapIntensity:1.3});
+// Outer walls: full height with daylight windows; the walls between you and the camera drop to sill height (cut-away), so the view is never blocked.
+const OUTER=[];
+function outerWall(x1,y1,x2,y2,n,wins=[]){
+ const a=V(x1,y1),b=V(x2,y2),len=a.distanceTo(b),mid=a.clone().add(b).multiplyScalar(.5),ang=Math.atan2(b.z-a.z,b.x-a.x),horiz=y1===y2,pm=horiz?(x1+x2)/2:(y1+y2)/2;
+ const full=new THREE.Group(),low=new THREE.Group();for(const g of[full,low]){g.position.copy(mid);g.rotation.y=-ang;live.add(g);}
+ const lz=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),-ang),inS=-(lz.x*n.x+lz.z*n.z)>0?1:-1;
+ const H=2.9,T=.2,SILL=.72,HEAD=2.5;
+ low.add(mesh(new THREE.BoxGeometry(len+T,.9,T),plaster,{y:.45}));low.add(mesh(new THREE.BoxGeometry(len+T,.03,T+.03),sillMat,{y:.915}));
+ const pier=(u0,u1)=>{if(u1-u0<.01)return;full.add(mesh(new THREE.BoxGeometry(u1-u0,H,T),plaster,{x:(u0+u1)/2,y:H/2}));};
+ let cur=-len/2-T/2;
+ for(const [f,t] of wins){const u0=(f-pm)*S,u1=(t-pm)*S,w=u1-u0,cx=(u0+u1)/2;pier(cur,u0);cur=u1;
+  full.add(mesh(new THREE.BoxGeometry(w,SILL,T),plaster,{x:cx,y:SILL/2}));full.add(mesh(new THREE.BoxGeometry(w,H-HEAD,T),plaster,{x:cx,y:(HEAD+H)/2}));
+  full.add(mesh(new THREE.BoxGeometry(w+.08,.03,.24),sillMat,{x:cx,y:SILL+.015,z:inS*.1}));
+  const gl=mesh(new THREE.BoxGeometry(w,HEAD-SILL,.02),windowGlass,{x:cx,y:(SILL+HEAD)/2,cast:false});full.add(gl);
+  const fr=(fw,fh,fx,fy)=>full.add(mesh(new THREE.BoxGeometry(fw,fh,.07),aluDark,{x:fx,y:fy,z:inS*.02}));
+  fr(w,.05,cx,SILL+.025);fr(w,.05,cx,HEAD-.025);fr(w,.035,cx,2.05);
+  const k=Math.max(1,Math.round(w/1.5));for(let i=0;i<=k;i++)fr(i===0||i===k?.05:.035,HEAD-SILL,u0+w*i/k+(i===0?.025:i===k?-.025:0),(SILL+HEAD)/2);}
+ pier(cur,len/2+T/2);
+ const w={full,low,mid,n,extra:[],out:null};OUTER.push(w);return w;}
+const winRow=(row,i)=>{const x0=roomX(i);if(row==='bot'&&i===0)return[x0+40,x0+200];if(row==='bot'&&i===1)return[x0+90,x0+W-50];return[x0+60,x0+W-60];};
+const WN=outerWall(20,20,1580,20,{x:0,z:-1},[0,1,2,3,4].map(i=>winRow('top',i)));
+const WS=outerWall(20,980,1580,980,{x:0,z:1},[0,1,2,4].map(i=>winRow('bot',i)));
+const WW=outerWall(20,20,20,980,{x:-1,z:0},[[70,370],[600,930]]);
+const WE=outerWall(1580,20,1580,980,{x:1,z:0},[[70,370],[690,930]]);
+// interior glass partitions: clear glass, slim aluminium posts every ~1.5 m, a light frosted band at eye level
+const glassMat=new THREE.MeshStandardMaterial({color:0xEEF6F8,roughness:.04,metalness:0,transparent:true,opacity:.13,envMapIntensity:1.7,depthWrite:false});
+const frostMat=new THREE.MeshStandardMaterial({color:0xFFFFFF,roughness:.55,transparent:true,opacity:.2,depthWrite:false});
+function wall(x1,y1,x2,y2){
  const a=V(x1,y1),b=V(x2,y2),len=a.distanceTo(b); if(len<.05)return; const mid=a.clone().add(b).multiplyScalar(.5), ang=Math.atan2(b.z-a.z,b.x-a.x);
- const g=new THREE.Group(); g.position.copy(mid); g.rotation.y=-ang; building.add(g);
- if(kind==='outer'){g.add(mesh(new THREE.BoxGeometry(len+.2,1.9,.2),wallMat,{y:.95}));}
- else{g.add(mesh(new THREE.BoxGeometry(len,.12,.1),frameMat,{y:.06}));const gl=mesh(new THREE.BoxGeometry(len,1.6,.04),glassMat,{y:.92,cast:false});gl.userData.glass=true;g.add(gl);g.add(mesh(new THREE.BoxGeometry(len,.05,.08),frameMat,{y:1.74}));}
-}
-wall(20,20,1580,20,'outer'); wall(20,980,1580,980,'outer'); wall(20,20,20,980,'outer'); wall(1580,20,1580,980,'outer');
-for(let i=1;i<5;i++){wall(roomX(i),20,roomX(i),TOP.y1,'glass');wall(roomX(i),BOT.y0,roomX(i),980,'glass');}
-for(const r of ROOMS){const y=r.row==='top'?TOP.y1:BOT.y0;wall(r.x0,y,r.door.x-DOOR_W/2,y,'glass');wall(r.door.x+DOOR_W/2,y,r.x1,y,'glass');}
-for(let i=0;i<5;i++){const c=V(roomX(i)+W/2,20);building.add(mesh(new THREE.BoxGeometry(4.2,.9,.06),new THREE.MeshStandardMaterial({color:0xBFE3F2,roughness:.1,metalness:.2,emissive:0x9BD3EA,emissiveIntensity:.25}),{x:c.x,y:1.15,z:c.z+.11,cast:false}));}
+ const g=new THREE.Group(); g.position.copy(mid); g.rotation.y=-ang; building.add(g); const H=2.3;
+ g.add(mesh(new THREE.BoxGeometry(len,.04,.06),aluLight,{y:.02}));g.add(mesh(new THREE.BoxGeometry(len,.05,.07),aluLight,{y:H-.025}));
+ g.add(mesh(new THREE.BoxGeometry(len,H-.09,.012),glassMat,{y:H/2,cast:false}));g.add(mesh(new THREE.BoxGeometry(len,.09,.014),frostMat,{y:1.12,cast:false}));
+ const k=Math.max(1,Math.round(len/1.5));for(let i=0;i<=k;i++)g.add(mesh(new THREE.BoxGeometry(.035,H,.05),aluLight,{x:-len/2+len*i/k+(i===0?.0175:i===k?-.0175:0),y:H/2}));}
+for(let i=1;i<5;i++){wall(roomX(i),20,roomX(i),TOP.y1);wall(roomX(i),BOT.y0,roomX(i),980);}
+for(const r of ROOMS){const y=r.row==='top'?TOP.y1:BOT.y0;wall(r.x0,y,r.door.x-DOOR_W/2,y);wall(r.door.x+DOOR_W/2,y,r.x1,y);}
 
 // ---------------- furniture ----------------
-const deskTop=M(0xF5F5F4,{roughness:.35}), legMat=M(0x27272A,{roughness:.35,metalness:.6}), screenBezel=M(0x18181B,{roughness:.3,metalness:.3});
-function plant(x,y,s=1){const g=new THREE.Group();g.position.copy(V(x,y));g.add(mesh(new THREE.CylinderGeometry(.2*s,.16*s,.36*s,20),M(0xE7E5E4,{roughness:.5}),{y:.18*s}));
- const leaf=M(0x16A34A,{roughness:.8});for(const [dx,dy,dz,r] of [[0,.62,0,.24],[.14,.52,.08,.17],[-.13,.55,-.06,.18],[.03,.78,.04,.15]])g.add(mesh(new THREE.IcosahedronGeometry(r*s,1),leaf,{x:dx*s,y:dy*s,z:dz*s}));building.add(g);}
-function chair(at,rot=0){const g=new THREE.Group();g.position.copy(at);g.rotation.y=rot;const fab=M(0x27272A,{roughness:.9});
- g.add(mesh(rbox(.5,.08,.48,.04),fab,{y:.46}));g.add(mesh(rbox(.48,.55,.07,.04),fab,{y:.78,z:.24}));g.add(mesh(new THREE.CylinderGeometry(.03,.03,.38,10),legMat,{y:.25}));
- for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const leg=mesh(new THREE.BoxGeometry(.3,.03,.04),legMat,{x:Math.cos(a)*.14,y:.05,z:Math.sin(a)*.14});leg.rotation.y=-a;g.add(leg);}
+const oakTop=pbr('oak_veneer_01',{base:0xC8A47C,rough:.9,nScale:.4}), walnut=pbr('black_walnut_veneer_01',{base:0x5A3E2E,color:0x8C6A52,rough:.8,nScale:.4});
+const deskTop=oakTop, legMat=M(0x232326,{roughness:.4,metalness:.6}), screenBezel=M(0x141416,{roughness:.32,metalness:.4});
+const deskLeg=M(0xEDEDEA,{roughness:.42,metalness:.1}), chrome=M(0xDADDE1,{roughness:.16,metalness:1}), blackPl=M(0x19191B,{roughness:.55}), ceramic=M(0xF7F7F5,{roughness:.22});
+const meshBack=M(0x222326,{roughness:.88}), leather=M(0x6E4630,{roughness:.48}), cognac=M(0x8A4E2A,{roughness:.42}), stitchMat=M(0xF97316,{roughness:.5}), chairFab=wool(0x3C3D42,0x2E2F33);
+const kbdTex=(()=>{const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');x.fillStyle='#BFC2C7';x.fillRect(0,0,512,160);
+ for(let r=0;r<5;r++)for(let k=0;k<14;k++){const w=r===4&&k>3&&k<9?0:32;if(!w&&k!==4)continue;const kw=r===4&&k===4?170:30;x.fillStyle='#F4F4F5';x.beginPath();x.roundRect(10+k*35.5,12+r*29,kw,24,5);x.fill();}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;})();
+const kbdMat=M(0xffffff,{map:kbdTex,roughness:.45,metalness:.2});
+// placeholders that become Poly Haven plants when the models arrive
+const PLANT_SLOTS=[];
+function plant(x,y,s=1,small=false,kind=1){const g=new THREE.Group();if(x&&x.isVector3)g.position.copy(x);else g.position.copy(V(x,y));g.userData.keep=true;
+ const fb=new THREE.Group();g.add(fb);fb.add(mesh(new THREE.CylinderGeometry(.2*s,.16*s,.36*s,20),M(0xE7E5E4,{roughness:.5}),{y:.18*s}));
+ const leaf=M(0x3F7D3A,{roughness:.8});for(const [dx,dy,dz,r] of [[0,.62,0,.24],[.14,.52,.08,.17],[-.13,.55,-.06,.18],[.03,.78,.04,.15]])fb.add(mesh(new THREE.IcosahedronGeometry(r*s,1),leaf,{x:dx*s,y:dy*s,z:dz*s}));
+ (small?live:live).add(g);PLANT_SLOTS.push({g,fb,s,small,kind});return g;}
+function chair(at,rot=0,kind='task',{keep=false,stitch=false}={}){const g=new THREE.Group();g.position.copy(at);g.rotation.y=rot;if(keep)g.userData.keep=true;
+ const exec=kind==='exec',up=exec?cognac:kind==='meet'?leather:chairFab;
+ g.add(mesh(rbox(exec?.56:.5,.075,exec?.52:.48,.03),up,{y:.47}));g.add(mesh(rbox(.44,.03,.4,.01),blackPl,{y:.42}));
+ const back=new THREE.Group();back.position.set(0,.5,exec?.27:.25);back.rotation.x=-.1;g.add(back);
+ if(exec){back.add(mesh(rbox(.54,.8,.08,.05),cognac,{y:.46}));back.add(mesh(rbox(.36,.16,.09,.05),cognac,{y:.95}));back.add(mesh(new THREE.BoxGeometry(.06,.22,.03),blackPl,{y:.04,z:.03}));
+  if(stitch)for(const sx of[-1,1])back.add(mesh(new THREE.BoxGeometry(.012,.74,.012),stitchMat,{x:sx*.26,y:.46,z:-.042,cast:false}));}
+ else{back.add(mesh(rbox(.47,.58,.055,.04),kind==='meet'?leather:meshBack,{y:.38}));back.add(mesh(new THREE.BoxGeometry(.06,.22,.03),blackPl,{y:.04,z:.03}));}
+ for(const sx of[-1,1]){g.add(mesh(new THREE.BoxGeometry(.03,.19,.03),blackPl,{x:sx*.27,y:.56,z:.06}));g.add(mesh(rbox(.06,.025,.25,.01),blackPl,{x:sx*.27,y:.66,z:.04}));}
+ g.add(mesh(new THREE.CylinderGeometry(.026,.026,.3,14),chrome,{y:.26}));g.add(mesh(new THREE.CylinderGeometry(.045,.05,.08,14),blackPl,{y:.13}));
+ for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const arm=mesh(new THREE.BoxGeometry(.3,.028,.045),chrome,{x:Math.cos(a)*.15,y:.075,z:Math.sin(a)*.15});arm.rotation.y=-a;g.add(arm);
+  g.add(mesh(new THREE.CylinderGeometry(.026,.026,.035,10),blackPl,{x:Math.cos(a)*.29,y:.03,z:Math.sin(a)*.29}));}
  building.add(g);return g;}
 function screenCanvas(){const c=document.createElement('canvas');c.width=640;c.height=400;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return{c,t,ctx:c.getContext('2d'),hash:''};}
+const DESK_FWD=.425; // a seated man sits this far in front of his walk spot, hands on the keyboard
 for(const s of STAFF){
- const g=new THREE.Group();g.position.copy(V(s.desk.x,s.desk.y));building.add(g);
- g.add(mesh(rbox(2.6,.06,1.05,.03),deskTop,{y:.74}));
- for(const [lx,lz] of [[-1.2,-.42],[1.2,-.42],[-1.2,.42],[1.2,.42]])g.add(mesh(new THREE.BoxGeometry(.05,.72,.05),legMat,{x:lx,y:.37,z:lz}));
- const mon=new THREE.Group();mon.position.set(0,.77,-.28);g.add(mon);
- mon.add(mesh(new THREE.BoxGeometry(.26,.015,.18),legMat,{y:.01}));mon.add(mesh(new THREE.BoxGeometry(.04,.36,.04),legMat,{y:.19,z:-.03}));
- mon.add(mesh(rbox(1.16,.72,.04,.02),screenBezel,{y:.62}));
+ const g=new THREE.Group();g.position.copy(V(s.desk.x,s.desk.y));building.add(g);const ex=s.key==='manager';
+ if(ex){ // executive desk: walnut top 3.0 x 1.1 m on two closed walnut pedestals with a modesty panel
+  g.add(mesh(rbox(3.0,.05,1.1,.015),walnut,{y:.745}));for(const lx of[-1.2,1.2])g.add(mesh(rbox(.5,.72,1.0,.01),walnut,{x:lx,y:.36}));
+  g.add(mesh(new THREE.BoxGeometry(1.9,.5,.03),walnut,{y:.45,z:-.45}));g.add(mesh(rbox(.3,.08,.12,.01),aluLight,{x:.72,y:.81,z:-.1}));
+  for(const k of[0,1,2])g.add(mesh(new THREE.BoxGeometry(.02,.1,.08),MC(0x52525B,{roughness:.5}),{x:.64+k*.06,y:.82,z:-.1}));
+ }else{
+ g.add(mesh(rbox(2.6,.035,1.05,.012),oakTop,{y:.7525}));
+ for(const lx of[-1.2,1.2]){for(const lz of[-.44,.44])g.add(mesh(new THREE.BoxGeometry(.05,.735,.05),deskLeg,{x:lx,y:.3675,z:lz}));
+  g.add(mesh(new THREE.BoxGeometry(.05,.03,.93),deskLeg,{x:lx,y:.015}));g.add(mesh(new THREE.BoxGeometry(.05,.04,.93),deskLeg,{x:lx,y:.715}));}
+ g.add(mesh(new THREE.BoxGeometry(2.35,.04,.04),deskLeg,{y:.715,z:-.44}));}
+ obRect(s.desk.x,s.desk.y,ex?62:54,22,.8);obRect(s.desk.x,s.desk.y-12,ex?31:25,5,ex?1.72:1.6);obCirc(s.desk.x-43,s.desk.y-13,4,1.2,4); // top, monitor, desk plant
+ obCirc(s.seat.x,s.seat.y-15,13,ex?1.45:1.15);g.add(mesh(new THREE.BoxGeometry(1.3,.07,.13),MC(0x2A2A2D,{roughness:.6,metalness:.3}),{y:.66,z:-.36}));
+ const mon=new THREE.Group();mon.position.set(0,.77,-.3);g.add(mon);if(ex)mon.scale.set(1.25,1.08,1); // a wide monitor for the manager
+ mon.add(mesh(rbox(.27,.012,.2,.005),aluLight,{y:.006}));const nk=mesh(rbox(.06,.36,.018,.006),aluLight,{y:.18,z:-.06});nk.rotation.x=-.08;mon.add(nk);
+ mon.add(mesh(rbox(.94,.6,.03,.008),screenBezel,{y:.5,z:-.005}));
  s.scr=screenCanvas();
- const sp=mesh(new THREE.PlaneGeometry(1.1,.66),new THREE.MeshBasicMaterial({map:s.scr.t,toneMapped:false}),{y:.62,z:.022,cast:false});sp.userData.screenKey=s.key;mon.add(sp);
- g.add(mesh(rbox(.5,.02,.16,.01),M(0xE4E4E7,{roughness:.4}),{y:.78,z:.12}));g.add(mesh(rbox(.07,.025,.11,.02),M(0xE4E4E7),{x:.4,y:.78,z:.14}));
- g.add(mesh(new THREE.CylinderGeometry(.05,.045,.11,16),M(0xffffff,{roughness:.3}),{x:-.95,y:.83,z:.05}));
- const nb=mesh(rbox(.3,.02,.4,.01),M(s.shirt,{roughness:.6}),{x:.9,y:.78,z:.05});nb.rotation.y=.2;g.add(nb);
- chair(V(s.seat.x,s.seat.y+10),0);
- plant(s.room.x0+30,s.row==='top'?s.room.y0+30:s.room.y1-30,.9);
- const rc=V(s.desk.x,s.desk.y+30);building.add(mesh(rbox(3.6,.015,2.6,.2),M(0xffffff,{roughness:1,transparent:true,opacity:.5}),{x:rc.x,y:.02,z:rc.z,cast:false}));
+ const sp=mesh(new THREE.PlaneGeometry(.92,.575),new THREE.MeshBasicMaterial({map:s.scr.t,toneMapped:false}),{y:.5,z:.0115,cast:false});sp.userData.screenKey=s.key;mon.add(sp);
+ g.add(mesh(rbox(.43,.012,.135,.004),kbdMat,{y:.776,z:.37}));g.add(mesh(rbox(.06,.022,.1,.011),MC(0xE4E4E7,{roughness:.35}),{x:.34,y:.781,z:.38}));
+ g.add(mesh(rbox(.24,.003,.2,.002),MC(0x27272A,{roughness:.9}),{x:.34,y:.7715,z:.36,cast:false}));
+ g.add(mesh(new THREE.CylinderGeometry(.042,.038,.1,20),ceramic,{x:-.85,y:.82,z:.1}));{const h=mesh(new THREE.TorusGeometry(.028,.007,8,16,Math.PI),ceramic,{x:-.8,y:.825,z:.1});h.rotation.z=-Math.PI/2;g.add(h);}
+ const nb=mesh(rbox(.21,.016,.29,.004),M(s.shirt,{roughness:.7}),{x:.82,y:.778,z:.06});nb.rotation.y=.2;g.add(nb);
+ const pen=mesh(new THREE.CylinderGeometry(.005,.005,.14,8),MC(0x18181B,{roughness:.3,metalness:.5}),{x:.97,y:.79,z:.1});pen.rotation.set(Math.PI/2,0,.3);g.add(pen);
+ plant(V(s.desk.x,s.desk.y).add(new THREE.Vector3(-1.08,.77,-.32)),0,.32,true);
+ chair(V(s.seat.x,s.seat.y-15),0,ex?'exec':'task');
+ {const px=s.room.x0+30,py=s.row==='top'?s.room.y0+30:s.room.y1-30;plant(px,py,.9);obCirc(px,py,9,1.15,9);}
+ const rc=V(s.desk.x,s.desk.y+30);building.add(slab(3.6,2.6,wool(new THREE.Color(s.tint).multiplyScalar(.92).getHex(),s.tint),1.1,{x:rc.x,y:.011,z:rc.z,h:.012}));
 }
-{const s=BY.architect,sh=new THREE.Group();sh.position.copy(V(s.room.x0+260,s.room.y1-40));building.add(sh);sh.add(mesh(rbox(1.4,1.6,.35,.03),M(0x78350F,{roughness:.7}),{y:.8}));
- const cols=[0xDC2626,0x2563EB,0x16A34A,0xF59E0B,0x7C3AED];for(let r=0;r<3;r++)for(let i=0;i<9;i++)sh.add(mesh(new THREE.BoxGeometry(.1,.32,.24),M(cols[(i+r)%5]),{x:-.55+i*.135,y:.3+r*.48,z:-.02}));}
-{const s=BY.tester,rack=new THREE.Group();rack.position.copy(V(s.room.x0+40,s.room.y1-60));building.add(rack);rack.add(mesh(rbox(.7,1.9,.7,.03),M(0x18181B,{roughness:.4,metalness:.4}),{y:.95}));
- for(let i=0;i<8;i++){rack.add(mesh(new THREE.BoxGeometry(.6,.14,.02),M(0x27272A),{y:.25+i*.2,z:-.36}));rack.add(mesh(new THREE.SphereGeometry(.02,8,8),new THREE.MeshBasicMaterial({color:i%3?0x22C55E:0xF59E0B}),{x:.22,y:.25+i*.2,z:-.38,cast:false}));}}
-{const s=BY.arbiter,st=new THREE.Group();st.position.copy(V(s.room.x0+260,s.room.y1-40));building.add(st);const gold=M(0xD4A017,{roughness:.3,metalness:.8});
- st.add(mesh(new THREE.CylinderGeometry(.03,.05,.9,12),gold,{y:.45}));st.add(mesh(new THREE.BoxGeometry(.8,.03,.03),gold,{y:.9}));for(const dx of[-.38,.38])st.add(mesh(new THREE.CylinderGeometry(.14,.1,.04,20),gold,{x:dx,y:.62}));}
-const MCX=MEETR.x0+W/2,MCY=760;
+{const s=BY.architect,sh=new THREE.Group();sh.position.copy(V(s.room.x0+260,s.room.y1-40));building.add(sh);obRect(s.room.x0+260,s.room.y1-40,29,8,1.85);
+ for(const dx of[-.7,.7])sh.add(mesh(new THREE.BoxGeometry(.035,1.8,.36),walnut,{x:dx,y:.9}));for(let r=0;r<5;r++)sh.add(mesh(new THREE.BoxGeometry(1.4,.03,.36),walnut,{y:.03+r*.43}));
+ sh.add(mesh(new THREE.BoxGeometry(1.4,1.8,.012),M(0x3B2A20,{roughness:.8}),{y:.9,z:.17}));
+ const cols=[0x7C5E4B,0x4B5563,0xA8A29E,0x1F2937,0xD6D3D1,0x8A5A44,0x57534E,0x9F8B74];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let r=0;r<4;r++){let x=-.64;while(x<.6){const w=.025+rnd()*.035,h=.24+rnd()*.12;if(rnd()<.12){x+=.06;continue;}sh.add(mesh(new THREE.BoxGeometry(w,h,.22+rnd()*.06),MC(cols[Math.floor(rnd()*cols.length)],{roughness:.75}),{x:x+w/2,y:.045+r*.43+h/2,z:-.02}));x+=w+.004;}}}
+const ledG=new THREE.MeshBasicMaterial({color:0x22C55E}),ledA=new THREE.MeshBasicMaterial({color:0xF59E0B});
+{const s=BY.tester,rack=new THREE.Group();rack.position.copy(V(s.room.x0+40,s.room.y1-60));building.add(rack);obRect(s.room.x0+40,s.room.y1-60,15,15,1.95);rack.add(mesh(rbox(.7,1.9,.7,.02),M(0x17171A,{roughness:.4,metalness:.5}),{y:.95}));
+ for(let i=0;i<8;i++){rack.add(mesh(new THREE.BoxGeometry(.6,.14,.02),MC(0x2B2B30,{roughness:.5,metalness:.4}),{y:.25+i*.2,z:-.36}));rack.add(mesh(new THREE.SphereGeometry(.012,8,8),(i%3?ledG:ledA),{x:.24,y:.25+i*.2,z:-.372,cast:false}));}
+ rack.add(mesh(new THREE.BoxGeometry(.66,1.84,.01),glassMat,{y:.95,z:-.36,cast:false}));}
+{const s=BY.arbiter,st=new THREE.Group();st.position.copy(V(s.room.x0+260,s.room.y1-40));building.add(st);obCirc(s.room.x0+260,s.room.y1-40,7,1.05,10);const brass=M(0xB8925A,{roughness:.28,metalness:.9});
+ st.add(mesh(new THREE.CylinderGeometry(.12,.14,.04,24),walnut,{y:.02}));st.add(mesh(new THREE.CylinderGeometry(.02,.03,.9,12),brass,{y:.47}));st.add(mesh(new THREE.BoxGeometry(.8,.02,.02),brass,{y:.9}));
+ for(const dx of[-.38,.38]){st.add(mesh(new THREE.CylinderGeometry(.002,.002,.28,4),brass,{x:dx,y:.76}));st.add(mesh(new THREE.CylinderGeometry(.14,.1,.03,24),brass,{x:dx,y:.62}));}}
 const IMG=n=>{const i=new Image();i.src='/'+n+'.svg';return i;};
 const LOGO=IMG('logo'),MARK=IMG('mark'),LOGOW=IMG('logo-white');
 const imgOk=i=>i.complete&&i.naturalWidth>0;
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
 const initial=s=>s.name.split(' ').slice(-1)[0][0];
 const AR='"IBM Plex Sans Arabic", sans-serif';
-// chairs face the table (the old ones had their backs to it)
-const CHAIR_ORDER=[4,3,5,2,6,1,7,0];
-const chairAng=i=>i/8*Math.PI*2;
-const chairSeat=i=>{const a=chairAng(i);return{x:MCX+Math.cos(a)*72,y:MCY+Math.sin(a)*44};};
-const chairFace=i=>-chairAng(i)-Math.PI/2;
+// boardroom table : 5.0 x 1.4 m walnut top with rounded ends, two pedestal bases and a cable box; the project mark inlaid
+const MCHAIR={};
 {const c=V(MCX,MCY);const t=new THREE.Group();t.position.copy(c);building.add(t);
- const top=mesh(new THREE.CylinderGeometry(1.6,1.6,.06,48),M(0x8B5E3C,{roughness:.45}),{y:.74});top.scale.z=.62;t.add(top);t.add(mesh(new THREE.CylinderGeometry(.12,.3,.72,20),legMat,{y:.36}));
- for(let i=0;i<8;i++){const a=chairAng(i);chair(new THREE.Vector3(c.x+Math.cos(a)*2.05,0,c.z+Math.sin(a)*1.35),Math.PI/2-a);}
- // project mark inlaid in the table
+ const sh=new THREE.Shape(),hw=.7,hl=2.5,rr=.55;sh.moveTo(-hw+rr,-hl);sh.lineTo(hw-rr,-hl);sh.quadraticCurveTo(hw,-hl,hw,-hl+rr);sh.lineTo(hw,hl-rr);sh.quadraticCurveTo(hw,hl,hw-rr,hl);
+ sh.lineTo(-hw+rr,hl);sh.quadraticCurveTo(-hw,hl,-hw,hl-rr);sh.lineTo(-hw,-hl+rr);sh.quadraticCurveTo(-hw,-hl,-hw+rr,-hl);
+ const tg=new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:2,curveSegments:10});tg.rotateX(Math.PI/2);
+ {const uv=tg.attributes.uv,pos=tg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,pos.getX(i)*.6,pos.getZ(i)*.6);}
+ t.add(mesh(tg,walnut,{y:.77}));
+ for(const dz of[-1.35,1.35]){t.add(mesh(rbox(.36,.68,.5,.03),blackPl,{y:.36,z:dz}));t.add(mesh(rbox(.9,.03,.7,.01),blackPl,{y:.015,z:dz}));}
+ t.add(mesh(rbox(.5,.025,.16,.006),aluLight,{y:.778,cast:false}));
+ obRect(MCX,MCY,28,100,.85);
  const mc=document.createElement('canvas');mc.width=mc.height=256;const mt=new THREE.CanvasTexture(mc);mt.colorSpace=THREE.SRGBColorSpace;
- const inlay=mesh(new THREE.PlaneGeometry(.62,.62),new THREE.MeshBasicMaterial({map:mt,transparent:true,toneMapped:false}),{y:.775,cast:false});inlay.rotation.x=-Math.PI/2;t.add(inlay);
- window.__inlay=()=>{const x=mc.getContext('2d');x.clearRect(0,0,256,256);if(imgOk(MARK))x.drawImage(MARK,28,34,200,184);mt.needsUpdate=true;};}
+ const inlay=mesh(new THREE.PlaneGeometry(.62,.62),new THREE.MeshBasicMaterial({map:mt,transparent:true,toneMapped:false}),{y:.7725,z:.45,cast:false});inlay.rotation.x=-Math.PI/2;t.add(inlay);
+ window.__inlay=()=>{const x=mc.getContext('2d');x.clearRect(0,0,256,256);if(imgOk(MARK))x.drawImage(MARK,28,34,200,184);mt.needsUpdate=true;};
+ // brass name card at the head of the table
+ const nc=document.createElement('canvas');nc.width=512;nc.height=128;const nt=new THREE.CanvasTexture(nc);nt.colorSpace=THREE.SRGBColorSpace;nt.anisotropy=8;
+ const card=new THREE.Group();card.position.copy(V(1108,678));card.position.y=.78;live.add(card);card.rotation.x=-.25; // a brass tent leaning back, facing down the table
+ const brassC=M(0xB8925A,{roughness:.3,metalness:.9});card.add(mesh(new THREE.BoxGeometry(.3,.075,.006),brassC,{y:.04}));
+ card.add(mesh(new THREE.PlaneGeometry(.28,.065),new THREE.MeshBasicMaterial({map:nt,transparent:true,toneMapped:false}),{y:.04,z:.0035,cast:false}));
+ window.__namecard=()=>{const x=nc.getContext('2d');x.clearRect(0,0,512,128);x.fillStyle='#2B1D10';x.font='700 64px '+AR;x.textAlign='center';x.direction='rtl';x.fillText('مقعد المدير',256,86);nt.needsUpdate=true;};
+ for(const [k,st] of Object.entries(SEATS)){const g=chair(V(st.tuck.x,st.tuck.y),st.h+Math.PI,st.head?'exec':'meet',{keep:true,stitch:!!st.head});MCHAIR[k]={g,st,cur:{...st.tuck},tw:null};
+  obCirc(st.head?st.x:(st.tuck.x+st.pull.x)/2,st.head?(st.tuck.y+st.pull.y)/2:st.y,st.head?16:18,st.head?1.45:1.15);}}
 // the project board (whiteboard)
 const BW=1040,BH=400;
 const wbCanvas=document.createElement('canvas');wbCanvas.width=BW;wbCanvas.height=BH;const wbTex=new THREE.CanvasTexture(wbCanvas);wbTex.colorSpace=THREE.SRGBColorSpace;wbTex.anisotropy=8;
-{const b=new THREE.Group();b.position.copy(V(MCX,BOT.y1-14));building.add(b);b.add(mesh(rbox(4.2,1.7,.06,.02),M(0xD4D4D8,{metalness:.5,roughness:.3}),{y:1.25}));
- const wbm=mesh(new THREE.PlaneGeometry(4.05,1.55),new THREE.MeshBasicMaterial({map:wbTex,toneMapped:false}),{y:1.25,z:-.035,cast:false});wbm.rotation.y=Math.PI;wbm.userData.whiteboard=true;b.add(wbm);}
+{const b=new THREE.Group();b.position.copy(V(1062,BOT.y1-12));building.add(b);b.add(mesh(rbox(3.1,1.25,.05,.012),aluLight,{y:1.35}));
+ const wbm=mesh(new THREE.PlaneGeometry(3.0,1.154),new THREE.MeshBasicMaterial({map:wbTex,toneMapped:false}),{y:1.35,z:-.027,cast:false});wbm.rotation.y=Math.PI;wbm.userData.whiteboard=true;b.add(wbm);
+ b.add(mesh(new THREE.BoxGeometry(1.0,.025,.08),aluLight,{y:.7,z:-.05}));}
 // the video-call TV for members working from their desks
 const tvC=document.createElement('canvas');tvC.width=768;tvC.height=432;const tvTex=new THREE.CanvasTexture(tvC);tvTex.colorSpace=THREE.SRGBColorSpace;tvTex.anisotropy=8;
-{const g=new THREE.Group();g.position.copy(V(MEETR.x0+14,MCY));g.rotation.y=Math.PI/2;building.add(g);
- g.add(mesh(new THREE.BoxGeometry(.5,.03,.36),legMat,{y:.015}));g.add(mesh(new THREE.CylinderGeometry(.035,.035,1.0,12),legMat,{y:.5}));
- g.add(mesh(rbox(1.96,1.14,.06,.03),screenBezel,{y:1.45}));
- const p=mesh(new THREE.PlaneGeometry(1.88,1.06),new THREE.MeshBasicMaterial({map:tvTex,toneMapped:false}),{y:1.45,z:.035,cast:false});p.userData.meetTv=true;g.add(p);}
-// project signs at both ends of the corridor
-function logoSign(px,py,rot){const c=document.createElement('canvas');c.width=1024;c.height=256;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
- const g=new THREE.Group();g.position.copy(V(px,py));g.rotation.y=rot;building.add(g);
- g.add(mesh(rbox(2.7,.72,.05,.03),M(0xffffff,{roughness:.35}),{y:1.2}));
- g.add(mesh(new THREE.PlaneGeometry(2.6,.65),new THREE.MeshBasicMaterial({map:t,toneMapped:false}),{y:1.2,z:.03,cast:false}));
+{const g=new THREE.Group();g.position.copy(V(1192,BOT.y1-12));g.rotation.y=Math.PI;building.add(g); // wall-mounted on the south wall, facing the owner's chair
+ g.add(mesh(rbox(1.96,1.12,.045,.01),screenBezel,{y:1.45}));g.add(mesh(new THREE.BoxGeometry(.4,.3,.04),legMat,{y:1.45,z:-.04}));
+ const p=mesh(new THREE.PlaneGeometry(1.9,1.07),new THREE.MeshBasicMaterial({map:tvTex,toneMapped:false}),{y:1.45,z:.0235,cast:false});p.userData.meetTv=true;g.add(p);}
+obRect(1062,961,62,5,2.0);obRect(1192,961,40,5,2.05); // the board and the TV stand 0.45 m off the south wall: solid, and the camera keeps clear of them
+// project signs at both ends of the corridor (hidden with the wall when it is cut away)
+function logoSign(px,py,rot,onWall){const c=document.createElement('canvas');c.width=1024;c.height=256;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+ const g=new THREE.Group();g.position.copy(V(px,py));g.rotation.y=rot;live.add(g);onWall.extra.push(g);
+ g.add(mesh(rbox(2.7,.72,.04,.012),aluLight,{y:1.5}));
+ g.add(mesh(new THREE.PlaneGeometry(2.62,.66),new THREE.MeshBasicMaterial({map:t,toneMapped:false}),{y:1.5,z:.021,cast:false}));
  return()=>{const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1024,256);if(imgOk(LOGO)){const h=150,w=Math.min(980,h*(LOGO.naturalWidth/LOGO.naturalHeight||3.5));x.drawImage(LOGO,(1024-w)/2,(256-h)/2,w,h);}t.needsUpdate=true;};}
-const signDraws=[logoSign(26,475,Math.PI/2),logoSign(1574,475,-Math.PI/2)];
+const signDraws=[logoSign(26,475,Math.PI/2,WW),logoSign(1574,475,-Math.PI/2,WE)];
 let wbHash='',tvHash='';
-const PH_NAMES=[['contract','العقد'],['build','البناء'],['test','الاختبار'],['judge','الحكم'],['fix','الإصلاح']];
 function project(s){const ag=s?s.agents:[];const by=re=>ag.filter(a=>re.test(a.label));
  const st=l=>!l.length?'todo':l.some(a=>a.status==='working')?'now':'done';
  const b=by(/^build:/),doneB=new Set(b.filter(a=>a.status==='done').map(a=>a.label.slice(6)));
@@ -355,29 +594,36 @@ function project(s){const ag=s?s.agents:[];const by=re=>ag.filter(a=>re.test(a.l
  const lt=test.filter(a=>a.report).slice(-1)[0],lj=judge.filter(a=>a.report).slice(-1)[0];
  return{ph:{contract:st(by(/^architect$/)),build:b.some(a=>a.status==='working')?'now':BUILDERS.every(k=>doneB.has(k))?'done':b.length?'now':'todo',test:st(test),judge:st(judge),fix:st(fix)},
   round:test.length,issues:lt?(lt.report.issues||[]).length:0,verdict:lj?(lj.report.ready?'جاهز':'ليس جاهزاً بعد'):'لم يصدر',contract:!!(s&&s.contract)};}
+// the order flow : owner -> Executive Manager -> Planner -> member -> tester -> judge
+const FLOW_STAGES=['manager','planner','member','tester','arbiter'];
+function activeOrder(){const os=(TEAM&&TEAM.orders)||[];for(let i=os.length-1;i>=0;i--)if(!['done','declined'].includes(os[i].status))return os[i];return null;}
+function orderFlow(o){const who=o&&o.assignee&&BY[o.assignee]?BY[o.assignee].name:o?'بانتظار التوزيع':'الموظف';
+ const names=['مدير التنفيذ','المخطط',who,'المختبر','القاضي'];const cur=o?FLOW_STAGES.indexOf(o.stageLive||o.stage||'manager'):-1,doneAll=o&&(o.stageLive==='done');
+ return names.map((n,i)=>({n,st:!o?'todo':doneAll||i<cur?'done':i===cur?'now':'todo'}));}
+const STAGE_AR={manager:'عند مدير التنفيذ',planner:'المخطط يكتب الخطة',member:'عند الموظف',tester:'عند المختبر',arbiter:'عند القاضي',done:'انتهى'};
 const stWord=st=>st==='working'?'يعمل الآن':st==='done'?'أنهى':'ينتظر دوره';
-function drawBoard(){const P=project(lastState),openN=meet.actions.filter(a=>a.status==='open').length;
- const h=JSON.stringify([P,openN,STAFF.map(m=>people[m.key].status+people[m.key].mv.at),imgOk(LOGO),meeting]);if(h===wbHash)return;wbHash=h;
+function drawBoard(){const P=project(lastState),openN=meet.actions.filter(a=>a.status==='open').length,AO=activeOrder(),FL=orderFlow(AO);
+ const h=JSON.stringify([P,openN,STAFF.map(m=>people[m.key].status+people[m.key].mv.at),imgOk(LOGO),meeting,FL,AO&&AO.id]);if(h===wbHash)return;wbHash=h;
  const x=wbCanvas.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,BW,BH);
  if(imgOk(LOGO))x.drawImage(LOGO,34,24,156,44);
  x.direction='rtl';x.textAlign='right';x.fillStyle='#18181B';x.font='700 34px '+AR;x.fillText(CFG.product?'لوحة مشروع '+CFG.product:'لوحة المشروع',BW-34,58);
  x.fillStyle='#E4E4E7';x.fillRect(34,86,BW-68,2);
  const pw=180,gap=14,startR=BW-(BW-(5*pw+4*gap))/2;
- PH_NAMES.forEach(([k,n],i)=>{const st=P.ph[k],xr=startR-i*(pw+gap),xl=xr-pw,y=106;
+ FL.forEach(({n,st},i)=>{const xr=startR-i*(pw+gap),xl=xr-pw,y=100;
   x.fillStyle=st==='done'?'#DCFCE7':st==='now'?'#FFEDD5':'#F4F4F5';x.beginPath();x.roundRect(xl,y,pw,46,23);x.fill();
   if(st==='now'){x.strokeStyle='#F97316';x.lineWidth=3;x.stroke();}
   x.fillStyle=st==='done'?'#16A34A':st==='now'?'#F97316':'#A1A1AA';x.beginPath();x.arc(xr-26,y+23,7,0,7);x.fill();
-  x.fillStyle=st==='done'?'#166534':st==='now'?'#9A3412':'#71717A';x.font='600 22px '+AR;x.textAlign='right';x.fillText(n,xr-42,y+31);
+  x.fillStyle=st==='done'?'#166534':st==='now'?'#9A3412':'#71717A';x.font='600 21px '+AR;x.textAlign='right';x.fillText(n.length>11?n.slice(0,11)+'…':n,xr-42,y+31);
   if(i<4){x.fillStyle='#D4D4D8';x.fillRect(xl-gap+3,y+22,gap-6,2);}});
- STAFF.forEach((m,i)=>{const col=i%4,row=Math.floor(i/4),tw=232,th=66,g=12,xr=BW-34-col*(tw+g),xl=xr-tw,y=172+row*(th+g),p=people[m.key];
+ STAFF.forEach((m,i)=>{const col=i%5,row=Math.floor(i/5),tw=184,th=66,g=10,xr=BW-34-col*(tw+g),xl=xr-tw,y=160+row*(th+g),p=people[m.key];
   x.fillStyle=p.mv.at==='meeting'?'#FFF7ED':'#FAFAFA';x.beginPath();x.roundRect(xl,y,tw,th,14);x.fill();x.strokeStyle=p.mv.at==='meeting'?'#FDBA74':'#E4E4E7';x.lineWidth=2;x.stroke();
-  x.fillStyle=hex(m.shirt);x.beginPath();x.arc(xr-34,y+33,21,0,7);x.fill();
-  x.fillStyle='#fff';x.font='700 20px '+AR;x.textAlign='center';x.fillText(initial(m),xr-34,y+40);
-  x.textAlign='right';x.fillStyle='#18181B';x.font='600 21px '+AR;x.fillText(m.name,xr-66,y+30);
-  x.font='500 17px '+AR;x.fillStyle=p.status==='working'?'#EA580C':p.status==='done'?'#16A34A':'#71717A';x.fillText(stWord(p.status)+(p.mv.at==='meeting'?' · في الاجتماع':''),xr-66,y+54);});
+  x.fillStyle=hex(m.shirt);x.beginPath();x.arc(xr-30,y+33,19,0,7);x.fill();
+  x.fillStyle='#fff';x.font='700 18px '+AR;x.textAlign='center';x.fillText(initial(m),xr-30,y+40);
+  x.textAlign='right';x.fillStyle='#18181B';x.font='600 19px '+AR;x.fillText(m.name,xr-58,y+30);
+  x.font='500 15px '+AR;x.fillStyle=p.status==='working'?'#EA580C':p.status==='done'?'#16A34A':'#71717A';x.fillText(stWord(p.status)+(p.mv.at==='meeting'?' · بالاجتماع':''),xr-58,y+54);});
  x.fillStyle='#F4F4F5';x.fillRect(0,BH-62,BW,62);
  x.textAlign='right';x.fillStyle='#3F3F46';x.font='600 20px '+AR;
- x.fillText(`الجولة ${P.round} · مشكلات مفتوحة ${P.issues} · الحكم: ${P.verdict} · طلبات الاجتماع ${openN} · العقد ${P.contract?'مكتوب':'لم يُكتب'}`,BW-34,BH-24);
+ x.fillText(AO?`الطلب ${AO.id} · ${String((AO.after&&AO.after.task)||'').slice(0,50)}`:'لا طلبات مفتوحة',BW-34,BH-24);
  x.textAlign='left';x.fillStyle='#EA580C';x.fillText(meeting?'الاجتماع منعقد':'انقر لبدء الاجتماع',34,BH-24);
  wbTex.needsUpdate=true;}
 function drawTV(){const remote=meeting?STAFF.filter(s=>people[s.key].mv.at!=='meeting'):[];
@@ -395,11 +641,40 @@ function drawTV(){const remote=meeting?STAFF.filter(s=>people[s.key].mv.at!=='me
    x.textAlign='right';x.font='600 18px '+AR;x.fillStyle='#F4F4F5';x.fillText(s.name,xr-12,y+th-14);
    x.textAlign='left';x.font='500 15px '+AR;x.fillStyle=p.status==='working'?'#FB923C':'#A1A1AA';x.fillText(p.mv.at==='walking'?'في الطريق':p.status==='working'?'يعمل من مكتبه':'خارج الغرفة',xl+12,y+th-14);});}
  tvTex.needsUpdate=true;}
-{const sofa=new THREE.Group();sofa.position.copy(V(LOUNGER.x0+W/2,900));building.add(sofa);const f=M(0x52525B,{roughness:.95});
- sofa.add(mesh(rbox(3.4,.42,1,.12),f,{y:.21}));sofa.add(mesh(rbox(3.4,.6,.25,.1),f,{y:.6,z:.38}));for(const dx of[-1.6,1.6])sofa.add(mesh(rbox(.25,.55,1,.1),f,{x:dx,y:.4}));
- const ct=V(LOUNGER.x0+W/2,810);building.add(mesh(new THREE.CylinderGeometry(.55,.55,.05,32),M(0xFAFAF9,{roughness:.3}),{x:ct.x,y:.42,z:ct.z}));building.add(mesh(new THREE.CylinderGeometry(.06,.06,.4,12),legMat,{x:ct.x,y:.2,z:ct.z}));
- const cm=V(LOUNGER.x1-40,600);building.add(mesh(rbox(.6,1.1,.5,.04),M(0x27272A,{roughness:.3,metalness:.5}),{x:cm.x,y:.55,z:cm.z}));}
-for(const [x,y] of [[60,60],[1540,60],[1540,940],[LOUNGER.x0+30,940],[MEETR.x0+30,940]])plant(x,y,1.2);
+// manager's office (the old lounge): sitting corner with the sofa, rug, coffee table and lounge chairs (Poly Haven);
+// two guest armchairs facing his desk; a walnut credenza on the west glass. The coffee counter moved to the corridor's east end.
+{const sofa=new THREE.Group();sofa.position.copy(V(1416,900));building.add(sofa);obRect(1416,900,64,24,.95);const f=wool(0xB9B4AC,0x9C978F);
+ sofa.add(mesh(rbox(3.2,.3,.96,.06),f,{y:.27}));for(const dx of[-1,0,1])sofa.add(mesh(rbox(.98,.15,.78,.06),f,{x:dx*.99,y:.49,z:-.06}));
+ for(const dx of[-1,0,1]){const b=mesh(rbox(.96,.46,.2,.08),f,{x:dx*.99,y:.7,z:.36});b.rotation.x=-.12;sofa.add(b);}
+ for(const dx of[-1.5,1.5])sofa.add(mesh(rbox(.2,.56,.96,.07),f,{x:dx,y:.4}));
+ for(const [dx,dz] of[[-1.45,-.38],[1.45,-.38],[-1.45,.38],[1.45,.38]])sofa.add(mesh(new THREE.CylinderGeometry(.025,.02,.12,10),walnut,{x:dx,y:.06,z:dz}));
+ const pil=wool(0xC2410C,0x9A3412);for(const dx of[-1.15,1.15]){const p=mesh(rbox(.42,.4,.12,.06),pil,{x:dx,y:.68,z:.2});p.rotation.set(-.2,dx>0?-.25:.25,0);sofa.add(p);}
+ const rg=V(1416,880);building.add(slab(4.0,2.6,wool(0xD6D0C6,0xC9C2B6),1.2,{x:rg.x,y:.011,z:rg.z,h:.012}));
+ const cm=V(1515,424),k=new THREE.Group();k.position.copy(cm);building.add(k);obRect(1515,424,38,14,1.4); // front faces south, into the corridor
+ k.add(mesh(rbox(1.9,.86,.6,.01),M(0xF1F0EC,{roughness:.55}),{y:.43}));k.add(mesh(rbox(1.94,.04,.64,.008),M(0xE9E7E2,{roughness:.25}),{y:.88}));
+ for(let i=0;i<3;i++)k.add(mesh(new THREE.BoxGeometry(.012,.7,.004),MC(0xD4D2CC),{x:-.95+.63*(i+1)-.0,y:.43,z:.301,cast:false}));
+ const mc=new THREE.Group();mc.position.set(-.45,.9,-.05);k.add(mc);const steel=M(0xC7C9CC,{roughness:.25,metalness:.95});
+ mc.add(mesh(rbox(.34,.42,.4,.03),steel,{y:.21}));mc.add(mesh(rbox(.36,.05,.42,.02),MC(0x1C1C1E,{roughness:.4}),{y:.44}));mc.add(mesh(new THREE.CylinderGeometry(.03,.03,.06,12),MC(0x1C1C1E,{roughness:.4}),{y:.2,z:.22}));
+ mc.add(mesh(rbox(.26,.02,.14,.006),MC(0x1C1C1E,{roughness:.4}),{y:.03,z:.2}));
+ for(const dx of[.05,.15,.25]){k.add(mesh(new THREE.CylinderGeometry(.04,.032,.09,16),ceramic,{x:dx,y:.945,z:.05}));}
+ const ct=V(1416,846),cf=new THREE.Group();obCirc(1416,846,22,.5);cf.position.copy(ct);cf.userData.keep=true;live.add(cf);
+ cf.add(mesh(new THREE.CylinderGeometry(.55,.55,.04,40),M(0xF4F3EF,{roughness:.28}),{y:.42}));cf.add(mesh(new THREE.CylinderGeometry(.05,.05,.4,12),legMat,{y:.2}));
+ window.__coffeeTable=cf;
+ for(const x of[1312,1520])obCirc(x,880,18,1.0); // lounge chairs (Poly Haven, placed in loadModels)
+ // guest armchairs (procedural placeholder, swapped for Poly Haven modern_arm_chair_01 when it arrives)
+ window.__guest=[];for(const x of[1386,1446]){const g=new THREE.Group();g.position.copy(V(x,662));g.rotation.y=Math.PI;g.userData.keep=true;live.add(g);
+  const fb=chair(new THREE.Vector3(),0,'meet');building.remove(fb);g.add(fb);window.__guest.push(g);obCirc(x,662,14,1.0);}
+ // credenza along the west glass (1.6 x 0.45 m), books and a small plant on top
+ {const cr=new THREE.Group();cr.position.copy(V(1278,720));cr.rotation.y=Math.PI/2;building.add(cr);obRect(1278,720,9,32,1.1);
+  cr.add(mesh(rbox(1.6,.62,.45,.012),walnut,{y:.33}));for(const dx of[-.4,.4])cr.add(mesh(new THREE.BoxGeometry(.012,.5,.004),MC(0x3B2A20),{x:dx,y:.33,z:.226,cast:false}));
+  for(const dx of[-.62,.62])cr.add(mesh(new THREE.BoxGeometry(.03,.04,.4),legMat,{x:dx,y:.02}));
+  const bc=[0x7C5E4B,0x1F2937,0xA8A29E,0x8A5A44,0x4B5563,0xD6D3D1];let x=-.7;for(let i=0;i<9;i++){const w=.03+(i*37%11)/300,h=.2+(i*53%7)/50;cr.add(mesh(new THREE.BoxGeometry(w,h,.18),MC(bc[i%bc.length],{roughness:.75}),{x:x+w/2,y:.64+h/2}));x+=w+.004;}
+  plant(V(1278,700).add(new THREE.Vector3(0,.64,0)),0,.32,true);}}
+for(const [x,y,k] of [[60,60,1],[1540,60,1],[1540,940,0],[MEETR.x0+30,940,0]]){plant(x,y,1.2,false,k);obCirc(x,y,12,1.5,12);}
+plant(1562,428,.55,false,1);obCirc(1562,428,7,.75,6); // beside the coffee point
+mergeStatic(building);for(const w of OUTER){mergeStatic(w.full);mergeStatic(w.low);}
+for(const k in MCHAIR)mergeStatic(MCHAIR[k].g);for(const g of window.__guest||[])mergeStatic(g); // movable chairs: one mesh per material each
+NAV.build();
 const ROOM_EL={};for(const r of ROOMS){const el=document.createElement('div');el.className='room-name';el.textContent=r.name;if(r.key)ROOM_EL[r.key]=el;const o=new CSS2DObject(el);o.position.copy(V(r.door.x+90,r.row==='top'?TOP.y1+14:BOT.y0-14,.05));scene.add(o);}
 
 // ---------------- people ----------------
@@ -419,13 +694,20 @@ function person(c,{standing=false}={}){
  g.userData.rig={body,aL,aR,lL,lR,head};
  return g;
 }
+// soft contact shadow under every standing man (fades out when he sits: the chair covers him)
+const blobTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.45,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+function blob(holder){const m=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:blobTex,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));
+ m.rotation.x=-Math.PI/2;m.position.y=.006;m.renderOrder=1;holder.add(m);holder.userData.blob=m;return m;}
+const newWalker=(x,y,heading)=>({x,y,heading,hv:0,vx:0,vy:0,gs:0,gsRaw:0,ax:0,ay:1,path:null,wp:0,tw:null,faceTo:null,pose:'standing',stuckT:0,replanT:0});
 const people={};
 for(const s of STAFF){
  const g=person(s);g.traverse(o=>{o.userData.personKey=s.key});g.position.copy(V(s.seat.x,s.seat.y));g.rotation.y=Math.PI;scene.add(g);
  const tag=document.createElement('div');tag.className='tag';tag.innerHTML=`<span>${s.name}</span><span class="st">${stIc('waiting')}</span>`;const tagO=new CSS2DObject(tag);tagO.position.set(0,1.95,0);g.add(tagO);
  const bub=document.createElement('div');bub.className='bub glass';const bubO=new CSS2DObject(bub);bubO.visible=false;bubO.position.set(0,2.5,0);g.add(bubO);
  const talk=document.createElement('div');talk.className='talk';talk.textContent=`تحدّث مع ${s.name} · E`;talk.onclick=()=>openChat(s.key);const talkO=new CSS2DObject(talk);talkO.position.set(0,1.5,-.3);g.add(talkO);
- people[s.key]={g,tag,bub,bubO,talk,status:'waiting',hasBub:false,meetUntil:0,chair:null,mv:{x:s.seat.x,y:s.seat.y,heading:Math.PI,path:[],at:'desk',dest:'desk',face:Math.PI,next:null}};
+ blob(g);
+ people[s.key]={g,tag,tagO,bub,bubO,talk,talkO,status:'waiting',hasBub:false,meetUntil:0,mv:{...newWalker(s.seat.x,s.seat.y,Math.PI),pose:'seated',at:'desk',dest:'desk',next:null}};
 }
 const DCARD={};
 for(const s of STAFF){const el=document.createElement('div');el.className='dcard glass';el.onclick=()=>openManage(s.key);const o=new CSS2DObject(el);
@@ -435,37 +717,262 @@ function applyTeam(t){if(!t)return;TEAM=t;for(const s of STAFF){const m=t.member
  s.title=m.title;const h=`<div class="l t"><b>المهمة:</b><span>${esc(m.task)}</span></div><div class="l m"><b>الآلية:</b><span>${esc(m.method)}</span></div>`;if(DCARD[s.key].dataset.h!==h){DCARD[s.key].innerHTML=h;DCARD[s.key].dataset.h=h;}}}
 applyTeam(TEAM);
 window.toggleCards=()=>{document.body.classList.toggle('nocards');document.getElementById('bCards').classList.toggle('on',!document.body.classList.contains('nocards'));};
-const meData={x:800,y:478,path:[],then:null,heading:Math.PI};
+const meData={...newWalker(800,478,Math.PI),then:null,seat:null,goingSit:false,pathV:60,blockT:0,nudge:null};
 const me=person({shirt:0xF97316,hair:0x111827,skin:0xD9A07A},{standing:true});scene.add(me);
-{const t=document.createElement('div');t.className='tag';t.style.background='linear-gradient(180deg,#FB923C,#EA580C)';t.textContent='أنت';const o=new CSS2DObject(t);o.position.set(0,2.25,0);me.add(o);}
-const ring=mesh(new THREE.RingGeometry(.38,.46,40),new THREE.MeshBasicMaterial({color:0xF97316,transparent:true,opacity:.55}),{y:.03,cast:false});ring.rotation.x=-Math.PI/2;me.add(ring);
+{const t=document.createElement('div');t.className='tag';t.style.background='linear-gradient(180deg,#FB923C,#EA580C)';t.textContent='أنت';const o=new CSS2DObject(t);o.position.set(0,2.25,0);me.add(o);me.userData.tagO=o;}
+const ring=mesh(new THREE.RingGeometry(.38,.46,40),new THREE.MeshBasicMaterial({color:0xF97316,transparent:true,opacity:.55}),{y:.03,cast:false});ring.rotation.x=-Math.PI/2;me.add(ring);blob(me);
+
+// ---------------- static merge ----------------
+// Static furniture is merged per material: hundreds of small meshes become a few dozen draw calls.
+function mergeStatic(root){root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().invert(),buckets=new Map(),dead=[];
+ root.traverse(o=>{if(!o.isMesh||Array.isArray(o.material)||Object.keys(o.userData).length)return;for(let p=o.parent;p&&p!==root;p=p.parent)if(p.userData.keep)return;
+  const k=o.material.uuid+'|'+o.castShadow+'|'+o.receiveShadow;let b=buckets.get(k);if(!b)buckets.set(k,b={mat:o.material,cast:o.castShadow,recv:o.receiveShadow,geos:[]});
+  const g=o.geometry.clone();for(const n of Object.keys(g.attributes))if(n!=='position'&&n!=='normal'&&n!=='uv')g.deleteAttribute(n);
+  if(!g.index){const ix=new Uint32Array(g.attributes.position.count);for(let i=0;i<ix.length;i++)ix[i]=i;g.setIndex(new THREE.BufferAttribute(ix,1));}
+  g.applyMatrix4(inv.clone().multiply(o.matrixWorld));b.geos.push(g);dead.push(o);});
+ const made=[];for(const b of buckets.values()){let g=null;try{g=BufferGeometryUtils.mergeGeometries(b.geos,false);}catch(e){}if(!g)continue;const m=new THREE.Mesh(g,b.mat);m.castShadow=b.cast;m.receiveShadow=b.recv;made.push(m);}
+ if(made.length){for(const o of dead)o.parent.remove(o);for(const m of made)root.add(m);}
+ root.traverse(o=>{if(o.isMesh&&(o.material===glassMat||o.material===frostMat))noAO.push(o);});}
+
+// ---------------- Poly Haven models (CC0) ----------------
+// Poly Haven keeps glTF textures in a sibling folder: Models/gltf/1k/<id>/textures/x.jpg is served from Models/jpg/1k/<id>/x.jpg
+const phMgr=new THREE.LoadingManager();phMgr.setURLModifier(u=>u.replace(/\/Models\/gltf\/(\w+)\/([^/]+)\/textures\//,'/Models/jpg/$1/$2/'));
+const gltfL=new GLTFLoader(phMgr);
+const phModel=id=>gltfL.loadAsync(`${PH}Models/gltf/1k/${id}/${id}_1k.gltf`).then(g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;for(const m of [].concat(o.material))m.envMapIntensity=.9;}});return g.scene;});
+// scale a model to a height and stand it on y=0, centred
+function fitTo(model,h){const w=new THREE.Group();w.add(model);const b=new THREE.Box3().setFromObject(model),sz=b.getSize(new THREE.Vector3());model.scale.multiplyScalar(h/sz.y);
+ const b2=new THREE.Box3().setFromObject(model);model.position.x-=(b2.min.x+b2.max.x)/2;model.position.z-=(b2.min.z+b2.max.z)/2;model.position.y-=b2.min.y;return w;}
+function loadModels(){
+ Promise.all([phModel('potted_plant_02'),phModel('potted_plant_04')]).then(([leafy,aloe])=>{const src=[fitTo(leafy,1),fitTo(aloe,1)];
+  for(const p of PLANT_SLOTS){const m=src[p.kind].clone();m.scale.setScalar(p.small?p.s*.95:p.s*1.15);if(p.small)m.traverse(o=>{o.castShadow=false;});p.g.remove(p.fb);p.g.add(m);}}).catch(()=>{});
+ phModel('coffee_table_round_01').then(m=>{const cf=window.__coffeeTable;if(!cf)return;cf.clear();cf.add(fitTo(m,.42));}).catch(()=>{});
+ phModel('mid_century_lounge_chair').then(m=>{const src=fitTo(m,.95);for(const [x,rot] of[[1312,Math.PI],[1520,0]]){const c=src.clone();c.position.copy(V(x,880));c.rotation.y=rot;live.add(c);}}).catch(()=>{});
+ phModel('modern_arm_chair_01').then(m=>{const src=fitTo(m,.82);for(const g of window.__guest||[]){g.clear();g.add(src.clone());}}).catch(()=>{});
+ phModel('wall_clock').then(m=>{const c=fitTo(m,.34);c.position.copy(V(1574,620).add(new THREE.Vector3(0,1.75,0)));c.rotation.set(0,-Math.PI/2,0);live.add(c);WE.extra.push(c);c.visible=WE.full.visible;}).catch(()=>{});
+}
+
+// ---------------- realistic people: Microsoft Rocketbox (MIT) ----------------
+const RB='https://cdn.jsdelivr.net/gh/microsoft/Microsoft-Rocketbox@0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/';
+const AVATAR={me:'Professions/Business_Male_01',manager:'Professions/Business_Male_07',architect:'Professions/Business_Male_04',tester:'Adults/Male_Adult_13',arbiter:'Adults/Male_Adult_19'};
+BUILDERS.forEach((k,i)=>AVATAR[k]=['Professions/Business_Male_05','Adults/Male_Adult_20','Adults/Male_Adult_14','Adults/Male_Adult_11','Professions/Business_Male_06'][i]);
+const CLIPS={walk:'all_animations_max_motextr_xy/m_walk_fast_02',walk_slow:'all_animations_max_motextr_xy/m_walk_slow_01',walk_mid:'all_animations_max_motextr_xy/m_walk_neutral_02',stand:'all_animations_max_motextr_static/m_idle_breathe_01',sit:'all_animations_max_motextr_static/m_sit_chair_breathe_01',
+ table:'all_animations_max_motextr_static/m_sit_table_breathe_01',talk:'all_animations_max_motextr_static/m_sit_table_gestic_thoughtful'};
+// three walk clips blended by the real ground speed; each clip's natural speed is read from its own root track
+const WALKS=['walk_slow','walk_mid','walk'],WALK_FALLBACK={walk_slow:.82,walk_mid:1.35,walk:2.0};
+const fbxMgr=new THREE.LoadingManager();
+fbxMgr.setURLModifier(u=>/\.fbx(\?|$)/i.test(u)?u:'data:image/gif;base64,R0lGODlhAQABAAAAACw=');
+fbxMgr.addHandler(/\.tga$/i,{setPath(){return this;},load(){return new THREE.Texture();}}); // we bring our own textures
+const fbxL=new FBXLoader(fbxMgr);
+// The Rocketbox textures are 2048px TGA files. A worker decodes and halves them off the main thread,
+// and the result is kept in the browser Cache, so only the very first visit downloads the big files.
+const TGA_WORKER=`self.onmessage=async e=>{const {id,url,size}=e.data;try{
+ const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);const b=new Uint8Array(await r.arrayBuffer());
+ const idLen=b[0],cmap=b[1],type=b[2],cmLen=b[5]|b[6]<<8,cmBits=b[7],w=b[12]|b[13]<<8,h=b[14]|b[15]<<8,bpp=b[16],desc=b[17];
+ if((type!==2&&type!==10)||(bpp!==24&&bpp!==32))throw new Error('tga '+type+'/'+bpp);
+ const px=bpp>>3,n=w*h,out=new Uint8ClampedArray(n*4);let p=18+idLen+(cmap?cmLen*((cmBits+7)>>3):0);
+ const put=i=>{const o=i*4;out[o]=b[p+2];out[o+1]=b[p+1];out[o+2]=b[p];out[o+3]=px===4?b[p+3]:255;};
+ if(type===2){for(let i=0;i<n;i++){put(i);p+=px;}}else{let i=0;while(i<n){const c=b[p++],k=(c&127)+1;if(c&128){for(let j=0;j<k&&i<n;j++)put(i++);p+=px;}else for(let j=0;j<k&&i<n;j++){put(i++);p+=px;}}}
+ const full=new OffscreenCanvas(w,h);full.getContext('2d').putImageData(new ImageData(out,w,h),0,0);
+ const s=Math.min(size,w),c=new OffscreenCanvas(s,Math.round(h*s/w)),x=c.getContext('2d');x.imageSmoothingQuality='high';
+ if(desc&32){x.translate(0,c.height);x.scale(1,-1);}
+ x.drawImage(full,0,0,c.width,c.height);
+ self.postMessage({id,blob:await c.convertToBlob({type:'image/webp',quality:.92})});
+}catch(err){self.postMessage({id,error:String(err&&err.message||err)});}};`;
+const tgaJob=(()=>{const ws=[],q=[],busy=new Map(),cb=new Map();let seq=0;
+ const next=()=>{for(const w of ws){if(busy.has(w)||!q.length)continue;const j=q.shift();busy.set(w,j.id);w.postMessage(j);}};
+ const done=(id,d)=>{const f=cb.get(id);cb.delete(id);if(f)f(d);};
+ try{const u=URL.createObjectURL(new Blob([TGA_WORKER],{type:'text/javascript'}));for(let i=0;i<3;i++){const w=new Worker(u);
+  w.onmessage=e=>{busy.delete(w);done(e.data.id,e.data);next();};w.onerror=()=>{const id=busy.get(w);busy.delete(w);done(id,{error:'worker'});next();};ws.push(w);}}catch(e){}
+ return (url,size)=>new Promise((res,rej)=>{if(!ws.length)return rej(new Error('no worker'));const id=++seq;const tm=setTimeout(()=>done(id,{error:'timeout'}),180000);
+  cb.set(id,d=>{clearTimeout(tm);d.error?rej(new Error(d.error)):res(d.blob);});q.push({id,url,size});next();});})();
+const AV_CACHE='agents-office-avatars-v1';
+async function avatarTexture(url,size){const key=url+'?s='+size;let blob=null,cache=null;
+ try{cache=await caches.open(AV_CACHE);const hit=await cache.match(key);if(hit)blob=await hit.blob();}catch(e){}
+ if(!blob){blob=await tgaJob(url,size);try{if(cache)await cache.put(key,new Response(blob,{headers:{'Content-Type':blob.type||'image/webp'}}));}catch(e){}}
+ const bmp=await createImageBitmap(blob);const t=new THREE.Texture(bmp);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;return t;}
+function prepClip(c,name){c.name=name;
+ {const rp=c.tracks.find(t=>t.name==='Bip01.position');if(WALKS.includes(name)){let nat=0;if(rp){const v=rp.values,n=v.length;nat=Math.hypot(v[n-3]-v[0],v[n-1]-v[2])/100/c.duration;}
+  c.natural=nat>.5&&nat<3?nat:WALK_FALLBACK[name];c.phase0=0;}}
+ c.tracks=c.tracks.filter(t=>{const i=t.name.lastIndexOf('.'),node=t.name.slice(0,i),prop=t.name.slice(i+1);if(!/^Bip01/.test(node)||/Footsteps/i.test(node)||prop==='scale')return false;return prop!=='position'||node==='Bip01';});
+ const rp=c.tracks.find(t=>t.name==='Bip01.position');if(rp){const v=rp.values;for(let i=3;i<v.length;i+=3){v[i]=v[0];v[i+2]=v[2];}} // walk in place: the office moves the man
+ return c;}
+let clipsP=null;
+// download progress of the animation clips (about 12.6 MB together), shown before the 0/N people counter starts
+const clipBytes={};let clipCb=null;
+const loadClips=()=>clipsP||(clipsP=Promise.all(Object.entries(CLIPS).map(async([k,p])=>[k,prepClip((await fbxL.loadAsync(RB+'Animations/'+p+'.max.fbx',e=>{if(e&&e.total){clipBytes[k]=[e.loaded,e.total];if(clipCb)clipCb();}})).animations[0],k)])).then(Object.fromEntries));
+async function buildAvatar(key){let folder=AVATAR[key],name=folder.split('/')[1];
+ let root;try{root=await fbxL.loadAsync(RB+'Avatars/'+folder+'/Export/'+name+'.fbx');}
+ catch(e){if(key!=='manager')throw e;folder='Professions/Business_Male_02';name='Business_Male_02';root=await fbxL.loadAsync(RB+'Avatars/'+folder+'/Export/'+name+'.fbx');}const mats=new Map(),tasks=[];
+ root.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
+  const arr=[].concat(o.material).map(m=>{if(!mats.has(m.name)){const op=/opacity/i.test(m.name),head=/head/i.test(m.name);
+   const nm=new THREE.MeshStandardMaterial({name:m.name,roughness:head?.58:op?.6:.86,metalness:0,envMapIntensity:.75,alphaTest:op?.5:0,side:op?THREE.DoubleSide:THREE.FrontSide});mats.set(m.name,nm);
+   tasks.push(avatarTexture(RB+'Avatars/'+folder+'/Textures/'+m.name+'_color.tga',op?512:1024).then(t=>{nm.map=t;nm.needsUpdate=true;}));}return mats.get(m.name);});
+  o.material=Array.isArray(o.material)?arr:arr[0];});
+ await Promise.all(tasks);root.scale.setScalar(.01);return root;}
+// walk clips are phase-locked: measure, once, where in each clip the left foot is lowest (its stance), so blended clips step together
+function measurePhase(root,clips){const mx=new THREE.AnimationMixer(root),foot=root.getObjectByName('Bip01_L_Foot'),v=new THREE.Vector3();if(!foot)return;
+ for(const k of WALKS){const c=clips[k];if(!c)continue;const a=mx.clipAction(c);a.play();let best=1e9,bi=0;
+  for(let i=0;i<48;i++){a.time=i/48*c.duration;mx.update(0);root.updateMatrixWorld(true);foot.getWorldPosition(v);if(v.y<best){best=v.y;bi=i;}}
+  c.phase0=bi/48;a.stop();mx.uncacheAction(c);}
+ mx.stopAllAction();mx.uncacheRoot(root);}
+function attachAvatar(holder,root,clips,personKey){const mixer=new THREE.AnimationMixer(root),acts={},w={};for(const k in clips){acts[k]=mixer.clipAction(clips[k]);acts[k].play();acts[k].setEffectiveWeight(0);w[k]=0;}
+ const bone=n=>root.getObjectByName(n);
+ const av={root,mixer,acts,w,fresh:true,phase:Math.random(),cur:null,off:0,fingers:['R','L'].flatMap(s=>[1,2,3,4].map(i=>bone(`Bip01_${s}_Finger${i}`))).filter(Boolean),hands:[bone('Bip01_R_Hand'),bone('Bip01_L_Hand')].filter(Boolean),
+  toes:[bone('Bip01_L_Toe0')||bone('Bip01_L_Foot'),bone('Bip01_R_Toe0')||bone('Bip01_R_Foot')].filter(Boolean)};
+ if(personKey)root.traverse(o=>{o.userData.personKey=personKey;});
+ holder.add(root);holder.userData.rig.body.visible=false;holder.userData.av=av;if(perf.loaded)perf.settle=clock+2;return av;}
+// one man per frame. state 'loco' = standing/walking: idle and the walk clips are weighted by ground speed (m/s), each walk clip
+// is played at the phase that matches the distance actually covered, so the planted foot stays planted.
+// Any other state is a seated clip. Weights fade linearly (no overshoot), 0.25 s (0.15 s with reduced motion).
+const smooth01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+function driveAv(av,state,dt,{speed=0,typing=false,seat=0}={}){const acts=av.acts,tgt={};for(const k in acts)tgt[k]=0;
+ if(state!=='loco'&&!acts[state])state=acts.table?'table':'loco';
+ if(state==='loco'){const L=smooth01((speed-.1)/.2);tgt.stand=1-L;
+  const ws=WALKS.filter(k=>acts[k]).map(k=>({k,c:acts[k].getClip()})).sort((a,b)=>a.c.natural-b.c.natural);
+  if(ws.length&&L>0){let b=ws.map(()=>0);if(speed<=ws[0].c.natural)b[0]=1;else if(speed>=ws[ws.length-1].c.natural)b[ws.length-1]=1;
+   else for(let i=0;i<ws.length-1;i++){const a0=ws[i].c.natural,a1=ws[i+1].c.natural;if(speed>=a0&&speed<=a1){const t=(speed-a0)/(a1-a0);b[i]=1-t;b[i+1]=t;break;}}
+   let stride=0;ws.forEach((x,i)=>{tgt[x.k]=L*b[i];stride+=b[i]*x.c.natural*x.c.duration;});
+   if(stride>0)av.phase=(av.phase+speed*dt/stride)%1;}
+  av.cur=speed>.2?'walk':'stand';}
+ else{tgt[state]=1;av.cur=state;}
+ const rate=dt/(reduced?.15:.25);
+ for(const k in acts){const a=acts[k],c=a.getClip();let x=av.w[k];const t=tgt[k];
+  x=av.fresh?t:x<t?Math.min(t,x+rate):Math.max(t,x-rate);
+  if(av.w[k]===0&&x>0&&!WALKS.includes(k))a.time=Math.random()*c.duration; // a seated loop starts at a random breath
+  av.w[k]=x;
+  if(WALKS.includes(k)){a.timeScale=0;a.time=((av.phase+c.phase0)%1)*c.duration;}else a.timeScale=1;}
+ // weights always sum to 1, so a cross-fade never blends toward the bind pose
+ let tot=0;for(const k in acts)tot+=av.w[k];for(const k in acts)acts[k].setEffectiveWeight(tot>0?av.w[k]/tot:0);
+ av.fresh=false;
+ av.mixer.update(dt);av.off+=(seat-av.off)*Math.min(1,dt*5);av.root.position.z=av.off;
+ if(typing&&!reduced){const t=clock*10;av.fingers.forEach((f,i)=>{f.rotation.z-=Math.max(0,Math.sin(t+i*1.7))*.22;});av.hands.forEach((h,i)=>{h.rotation.z-=Math.max(0,Math.sin(t*.55+i*2.1))*.06;});}}
+const avEl=document.getElementById('avload');
+function avProgress(done,total,failed){if(!avEl)return;if(done+failed>=total){avEl.innerHTML=failed?`${ic('alert',14,'#D97706')} تعذّر تحميل ${failed} من الشخصيات، تظهر بالشكل البسيط`:`${ic('check',14,'#22C55E')} الشخصيات الواقعية جاهزة`;setTimeout(()=>avEl.classList.add('gone'),failed?7000:2500);return;}
+ avEl.innerHTML=`${ic('users',14)}<span>تجهيز الشخصيات الواقعية ${done}/${total}</span><i style="--p:${Math.round(done/total*100)}%"></i>`;}
+async function loadAvatars(){const order=['me',...STAFF.map(s=>s.key).sort((a,b)=>Math.hypot(BY[a].seat.x-meData.x,BY[a].seat.y-meData.y)-Math.hypot(BY[b].seat.x-meData.x,BY[b].seat.y-meData.y))];
+ let done=0,failed=0,i=0;avProgress(0,order.length,0);
+ const nClips=Object.keys(CLIPS).length,mb=b=>(b/1048576).toFixed(1);let lastMove=performance.now(),lastLoaded=0,slow=false;
+ const showClips=()=>{if(!avEl)return;const v=Object.values(clipBytes),ld=v.reduce((a,x)=>a+x[0],0),tt=v.length<nClips?Math.max(v.reduce((a,x)=>a+x[1],0),13.2e6):v.reduce((a,x)=>a+x[1],0);
+  if(ld!==lastLoaded){lastLoaded=ld;lastMove=performance.now();slow=false;}const pc=Math.min(100,Math.round(ld/tt*100));
+  avEl.innerHTML=`${ic('users',14)}<span>تحميل حركات الشخصيات ${pc}% · ${mb(ld)} من ${mb(tt)} ميغابايت${slow?' · الاتصال بطيء، يكمل التحميل':''}</span><i style="--p:${pc}%"></i>`;};
+ clipCb=showClips;showClips();const slowT=setInterval(()=>{if(!slow&&performance.now()-lastMove>15000){slow=true;showClips();}},1000);
+ let clips=null;try{clips=await loadClips();}catch(e){console.warn('office: animations unavailable, keeping simple figures',e);clipCb=null;clearInterval(slowT);avProgress(0,order.length,order.length);perf.loaded=true;perf.settle=clock+3;return;}
+ clipCb=null;clearInterval(slowT);avProgress(0,order.length,0);
+ let measured=false;
+ const run=async()=>{while(i<order.length){const k=order[i++];try{const root=await buildAvatar(k);if(!measured){measured=true;try{measurePhase(root,clips);}catch(e){}}if(k==='me')attachAvatar(me,root,clips,null);else attachAvatar(people[k].g,root,clips,k);done++;}
+  catch(e){failed++;console.warn('office: avatar '+k+' unavailable, keeping the simple figure',e);}avProgress(done,order.length,failed);}};
+ await Promise.all([run(),run()]);perf.loaded=true;perf.settle=clock+3;}
+
+// ---------------- post-processing + quality ----------------
+function buildComposer(){try{composer=new EffectComposer(renderer);composer.renderTarget1.samples=composer.renderTarget2.samples=4;composer.addPass(new RenderPass(scene,camera));
+ const sz=renderer.getDrawingBufferSize(new THREE.Vector2());gtao=new GTAOPass(scene,camera,sz.x>>1,sz.y>>1);gtao.blendIntensity=.85;
+ const gs=gtao.setSize.bind(gtao);gtao.setSize=(w,h)=>gs(Math.max(1,w>>1),Math.max(1,h>>1)); // AO at half resolution: same look, a quarter of the cost
+ gtao.updateGtaoMaterial({radius:.4,distanceExponent:1.5,thickness:1.2,scale:1,samples:10});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:4,rings:2,samples:10});
+ const ov=gtao.overrideVisibility.bind(gtao);gtao.overrideVisibility=function(){ov();for(const o of noAO)o.visible=false;}; // glass must not darken what is behind it
+ composer.addPass(gtao);composer.addPass(new OutputPass());composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}
+ catch(e){console.warn('office: post-processing unavailable',e);composer=null;quality=Math.min(quality,1);}}
+function applyQuality(q){quality=q;renderer.setPixelRatio(dprFor(q));renderer.setSize(innerWidth,innerHeight);
+ if(q===2&&!composer)buildComposer();if(composer){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}
+ const ms=q===0?1024:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
+ renderer.shadowMap.type=q===0?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;}
+const perf={acc:0,n:0,settle:1e9,ms:0,fps:0,drops:[],bad:0,loaded:false};
+setTimeout(()=>{if(!perf.loaded){perf.loaded=true;perf.settle=clock+3;}},60000); // start watching after a minute even if a model is still downloading
+if(quality===2)buildComposer();
+
+// ---------------- camera guard (owner: "the camera leaves the office"): the camera never leaves the building ----------------
+// The building is 39 x 24 m inside its outer walls (2.9 m high, no roof: the cut-away view looks in from above).
+// Two rules hold every frame, in every view (orbit drag, wheel zoom, follow, seat, overview, tweens, teleport):
+//  1. the camera stays inside the outer walls (0.3 m margin) and below CAMBOX.y1;
+//  2. no ray of the view, edges and corners included, may pass over the top of an outer wall, so the picture
+//     only ever shows the inside of the office, never the street or the sky around it.
+// The wanted camera (what the orbit controls and the follow view ask for) is kept apart from the shown camera:
+// when the wanted one breaks a rule, the shown one is pulled toward the target along the same line of sight
+// (same angle, just closer), and springs back by itself when there is room again (walking out of a room).
+const INB={x:780*S-.1,z:480*S-.1},WALLTOP=2.85; // inner faces of the outer walls; wall tops are 2.9 m
+const CAM_CLR=.6; // the camera keeps at least 0.6 m from every wall, object and person
+const CAMBOX={x0:-INB.x+CAM_CLR,x1:INB.x-CAM_CLR,z0:-INB.z+CAM_CLR,z1:INB.z-CAM_CLR,y0:CAM_CLR,y1:30};
+const camWant=new THREE.Vector3(),camOut=new THREE.Vector3(),camShownOff=new THREE.Vector3(),_cn=new THREE.Vector3();let camScale=1,camHeldPrev=false,camCut=true;
+const _m4=new THREE.Matrix4(),_bx=new THREE.Vector3(),_by=new THREE.Vector3(),_bz=new THREE.Vector3(),_rd=new THREE.Vector3(),_cp=new THREE.Vector3(),_off=new THREE.Vector3(),_sp=new THREE.Spherical();
+const CAM_RAYS=[];for(let i=-4;i<=4;i++){const u=i/4*1.03;CAM_RAYS.push([u,1.03],[u,-1.03],[1.03,u],[-1.03,u]);} // the frame's edges, a little beyond
+function camOK(p,t){
+ if(p.x<CAMBOX.x0||p.x>CAMBOX.x1||p.z<CAMBOX.z0||p.z>CAMBOX.z1||p.y<CAMBOX.y0||p.y>CAMBOX.y1)return false;
+ _m4.lookAt(p,t,camera.up);_m4.extractBasis(_bx,_by,_bz);
+ const tv=Math.tan(camera.fov*Math.PI/360),th=tv*camera.aspect;
+ for(const [u,v] of CAM_RAYS){_rd.copy(_bx).multiplyScalar(u*th).addScaledVector(_by,v*tv).sub(_bz);
+  let k=Infinity;
+  if(_rd.x>1e-9)k=Math.min(k,(INB.x-p.x)/_rd.x);else if(_rd.x<-1e-9)k=Math.min(k,(-INB.x-p.x)/_rd.x);
+  if(_rd.z>1e-9)k=Math.min(k,(INB.z-p.z)/_rd.z);else if(_rd.z<-1e-9)k=Math.min(k,(-INB.z-p.z)/_rd.z);
+  if(k===Infinity){if(_rd.y>=0)return false;continue;}
+  if(p.y+_rd.y*k>WALLTOP)return false;} // the ray reaches the outer wall above its top: it would see outside
+ return true;}
+function camPull(t,off){let lo=0,hi=1;for(let i=0;i<16;i++){const m=(lo+hi)/2;_cp.copy(t).addScaledVector(off,m);if(camOK(_cp,t))lo=m;else hi=m;}return lo;}
+function clampTarget(t){t.x=Math.max(-INB.x+.4,Math.min(INB.x-.4,t.x));t.z=Math.max(-INB.z+.4,Math.min(INB.z-.4,t.z));t.y=Math.max(0,Math.min(2.2,t.y));return t;}
+// 3. (owner: "a planter filled the whole screen") the camera never sits inside or right against furniture,
+//    plants, people or glass: it keeps CAM_CLR from all of them (camera map in NAV + a cylinder per person), and if
+//    furniture stands between it and the owner it moves in front of it. When it cannot stay low it rises over the target.
+const CAM_MIN=2.0,camBodies=[]; // people: {x,y (plan), top (m)}, refreshed every frame
+const _cq=new THREE.Vector3(),_cb=new THREE.Vector3(),_cbest=new THREE.Vector3(),_o2=new THREE.Vector3(),_ff=new THREE.Vector3();
+let camHeld=false;
+function camClear(p){const px=p.x/S+800,py=p.z/S+500;if(p.y<NAV.camTop(px,py)+CAM_CLR)return false;
+ const rr=(BODY+CAM_CLR/S)**2;for(const b of camBodies)if(p.y<b.top+CAM_CLR&&(b.x-px)**2+(b.y-py)**2<rr)return false;return true;}
+// the first fraction of the way target -> camera where furniture hides the target (1 = nothing in the way)
+// (a target on a table, like the meeting view, does not count until the ray has left that table)
+function camLos(t,c){const dx=c.x-t.x,dy=c.y-t.y,dz=c.z-t.z,L=Math.hypot(dx,dy,dz),n=Math.max(1,Math.ceil(L/.08));let own=NAV.furnTop(t.x/S+800,t.z/S+500)>0;
+ for(let k=3;k<=n;k++){const f=k/n,y=t.y+dy*f;if(y>2.0)continue;const h=NAV.furnTop((t.x+dx*f)/S+800,(t.z+dz*f)/S+500);
+  if(own){if(h>0)continue;own=false;}if(y<h+.03)return f;}return 1;}
+// pull c toward t until it sees t and is clear of everything; returns the distance kept (written into out)
+function camFit(t,c,out){_ff.subVectors(c,t);const d=_ff.length();if(d<1e-3){out.copy(t);return 0;}
+ const f=camLos(t,c);let s=f<1?f-CAM_CLR/d:1;
+ for(;s*d>=1;s-=.06/d){_cq.copy(t).addScaledVector(_ff,s);if(camClear(_cq)&&camOK(_cq,t)){out.copy(_cq);return s*d;}}
+ out.copy(t);return 0;}
+// walls only (rules 1 and 2): same line of sight, just closer
+function camWalls(t,want,out){if(camOK(want,t))return out.copy(want);_off.subVectors(want,t);return out.copy(t).addScaledVector(_off,camPull(t,_off));}
+// the shown camera for a wanted one (written into out). If walls or things force it close to the owner, it also tries
+// looking from higher up on the same side and keeps the view that stays farthest away (a small cost for leaving the wanted angle).
+function camSolve(t,want,out){
+ camWalls(t,want,_cb);let d=camFit(t,_cb,out);
+ const wd=want.distanceTo(t);
+ if(d<Math.min(wd,5)-.01){
+  _off.subVectors(want,t);_sp.setFromVector3(_off);const D=Math.min(wd,9),phi0=Math.min(_sp.phi,1.15);let best=d-2*Math.max(0,_sp.phi-phi0);_cbest.copy(out);
+  for(let phi=phi0;phi>=.05;phi-=.08){_o2.setFromSphericalCoords(D,phi,_sp.theta);const s2=camPull(t,_o2);_cp.copy(t).addScaledVector(_o2,s2);
+   const d2=camFit(t,_cp,_cq),sc=d2-2*(_sp.phi-phi);if(d2>=CAM_MIN&&sc>best){best=sc;_cbest.copy(_cq);}}
+  out.copy(_cbest);d=out.distanceTo(t);}
+ if(d<1.5){const th=Math.atan2(-t.x,-t.z);let done=false; // last resort: (almost) straight above, leaning toward the middle of the building
+  for(const phi of[.05,.2,.35])for(let D=6;D>=2.5&&!done;D-=.25){_o2.setFromSphericalCoords(D,phi,th);_cq.copy(t).add(_o2);if(camOK(_cq,t)&&camClear(_cq)){out.copy(_cq);d=D;done=true;}}}
+ camHeld=out.distanceToSquared(want)>1e-6;camScale=wd>1e-3?d/wd:1;return out;}
+camWant.copy(camera.position);camOut.copy(camera.position);
+// a drag or a wheel step starts from what is on screen, so zooming never has a dead zone
+controls.addEventListener('start',()=>{camWant.copy(camOut);});
 
 // ---------------- camera views ----------------
 let view='follow',tw=null;
-const FOLLOW_OFF=new THREE.Vector3(0,9.5,10.5);
+const FOLLOW_OFF=new THREE.Vector3(0,6.8,8.6); // a little lower and closer than before, to show the detail
 camera.position.copy(V(800,478)).add(FOLLOW_OFF); controls.target.copy(V(800,478,.8));
-function tween(pos,target){tw={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:target,k:0};}
-window.setView=v=>{view=v;document.getElementById('bFollow').classList.toggle('on',v==='follow');document.getElementById('bOver').classList.toggle('on',v==='over');
- if(v==='over'){const vf=camera.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*camera.aspect),d=Math.max(26/Math.tan(vf)*.5,22/Math.tan(hf))*1.05,a=0.98;tween(new THREE.Vector3(0,d*Math.sin(a),d*Math.cos(a)+1),new THREE.Vector3(0,0,1));}else{const p=V(meData.x,meData.y,.8);tween(p.clone().add(FOLLOW_OFF),p);}};
+camSolve(controls.target,camera.position,camOut);camWant.copy(camOut);camera.position.copy(camOut);camera.lookAt(controls.target);
+function tween(pos,target){clampTarget(target);const want=pos.clone();camSolve(target,pos,pos);tw={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:target,want,k:0};} // runs between allowed cameras; afterwards the wanted view is kept, so the camera springs back out when there is room again
+window.setView=v=>{if(meData.seat&&v==='follow')v='seat';view=v;document.getElementById('bFollow').classList.toggle('on',v==='follow');document.getElementById('bOver').classList.toggle('on',v==='over');
+ if(v==='seat'){const p=V(1108,646-64,2.2),t=V(MCX,MCY,.8);if(reduced){tw=null;camSolve(t,p,p);camera.position.copy(p);controls.target.copy(t);}else tween(p,t);return;} // behind and above the head chair, down the table
+ if(v==='over'){const t=new THREE.Vector3(0,0,0);tween(new THREE.Vector3().setFromSphericalCoords(28,.12,0).add(t),t);}/* from above the middle, as high as the outer walls still fill the frame */else{const p=V(meData.x,meData.y,.8);tween(p.clone().add(FOLLOW_OFF),p);}};
 
 // ---------------- input ----------------
 // Physical key codes, so W/A/S/D work on any keyboard layout (Arabic included).
 const MOVE_KEYS={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
-const keys={up:false,down:false,left:false,right:false};
-// a quick tap is a guaranteed short step, even when keyup lands before the next frame
-const taps=[];const pressed=d=>keys[d];
+const keys={up:false,down:false,left:false,right:false,shift:false};
+// a quick tap is 0.35 s of input through the same physics: a short natural step, never a jump
+const tapUntil={up:0,down:0,left:0,right:0};const pressed=d=>keys[d]||clock<tapUntil[d];
 const typing=e=>/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable;
+function cancelOwnerPlan(){meData.path=null;meData.then=null;meData.goingSit=false;meData.faceTo=null;meData.faceDone=null;}
 addEventListener('keydown',e=>{
+ keys.shift=e.shiftKey;
  if(e.key==='Escape'||e.code==='Escape'){closeSheet();return;}
  if(typing(e)||e.metaKey||e.ctrlKey||e.altKey)return;
  const dir=MOVE_KEYS[e.code];
- if(dir){keys[dir]=true;if(!e.repeat&&taps.length<8)taps.push(dir);meData.path=[];meData.then=null;e.preventDefault();if(view!=='follow')setView('follow');return;}
- if(e.code==='KeyE'||e.code==='Enter'){if(inMeetRoom()){openMeeting();e.preventDefault();}else if(nearest){openChat(nearest);e.preventDefault();}}
+ if(dir){keys[dir]=true;if(!e.repeat)tapUntil[dir]=clock+.35;cancelOwnerPlan();e.preventDefault();if(view!=='follow'&&!meData.seat)setView('follow');return;}
+ if(e.code==='KeyE'||e.code==='Enter'){if(inMeetRoom()){openMeeting();e.preventDefault();}else if(nearest){goTalk(nearest);e.preventDefault();}}
 });
-addEventListener('keyup',e=>{const dir=MOVE_KEYS[e.code];if(dir)keys[dir]=false;});
-window.__office={pos:()=>({x:Math.round(meData.x),y:Math.round(meData.y)}),keys:()=>({...keys}),frames:()=>frameCount};
+addEventListener('keyup',e=>{keys.shift=e.shiftKey;const dir=MOVE_KEYS[e.code];if(dir)keys[dir]=false;});
 // never leave a key stuck when the window loses focus
-const releaseKeys=()=>{for(const k in keys)keys[k]=false;taps.length=0;};
+const releaseKeys=()=>{for(const k in keys)keys[k]=false;for(const k in tapUntil)tapUntil[k]=0;};
 addEventListener('blur',releaseKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseKeys();});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let downAt=null;
 renderer.domElement.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY};const ae=document.activeElement;if(ae&&ae!==document.body&&ae!==renderer.domElement)ae.blur();renderer.domElement.focus({preventScroll:true});});
@@ -478,55 +985,244 @@ renderer.domElement.addEventListener('pointerup',e=>{
   if(o.userData.meetTv)return openMeeting('mchat');
   if(o.userData.screenKey){openChat(o.userData.screenKey);return tab('work');}
   if(o.userData.personKey)return goTalk(o.userData.personKey);
-  if(floorMeshes.includes(o)){if(view!=='follow')setView('follow');return routeTo({x:h.point.x/S+800,y:h.point.z/S+500});}
+  // the floor, or the floor under a desk / table / sofa: walk to the nearest free spot on your side of it
+  if(floorMeshes.includes(o)){if(meData.seat)return;if(view!=='follow')setView('follow');return routeTo({x:h.point.x/S+800,y:h.point.z/S+500});}
  }});
-function snapFree(p){if(free(p))return p;for(let r=6;r<160;r+=6)for(let a=0;a<16;a++){const q={x:p.x+r*Math.cos(a/16*6.283),y:p.y+r*Math.sin(a/16*6.283)};if(free(q))return q;}return null;}
-function routeTo(dst,then){dst=snapFree(dst);if(!dst)return;const a=roomOf(meData),b=roomOf(dst),path=[],cy=475;
- if(a!==b){if(a){path.push({x:a.door.x,y:a.row==='top'?a.door.y-34:a.door.y+34});path.push({x:a.door.x,y:cy});}if(b){path.push({x:b.door.x,y:cy});path.push({x:b.door.x,y:b.row==='top'?b.door.y-34:b.door.y+34});}}
- path.push(dst);meData.path=path;meData.then=then||null;}
-function goTalk(k){const s=BY[k];if(people[k].mv.at!=='desk')return openMeeting('mchat');if(Math.hypot(s.seat.x-meData.x,s.seat.y-meData.y)<95)return openChat(k);routeTo({x:s.seat.x+50,y:s.seat.y+40},()=>openChat(k));}
+function routeTo(dst,then){if(meData.seat||meData.tw)return false;const r=asOwner(()=>NAV.path(meData,dst));if(!r)return false;
+ meData.path=r.pts;meData.wp=0;meData.then=then||null;meData.faceTo=null;meData.faceDone=null;meData.pathV=r.len>600?ME_FAST:ME_V;return true;}
+// where the owner stands to talk to someone: beside his desk on the open side, about 1 m from him
+function visitOf(s){return asOwner(()=>{for(const v of[s.visit,{x:s.seat.x-78,y:s.seat.y}])if(NAV.ok(v.x,v.y))return v;const q=NAV.snap(s.visit.x,s.visit.y,meData);return q?{x:q.x,y:q.y}:s.visit;});}
+function goTalk(k){const s=BY[k],m=people[k].mv;if(m.at!=='desk')return openMeeting('mchat');if(meData.seat)return openChat(k);
+ const v=visitOf(s),face=()=>{meData.faceTo=Math.atan2(s.seat.x-meData.x,(s.seat.y-17)-meData.y);meData.faceT=0;meData.faceDone=()=>openChat(k);};
+ if(Math.hypot(v.x-meData.x,v.y-meData.y)<6)return face();
+ if(!routeTo(v,face))openChat(k);}
 window.goTalk=goTalk;
+// jump the owner straight to a member: beside his desk (or next to him if he is walking), facing him, camera follows
+function goToMember(k){const s=BY[k],m=people[k]?.mv;if(!s||!m)return;
+ let v=m.at==='desk'?visitOf(s):(asOwner(()=>NAV.snap(m.x+45,m.y,meData))||{x:m.x+45,y:m.y});
+ const tx=m.at==='desk'?s.seat.x:m.x,ty=m.at==='desk'?s.seat.y-17:m.y;
+ cancelOwnerPlan();meData.seat=null;meData.tw=null;meData.goingSit=false;meData.pose='standing';
+ Object.assign(meData,{x:v.x,y:v.y,heading:Math.atan2(tx-v.x,ty-v.y),vx:0,vy:0,gs:0,gsRaw:0,hv:0});
+ const d=V(v.x,v.y).sub(prevMe);camera.position.add(d);controls.target.add(d);
+ if(view!=='follow')setView('follow');
+ if(m.at==='desk')openChat(k);}
+
+// ---------------- "working now" list: click the chip, pick a member, go to him ----------------
+const wpop=document.createElement('div');wpop.id='wpop';document.body.appendChild(wpop);
+function workingNow(){return STAFF.filter(s=>people[s.key]&&people[s.key].status==='working');}
+function drawWorking(){const rows=workingNow();
+ wpop.innerHTML='<div class="hd">يعملون الآن · اضغط على أحدهم للانتقال إليه</div>'+(rows.length?rows.map(s=>{const p=people[s.key],act=p.hasBub?p.bub.textContent:'';
+  return `<button class="row" data-k="${s.key}"><span class="av" style="background:#${s.shirt.toString(16).padStart(6,'0')}">${esc(s.name[0])}</span><span class="tx"><div class="t">${esc(s.name)} <span>· ${esc(s.title)}</span></div>${act?`<div class="s">${esc(act)}</div>`:''}</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>`;}).join(''):'<div class="empty">لا أحد يعمل الآن</div>');}
+function placeWorking(){const c=document.getElementById('wChip');if(!c)return;const r=c.getBoundingClientRect();
+ wpop.style.top=(r.bottom+8)+'px';wpop.style.left=Math.max(8,Math.min(innerWidth-298,r.right-290))+'px';}
+window.toggleWorking=e=>{e.stopPropagation();if(wpop.style.display==='block'){closeWorking();return;}drawWorking();placeWorking();wpop.style.display='block';document.getElementById('wChip')?.classList.add('on');};
+function closeWorking(){wpop.style.display='none';document.getElementById('wChip')?.classList.remove('on');}
+wpop.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('.row');if(!b)return;closeWorking();goToMember(b.dataset.k);});
+document.addEventListener('click',e=>{if(wpop.style.display==='block'&&!e.target.closest('#wpop,#wChip'))closeWorking();});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeWorking();});
+addEventListener('resize',()=>{if(wpop.style.display==='block')placeWorking();});
+
+
+// ---------------- motion  ----------------
+// One controller for the owner and every staff member. Speeds in plan units per second (40 = 1 m):
+// the owner walks at 1.5 m/s (Shift 2.0), staff at 1.35 m/s; everyone accelerates and brakes like a person,
+// slides along whatever he touches, and the animation follows the ground speed, not the input.
+const ME_V=60,ME_FAST=80,STAFF_V=54,ACC_ME=80,DEC_ME=120,ACC_ST=64,DEC_ST=100;
+const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a)),easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function walkerStep(w,dir,vmax,dt,acc,dec){let sp=Math.hypot(w.vx,w.vy);
+ if(dir){let hx=dir.x,hy=dir.y;if(sp>=8){hx=w.vx/sp;hy=w.vy/sp;}
+  const ang=Math.atan2(hx*dir.y-hy*dir.x,hx*dir.x+hy*dir.y);let target=vmax;
+  if(Math.abs(ang)>2.1)target=0; // reversing: brake first, then set off the other way
+  else{const t=Math.max(-6*dt,Math.min(6*dt,ang)),c=Math.cos(t),s=Math.sin(t);[hx,hy]=[hx*c-hy*s,hx*s+hy*c];}
+  sp=sp<target?Math.min(target,sp+acc*dt):Math.max(target,sp-dec*dt);w.vx=hx*sp;w.vy=hy*sp;}
+ else if(sp>0){const n=Math.max(0,sp-dec*dt);w.vx*=n/sp;w.vy*=n/sp;}
+ // pushing into something does not build up speed that is not being made
+ sp=Math.hypot(w.vx,w.vy);const cap=w.gsRaw+40;if(sp>cap){w.vx*=cap/sp;w.vy*=cap/sp;}
+ const p={x:w.x+w.vx*dt,y:w.y+w.vy*dt};slideOut(p,{x:w.vx,y:w.vy});
+ if(NAV.dist(p.x,p.y)<BODY-2){const q=NAV.snap(p.x,p.y,w);if(q){p.x=q.x;p.y=q.y;}w.vx=w.vy=0;w.gsRaw=w.gs=0;w.x=p.x;w.y=p.y;return;} // wedged (only after a teleport): step to the nearest free spot
+ const dx=p.x-w.x,dy=p.y-w.y,d=Math.hypot(dx,dy);w.gsRaw=d/Math.max(dt,1e-4);if(d>1e-3){w.ax=dx/d;w.ay=dy/d;}
+ w.x=p.x;w.y=p.y;w.gs+=(w.gsRaw-w.gs)*Math.min(1,dt/.1);}
+// heading: a critically damped spring toward the direction actually travelled, turn rate capped
+function faceStep(w,dt,target,walking){const dh=wrapA(target-w.heading),om=10;w.hv+=(om*om*dh-2*om*w.hv)*dt;const cap=walking?4:2.5;w.hv=Math.max(-cap,Math.min(cap,w.hv));w.heading=wrapA(w.heading+w.hv*dt);}
+// path following: next visible waypoint, slow for sharp corners, brake to stop exactly at the end
+function followStep(w,vmax,dec){const P=w.path;
+ while(w.wp<P.length-1){const a=P[w.wp],d=Math.hypot(a.x-w.x,a.y-w.y);if(d<14||(d<70&&NAV.los(w,P[w.wp+1],BODY-1)))w.wp++;else break;}
+ const t=P[w.wp],dx=t.x-w.x,dy=t.y-w.y,d=Math.hypot(dx,dy);
+ let rem=d;for(let i=w.wp+1;i<P.length;i++)rem+=Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y);
+ if(w.wp===P.length-1&&d<1.5){if(w.gs<8){if(NAV.ok(t.x,t.y,BODY-.5)){w.x=t.x;w.y=t.y;}w.vx=w.vy=0;w.path=null;return{done:true};}return{dir:null,vmax:0};}
+ let v=Math.min(vmax,Math.sqrt(2*dec*.85*Math.max(0,rem-.5))+2);
+ if(w.wp<P.length-1&&d<40){const n=P[w.wp+1],ux=dx/d,uy=dy/d,nx=n.x-t.x,ny=n.y-t.y,nl=Math.hypot(nx,ny)||1,th=Math.acos(Math.max(-1,Math.min(1,(ux*nx+uy*ny)/nl)));
+  if(th>.3)v=Math.min(v,Math.sqrt(60*Math.min(400,24/Math.tan(th/2))));}
+ return{dir:{x:dx/d,y:dy/d},vmax:v};}
+function startTw(w,x1,y1,h1,dur,then){w.tw={x0:w.x,y0:w.y,h0:w.heading,x1,y1,h1,dur:reduced?.25:dur,k:0,then};w.vx=w.vy=0;}
+function tweenStep(w,dt){const t=w.tw;t.k=Math.min(1,t.k+dt/t.dur);const e=easeIO(t.k);w.x=t.x0+(t.x1-t.x0)*e;w.y=t.y0+(t.y1-t.y0)*e;w.heading=wrapA(t.h0+wrapA(t.h1-t.h0)*e);w.hv=0;w.gs=w.gsRaw=0;
+ if(t.k>=1){w.tw=null;if(t.then)t.then();}}
+// nudge: when the way straight ahead is blocked but there is a clear path a little to one side, steer toward that side
+function findNudge(w,dir){const px=-dir.y,py=dir.x;
+ for(let s=4;s<=34;s+=3)for(const sg of(w.vx*px+w.vy*py>=0?[1,-1]:[-1,1])){const q={x:w.x+px*s*sg,y:w.y+py*s*sg};
+  if(NAV.los(w,q,BODY-.5)&&NAV.los(q,{x:q.x+dir.x*30,y:q.y+dir.y*30},BODY-.5))return{x:px*sg,y:py*sg};}return null;}
+// people never pass through each other: overlapping bodies are pushed apart (half each; a man in a transition does not move)
+function separate(list){for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const a=list[i],b=list[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=2*BODY;
+ if(d>=m||d<1e-4||(a.tw&&b.tw))continue;const nx=dx/d,ny=dy/d,o=m-d,wa=a.tw?0:b.tw?1:.5,wb=1-wa;
+ a.x-=nx*o*wa;a.y-=ny*o*wa;b.x+=nx*o*wb;b.y+=ny*o*wb;
+ for(const [w,s] of[[a,-1],[b,1]]){if(w.tw)continue;const vn=(w.vx*nx+w.vy*ny)*s;if(vn<0){w.vx-=nx*vn*s;w.vy-=ny*vn*s;}if(w===meData)asOwner(()=>slideOut(w));else slideOut(w);}}}
+// chairs in the meeting room ease between tucked, pulled out and occupied
+function chairTo(k,pos,dur){const c=MCHAIR[k];if(!c)return;c.tw={x0:c.cur.x,y0:c.cur.y,x1:pos.x,y1:pos.y,k:0,dur:reduced?.25:dur};}
+function chairsStep(dt){for(const k in MCHAIR){const c=MCHAIR[k];if(!c.tw)continue;const t=c.tw;t.k=Math.min(1,t.k+dt/t.dur);const e=easeIO(t.k);c.cur.x=t.x0+(t.x1-t.x0)*e;c.cur.y=t.y0+(t.y1-t.y0)*e;
+ const v=V(c.cur.x,c.cur.y);c.g.position.x=v.x;c.g.position.z=v.z;if(t.k>=1)c.tw=null;}}
+
+// ---------------- staff trips: desk <-> meeting, all path-found ----------------
+const deskSpot=s=>({x:s.seat.x,y:s.seat.y}),deskExit=s=>({x:s.seat.x,y:s.desk.y+64});
+const goingTo=m=>m.at==='desk'||m.at==='meeting'?m.at:m.dest;
+function sendTo(s,where){const p=people[s.key],m=p.mv;
+ if(m.tw){m.next=where;return;}
+ if(goingTo(m)===where&&m.at!=='walking')return;
+ if(m.at==='walking'&&m.dest===where)return;
+ m.next=null;m.dest=where;
+ if(m.at==='desk'){m.at='leaving';m.pose='standing';const e=deskExit(s);startTw(m,e.x,e.y,Math.PI,.9,()=>{const w=m.next||where;m.next=null;walkTo(s,w);});}
+ else if(m.at==='meeting'){const k=SEAT_OF[s.key],st=SEATS[k];m.at='leaving';chairTo(k,st.pull,.5);m.pose='standing';
+  startTw(m,st.app.x,st.app.y,st.h,.9,()=>{setTimeout(()=>chairTo(k,st.tuck,.6),900);const w=m.next||where;m.next=null;walkTo(s,w);});}
+ else walkTo(s,where);}
+function walkTo(s,where){const m=people[s.key].mv;m.dest=where;const goal=where==='meeting'?SEATS[SEAT_OF[s.key]].app:deskExit(s);
+ const r=NAV.path(m,goal);m.at='walking';m.path=r?r.pts:[{...goal}];m.wp=0;m.stuckT=0;m.goal=goal;}
+function arrived(s){const p=people[s.key],m=p.mv;m.path=null;
+ if(m.next&&m.next!==m.dest){const n=m.next;m.next=null;return walkTo(s,n);}m.next=null;
+ if(m.dest==='meeting'){if(!meeting)return walkTo(s,'desk');const k=SEAT_OF[s.key],st=SEATS[k];m.at='sitting';chairTo(k,st.pull,.5);
+  startTw(m,m.x,m.y,st.h,.5,()=>{m.pose='seated';chairTo(k,{x:st.x,y:st.y},1.0);startTw(m,st.x,st.y,st.h,1.0,()=>{m.at='meeting';after(s);});});}
+ else{m.at='sitting';startTw(m,m.x,m.y,Math.PI,.35,()=>{m.pose='seated';const d=deskSpot(s);startTw(m,d.x,d.y,Math.PI,.9,()=>{m.at='desk';after(s);});});}}
+function after(s){const m=people[s.key].mv,n=m.next;m.next=null;if(n&&n!==m.at)sendTo(s,n);else if(m.at==='meeting'&&!meeting)sendTo(s,'desk');}
+
+// ---------------- the owner's chair at the head of the table ----------------
+function ownerGoSit(){if(meData.seat||meData.goingSit||meData.tw)return;const st=SEATS.H;if(!routeTo(st.app,()=>{meData.goingSit=false;ownerSit();}))return;meData.goingSit=true;}
+function ownerSit(){const st=SEATS.H;chairTo('H',st.pull,.5);startTw(meData,meData.x,meData.y,st.h,.5,()=>{meData.pose='seated';chairTo('H',{x:st.x,y:st.y},1.0);
+ startTw(meData,st.x,st.y,st.h,1.0,()=>{meData.seat='H';setView('seat');});});}
+function ownerStand(){if(!meData.seat)return;const st=SEATS.H;meData.seat=null;chairTo('H',st.pull,.5);meData.pose='standing';
+ startTw(meData,st.app.x,st.app.y,st.h,.9,()=>{chairTo('H',st.tuck,.6);});setView('follow');}
 
 // ---------------- loop ----------------
 let nearest=null,last=performance.now(),clock=0;const prevMe=V(800,478);
 let frameCount=0;
 function frame(t){
  frameCount++;
- const dt=Math.min(.05,(t-last)/1000);last=t;clock+=dt;
+ const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;clock+=dt;renderer.info.reset();
  const f=new THREE.Vector3();camera.getWorldDirection(f);f.y=0;f.normalize();const r=new THREE.Vector3(-f.z,0,f.x);
  const mv=new THREE.Vector3();
  if(pressed('up'))mv.add(f);if(pressed('down'))mv.sub(f);if(pressed('right'))mv.add(r);if(pressed('left'))mv.sub(r);
- if(mv.lengthSq()===0&&meData.path.length){const w=meData.path[0],dx=w.x-meData.x,dy=w.y-meData.y,d=Math.hypot(dx,dy);
-  if(d<5){meData.path.shift();if(!meData.path.length&&meData.then){const fn=meData.then;meData.then=null;fn();}}else mv.set(dx/d,0,dy/d);}
- let stepDist=0;
- if(mv.lengthSq()===0&&taps.length){const d=taps.shift();if(d==='up')mv.add(f);if(d==='down')mv.sub(f);if(d==='right')mv.add(r);if(d==='left')mv.sub(r);stepDist=22;}
- else if(mv.lengthSq()>0&&(keys.up||keys.down||keys.left||keys.right))taps.length=0;
- const moving=mv.lengthSq()>0;
- if(moving){mv.normalize();const sp=stepDist||240*dt,nx=meData.x+mv.x*sp,ny=meData.y+mv.z*sp;
-  if(free({x:nx,y:ny})){meData.x=nx;meData.y=ny;}else{if(free({x:nx,y:meData.y}))meData.x=nx;else if(free({x:meData.x,y:ny}))meData.y=ny;}
-  const target=Math.atan2(mv.x,mv.z);let dh=target-meData.heading;dh=Math.atan2(Math.sin(dh),Math.cos(dh));meData.heading+=dh*Math.min(1,dt*12);}
+ const inDir=mv.lengthSq()>1e-6?(mv.normalize(),{x:mv.x,y:mv.z}):null;
+ // ---- the owner ----
+ // seated staff are fixed circles in the owner's collision field , so he can never walk through a seated man
+ NAV.setDyn(STAFF.map(s=>people[s.key].mv).filter(m=>m.pose==='seated').map(m=>({x:m.x,y:m.y,r:BODY})));
+ NAV.mode(true);
+ if(meData.tw)tweenStep(meData,dt);
+ else if(meData.seat){if(inDir)ownerStand();}
+ else{let dir=null,vmax=keys.shift?ME_FAST:ME_V;
+  if(inDir){if(meData.path)cancelOwnerPlan();dir=inDir;
+   const intended=Math.hypot(meData.vx,meData.vy);
+   meData.blockT=intended>10&&meData.gsRaw<.35*intended?meData.blockT+dt:0;
+   if(meData.nudge&&(meData.nudge.ix*inDir.x+meData.nudge.iy*inDir.y<.95||clock-meData.nudge.t0>1.6||NAV.los(meData,{x:meData.x+inDir.x*24,y:meData.y+inDir.y*24},BODY-.5)))meData.nudge=null;
+   if(!meData.nudge&&meData.blockT>.12){const sd=findNudge(meData,inDir);if(sd)meData.nudge={...sd,ix:inDir.x,iy:inDir.y,t0:clock};meData.blockT=0;}
+   if(meData.nudge){const nx=inDir.x*.4+meData.nudge.x*.6,ny=inDir.y*.4+meData.nudge.y*.6,l=Math.hypot(nx,ny);dir={x:nx/l,y:ny/l};}}
+  else{meData.nudge=null;meData.blockT=0;
+   if(meData.path){const fr=followStep(meData,meData.pathV,DEC_ME);if(fr.done){const fn=meData.then;meData.then=null;if(fn)fn();}else{dir=fr.dir;vmax=fr.vmax;}
+    if(meData.path&&meData.gs<4){meData.stuckT+=dt;if(meData.stuckT>.8){meData.stuckT=0;const g=meData.path[meData.path.length-1],rr=NAV.path(meData,g);if(rr){meData.path=rr.pts;meData.wp=0;}}}else meData.stuckT=0;}}
+  walkerStep(meData,dir,vmax,dt,ACC_ME,DEC_ME);}
+ NAV.mode(false);
+ // ---- staff ----
+ const bodies=meData.seat?[]:[meData];
+ for(const s of STAFF){const m=people[s.key].mv;
+  if(m.tw)tweenStep(m,dt);
+  else if(m.at==='walking'){const fr=m.path?followStep(m,STAFF_V,DEC_ST):{done:true};
+   if(fr.done){walkerStep(m,null,0,dt,ACC_ST,DEC_ST);arrived(s);}
+   else{walkerStep(m,fr.dir,fr.vmax,dt,ACC_ST,DEC_ST);
+    if(m.gs<4){m.stuckT+=dt;if(m.stuckT>.8){m.stuckT=0;const rr=NAV.path(m,m.goal);if(rr){m.path=rr.pts;m.wp=0;}}}else m.stuckT=0;}}
+  if(m.pose==='standing')bodies.push(m);}
+ separate(bodies);
+ chairsStep(dt);
+ // ---- headings ----
+ for(const w of[meData,...STAFF.map(s=>people[s.key].mv)]){if(w.tw)continue;
+  if(w.gs>8)faceStep(w,dt,Math.atan2(w.ax,w.ay),true);else if(w===meData&&inDir&&!w.seat)faceStep(w,dt,Math.atan2(inDir.x,inDir.y),false); /* pushing against something: finish turning toward the key */else if(w.faceTo!=null){faceStep(w,dt,w.faceTo,false);}}
+ // facing before talking : the chat opens once he is turned (error < 0.12 rad) or after 0.45 s, but the turn itself always finishes:
+ // faceTo is kept until the error is under 0.03 rad and the spin has settled (safety stop at 3 s)
+ if(meData.faceTo!=null&&!meData.path&&!meData.tw){meData.faceT=(meData.faceT||0)+dt;const err=Math.abs(wrapA(meData.faceTo-meData.heading));
+  if(meData.faceDone&&(err<.12||meData.faceT>.45)){const fn=meData.faceDone;meData.faceDone=null;fn();}
+  if(!meData.faceDone&&((err<.03&&Math.abs(meData.hv)<.3)||meData.faceT>3)){meData.faceTo=null;meData.hv=0;}}
+ // ---- the owner's figure ----
  const mp=V(meData.x,meData.y);me.position.copy(mp);me.rotation.y=meData.heading;
- const u=me.userData.rig,sw=moving&&!reduced?Math.sin(clock*11)*.55:0;u.lL.rotation.x=sw;u.lR.rotation.x=-sw;u.aL.rotation.x=-sw*.7;u.aR.rotation.x=sw*.7;u.body.position.y=moving&&!reduced?Math.abs(Math.sin(clock*11))*.04:0;
- if(view==='follow'&&!tw){const d=mp.clone().sub(prevMe);camera.position.add(d);controls.target.add(d);}
+ const meSeated=meData.pose==='seated';
+ {const u=me.userData.rig,amp=reduced?0:Math.min(1,meData.gs/60)*.55;meData.swing=(meData.swing||0)+dt*meData.gs/40*5.2;const sw=Math.sin(meData.swing)*amp;
+  u.lL.rotation.x=sw;u.lR.rotation.x=-sw;u.aL.rotation.x=-sw*.7;u.aR.rotation.x=sw*.7;}
+ if(me.userData.av){driveAv(me.userData.av,meSeated?'table':'loco',dt,{speed:meData.gs/40,seat:meSeated?.12:0});me.userData.tagO.position.y=meSeated?1.62:2.05;}
+ {const b=me.userData.blob;b.material.opacity+=((meSeated?0:.35)-b.material.opacity)*Math.min(1,dt*6);ring.visible=!meSeated;}
+ if(camera.position.distanceToSquared(camOut)>1e-8){camWant.copy(camera.position);camCut=true;} // moved from outside the frame (look, teleport): no easing
+ camera.position.copy(camWant);
+ if(view==='follow'&&!tw){const d=_cn.set(mp.x,.8,mp.z).sub(controls.target);camera.position.add(d);controls.target.add(d);} // the follow view looks at the owner himself (no drift)
  prevMe.copy(mp);
- if(tw){tw.k=Math.min(1,tw.k+dt*1.4);const e=1-Math.pow(1-tw.k,3);camera.position.lerpVectors(tw.p0,tw.p1,e);controls.target.lerpVectors(tw.t0,tw.t1,e);if(tw.k>=1)tw=null;}
- for(const s of STAFF){const p=people[s.key],ru=p.g.userData.rig,m=p.mv;let walking=false;
-  if(m.path.length){const w=m.path[0],dx=w.x-m.x,dy=w.y-m.y,d=Math.hypot(dx,dy),sp=150*dt;
-   if(d<=sp){m.x=w.x;m.y=w.y;m.path.shift();}else{m.x+=dx/d*sp;m.y+=dy/d*sp;let dh=Math.atan2(dx,dy)-m.heading;dh=Math.atan2(Math.sin(dh),Math.cos(dh));m.heading+=dh*Math.min(1,dt*10);}
-   walking=m.path.length>0;
-   if(!walking)arrived(s);}
-  p.g.position.copy(V(m.x,m.y,walking?.4:0));p.g.rotation.y=m.heading;
-  if(walking){const sw=reduced?0:Math.sin(clock*9+s.i)*.5;ru.lL.rotation.x=sw;ru.lR.rotation.x=-sw;ru.aL.rotation.x=-sw*.6;ru.aR.rotation.x=sw*.6;ru.head.rotation.x=0;}
+ if(tw){tw.k=Math.min(1,tw.k+dt*(reduced?1e3:1/1.2));const e=1-Math.pow(1-tw.k,3);camera.position.lerpVectors(tw.p0,tw.p1,e);controls.target.lerpVectors(tw.t0,tw.t1,e);if(tw.k>=1){camera.position.copy(tw.want);tw=null;}}
+ // ---- staff figures ----
+ for(const s of STAFF){const p=people[s.key],ru=p.g.userData.rig,m=p.mv,seated=m.pose==='seated',av=p.g.userData.av;
+  const atMeet=m.at==='meeting'||(m.dest==='meeting'&&m.at==='sitting');
+  p.g.position.copy(V(m.x,m.y,!seated&&!av?.4:0));p.g.rotation.y=m.heading;
+  if(av){const st=!seated?'loco':atMeet?(clock<p.meetUntil&&!reduced?'talk':'table'):p.status==='working'?'table':'sit';
+   driveAv(av,st,dt,{speed:m.gs/40,typing:seated&&m.at==='desk'&&p.status==='working',seat:!seated?0:atMeet?.12:DESK_FWD});
+   const ty=seated?1.58:2.02;p.tagO.position.set(0,ty,av.off);p.bubO.position.set(0,ty+.55,av.off);p.talkO.position.y=seated?1.25:1.6;}
+  {const b=p.g.userData.blob;b.material.opacity+=((seated?0:.35)-b.material.opacity)*Math.min(1,dt*6);}
+  if(!seated){const amp=reduced?0:Math.min(1,m.gs/54)*.5;m.swing=(m.swing||0)+dt*m.gs/40*5.2;const sw=Math.sin(m.swing)*amp;ru.lL.rotation.x=sw;ru.lR.rotation.x=-sw;ru.aL.rotation.x=-sw*.6;ru.aR.rotation.x=sw*.6;ru.head.rotation.x=0;}
   else{ru.lL.rotation.x=ru.lR.rotation.x=-Math.PI/2;
    if(p.status==='working'&&m.at==='desk'&&!reduced){ru.aL.rotation.x=-1.05+Math.sin(clock*18)*.08;ru.aR.rotation.x=-1.05+Math.sin(clock*18+1.7)*.08;ru.head.rotation.x=.08;}
-   else if(m.at==='meeting'){ru.aL.rotation.x=ru.aR.rotation.x=-.8;ru.head.rotation.x=clock<p.meetUntil&&!reduced?Math.sin(clock*2.4)*.05:0;}
+   else if(atMeet){ru.aL.rotation.x=ru.aR.rotation.x=-.8;ru.head.rotation.x=0;}
    else{ru.aL.rotation.x=ru.aR.rotation.x=-1.05;ru.head.rotation.x=0;}}}
  for(const s of STAFF){const p=people[s.key];p.bubO.visible=(p.hasBub||clock<p.meetUntil)&&view==='follow'&&Math.hypot(p.mv.x-meData.x,p.mv.y-meData.y)<420;}
- let best=null,bd=95;if(!inMeetRoom())for(const s of STAFF){const m=people[s.key].mv;if(m.at!=='desk')continue;const d=Math.hypot(m.x-meData.x,m.y-meData.y);if(d<bd){bd=d;best=s.key;}}
+ let best=null,bd=70;if(!inMeetRoom())for(const s of STAFF){const m=people[s.key].mv;if(m.at!=='desk')continue;const v=s.visit,d=Math.hypot(v.x-meData.x,v.y-meData.y);if(d<bd){bd=d;best=s.key;}}
  if(best!==nearest){if(nearest)people[nearest].talk.classList.remove('on');nearest=best;if(nearest)people[nearest].talk.classList.add('on');}
- const rm=roomOf(meData);const ht=inMeetRoom()?(meeting?'أنت في غرفة الاجتماعات — اضغط E لفتح النقاش':'أنت في غرفة الاجتماعات — اضغط E لبدء الاجتماع'):nearest?`أنت بجانب ${BY[nearest].name} — اضغط E للتحدث`:`أنت في ${rm?rm.name:'الممر'}`;const hEl=document.getElementById('hint');if(hEl.textContent!==ht)hEl.textContent=ht;
- controls.update();renderer.render(scene,camera);labels.render(scene,camera);requestAnimationFrame(frame);
+ const rm=roomOf(meData);const ht=meData.seat?'أنت في مقعد المدير — اضغط E لفتح النقاش، أو أي سهم للقيام':inMeetRoom()?(meeting?'أنت في غرفة الاجتماعات — اضغط E للجلوس وفتح النقاش':'أنت في غرفة الاجتماعات — اضغط E لبدء الاجتماع'):nearest?`أنت بجانب ${BY[nearest].name} — اضغط E للتحدث`:`أنت في ${rm?rm.name:'الممر'}`;const hEl=document.getElementById('hint');if(hEl.textContent!==ht)hEl.textContent=ht;
+ clampTarget(controls.target);controls.update();camWant.copy(camera.position);
+ camBodies.length=0;for(const w of[meData,...STAFF.map(s=>people[s.key].mv)])camBodies.push({x:w.x,y:w.y,top:w.pose==='seated'?1.45:1.85});
+ camSolve(controls.target,camWant,camOut);
+ // a held camera eases (in fast, back out slowly) instead of jumping; an eased point is used only if it is itself clear
+ _cn.subVectors(camOut,controls.target);
+ if(!camCut&&!tw&&(camHeld||camHeldPrev)){const L0=camShownOff.length(),L1=_cn.length(),k=1-Math.exp(-dt*(L1<L0?14:3.5));
+  _cp.copy(camShownOff).lerp(_cn,k).add(controls.target);if(camClear(_cp)&&camOK(_cp,controls.target))camOut.copy(_cp);}
+ camShownOff.subVectors(camOut,controls.target);camHeldPrev=camHeld;camCut=false;
+ camera.position.copy(camOut);camera.lookAt(controls.target);
+ // the shown camera is always inside, so the outer walls always stand at full height (the low cut-away stays as a safety net)
+ for(const w of OUTER){const out=(camera.position.x-w.mid.x)*w.n.x+(camera.position.z-w.mid.z)*w.n.z>0;if(w.out!==out){w.out=out;w.full.visible=!out;w.low.visible=out;for(const o of w.extra)o.visible=!out;}}
+if(quality===2&&composer)composer.render(dt);else renderer.render(scene,camera);labels.render(scene,camera);
+ // frame-time watch: if the average stays above ~23 ms (under ~43 fps) drop one quality step (AO first, then pixels and shadows)
+ if(!document.hidden&&raw<.2&&clock>perf.settle){perf.acc+=raw;perf.n++;if(perf.n>=90){perf.ms=perf.acc/perf.n*1000;perf.fps=1000/perf.ms;perf.acc=perf.n=0;
+  perf.bad=perf.ms>23?perf.bad+1:0;
+  if(perf.bad>=2&&quality>0&&!QS.has('q')){perf.bad=0;perf.drops.push({from:quality,ms:+perf.ms.toFixed(1)});applyQuality(quality-1);perf.settle=clock+3;}}}
+ requestAnimationFrame(frame);
 }
+// debug and test hooks (for the tester)
+const tv3=new THREE.Vector3();
+window.__office={pos:()=>({x:Math.round(meData.x),y:Math.round(meData.y)}),keys:()=>({...keys}),frames:()=>frameCount,
+ perf:()=>({quality,fps:+perf.fps.toFixed(1),ms:+perf.ms.toFixed(1),drops:perf.drops,calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
+ avatars:()=>Object.fromEntries([['me',!!me.userData.av],...STAFF.map(s=>[s.key,!!people[s.key].g.userData.av])]),setQuality:q=>applyQuality(q),
+ staff:()=>STAFF.map(s=>{const p=people[s.key],m=p.mv;return{key:s.key,status:p.status,at:m.at,dest:m.dest,pose:m.pose,clip:p.g.userData.av?.cur,x:+m.x.toFixed(1),y:+m.y.toFixed(1),speed:+(m.gs/40).toFixed(2)};}),
+ bench:(n=30,q=quality)=>{const keep=quality;if(q!==quality)applyQuality(q);const gl=renderer.getContext(),px=new Uint8Array(4),one=()=>{if(quality===2&&composer)composer.render(1/60);else renderer.render(scene,camera);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);};one();one();const t0=performance.now();for(let i=0;i<n;i++)one();const ms=(performance.now()-t0)/n;if(keep!==quality)applyQuality(keep);return{quality:q,ms:+ms.toFixed(2),fps:+(1000/ms).toFixed(1),dpr:renderer.getPixelRatio(),calls:renderer.info.render.calls,tris:renderer.info.render.triangles};},
+ look:(p,t)=>{tw=null;camera.position.set(...p);controls.target.set(...t);},
+ cam:()=>{const r=v=>[+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(2)];return{pos:r(camera.position),want:r(camWant),target:r(controls.target),dist:+camera.position.distanceTo(controls.target).toFixed(2),scale:+camScale.toFixed(3),ok:camOK(camera.position,controls.target),view};},
+ // independent check for the tester: render once with a magenta sky and the outside ground hidden, count pixels that see outside
+ outside:(w=160)=>{const h=Math.max(1,Math.round(w/camera.aspect)),rt=new THREE.WebGLRenderTarget(w,h),bg=scene.background,fg=scene.fog,gv=outsideGround.visible;
+  scene.background=new THREE.Color(1,0,1);scene.fog=null;outsideGround.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,camera);const px=new Uint8Array(w*h*4);renderer.readRenderTargetPixels(rt,0,0,w,h,px);
+  renderer.setRenderTarget(null);scene.background=bg;scene.fog=fg;outsideGround.visible=gv;rt.dispose();let n=0;for(let i=0;i<px.length;i+=4)if(px[i]>200&&px[i+1]<60&&px[i+2]>200)n++;return{pixels:n,of:w*h};},
+ camCheck:()=>({clear:camClear(camera.position),ok:camOK(camera.position,controls.target),los:+camLos(controls.target,camera.position).toFixed(3),held:camHeld}),
+ // independent check: cast an n x n grid of rays through the frame and report the nearest surface any of them meets (m)
+ nearHit:(n=7)=>{const rc=new THREE.Raycaster(),v2=new THREE.Vector2();let min=Infinity,what='';rc.near=0;rc.far=50;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){v2.set(i/(n-1)*2-1,j/(n-1)*2-1);rc.setFromCamera(v2,camera);const h=rc.intersectObjects(scene.children,true).find(h=>h.object.visible&&h.object.isMesh&&h.object.material&&!(Array.isArray(h.object.material)?false:h.object.material.opacity<.3));
+   if(h&&h.distance<min){min=h.distance;what=h.object.name||h.object.parent?.name||h.object.type;}}return{min:+min.toFixed(2),what};},
+ nav:{dist:(x,y,staff)=>+(staff?NAV.dist(x,y):asOwner(()=>NAV.dist(x,y))).toFixed(2),path:(a,b,staff)=>{const r=staff?NAV.path(a,b):asOwner(()=>NAV.path(a,b));return r&&{pts:r.pts.map(p=>({x:+p.x.toFixed(1),y:+p.y.toFixed(1)})),len:+r.len.toFixed(1),ms:+NAV.lastMs.toFixed(2)};},body:BODY},
+ walker:k=>{const w=k==='me'?meData:people[k]?.mv,h=k==='me'?me:people[k]?.g;if(!w)return null;const av=h.userData.av;
+  return{x:+w.x.toFixed(2),y:+w.y.toFixed(2),speed:+(w.gs/40).toFixed(3),heading:+w.heading.toFixed(3),clip:av?.cur,weights:av?Object.fromEntries(Object.entries(av.w).filter(([,v])=>v>.001).map(([k,v])=>[k,+v.toFixed(2)])):null,seated:w.pose==='seated',dist:+NAV.dist(w.x,w.y).toFixed(2),path:!!w.path,tw:!!w.tw};},
+ press:(code,ms=500)=>{const d=MOVE_KEYS[code];if(code==='ShiftLeft'){keys.shift=true;setTimeout(()=>keys.shift=false,ms);return;}if(!d)return;keys[d]=true;tapUntil[d]=clock+.35;cancelOwnerPlan();if(ms>0)setTimeout(()=>{keys[d]=false;},ms);},
+ release:releaseKeys,
+ teleport:(x,y,h=meData.heading)=>{cancelOwnerPlan();meData.seat=null;meData.tw=null;meData.pose='standing';Object.assign(meData,{x,y,heading:h,vx:0,vy:0,gs:0,gsRaw:0,hv:0});const v=V(x,y),d=v.clone().sub(prevMe);camera.position.add(d);controls.target.add(d);},
+ seats:()=>Object.fromEntries(Object.entries(SEATS).map(([k,s])=>[k,{x:s.x,y:s.y,who:k==='H'?'owner':Object.keys(SEAT_OF).find(m=>SEAT_OF[m]===k)||'spare',chair:{x:+MCHAIR[k].cur.x.toFixed(1),y:+MCHAIR[k].cur.y.toFixed(1)}}])),
+ feet:k=>{const h=k&&k!=='me'?people[k]?.g:me,av=h?.userData.av;if(!av)return null;return av.toes.map(b=>{b.getWorldPosition(tv3);return{x:+tv3.x.toFixed(3),y:+tv3.y.toFixed(3),z:+tv3.z.toFixed(3)};});},
+ visit:k=>visitOf(BY[k]),goTalk:k=>goTalk(k),routeTo:(x,y)=>routeTo({x,y}),meeting:()=>({on:meeting,seat:meData.seat}),startMeeting:()=>openMeeting('mchat'),endMeeting:()=>window.endMeeting(),
+ sheet:()=>({open,sheetMode}),
+ // draw-call budget: visible meshes grouped by their top-level holder and by material
+ meshStats:(detail)=>{const by={},mats={};let n=0;scene.traverseVisible(o=>{if(!o.isMesh&&!o.isSkinnedMesh)return;n++;let p=o;while(p.parent&&p.parent!==scene&&p.parent!==building)p=p.parent;const k=(p.parent===building?'building/':'')+(p.name||p.type)+(p.userData.personKey?':'+p.userData.personKey:'')+(detail?'#'+p.id+' '+[].concat(o.material)[0].color?.getHexString()+' '+o.geometry.type:'');by[k]=(by[k]||0)+1;const mk=[].concat(o.material).map(m=>m.type).join('+');mats[mk]=(mats[mk]||0)+1;});return{n,by:Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,detail?500:25),mats};}};
 
 // ---------------- monitor textures ----------------
 const base=p=>String(p||'').split('/').pop();
@@ -566,17 +1262,22 @@ async function poll(){
  const sh={};for(const a of s.agents){const r=roleOf(a.label);(sh[r.key]=sh[r.key]||[]).push({...a,r});}
  let w=0,d=0;
  for(const st of STAFF){const a=(sh[st.key]||[]).slice(-1)[0],p=people[st.key];
-  const status=!a||a.status==='failed'?'waiting':a.status==='working'?'working':'done';p.status=status;if(status==='working')w++;if(status==='done')d++;
-  if(status==='working'&&(p.mv.at==='meeting'||p.mv.dest==='meeting'))sendTo(st,'desk');
-  else if(meeting&&status!=='working'&&p.mv.at==='desk'&&!p.mv.next&&takeChair(st))sendTo(st,'meeting');
+  const mainS=st.key==='manager'?(TEAM&&TEAM.main):null; // the Executive Manager is the main Claude Code session
+  const status=st.key==='manager'?(mainS&&mainS.status==='working'?'working':'waiting'):!a||a.status==='failed'?'waiting':a.status==='working'?'working':'done';p.status=status;if(status==='working')w++;if(status==='done')d++;
+  const tgt=goingTo(p.mv);
+  if(st.key!=='manager'&&status==='working'&&tgt==='meeting')sendTo(st,'desk');
+  else if(meeting&&(status!=='working'||st.key==='manager')&&tgt==='desk'&&!p.mv.next)sendTo(st,'meeting');
   p.tag.querySelector('.st').innerHTML=stIc(status);
-  if(status==='working'){const la=[...a.events].reverse().find(e=>e.kind==='act');const pre=a.r.fix?`إصلاح ${a.r.fix} · `:a.r.round>1?`جولة ${a.r.round} · `:'';
+  if(st.key==='manager'){const la=mainS&&mainS.last;p.bub.innerHTML=la?`${VERB[la.verb]||''} <b>${esc(String(la.text).slice(0,60))}</b>`:'أتابع طلباتك';p.hasBub=status==='working';
+   if(status==='working')fetch('/screen?key=manager',{cache:'no-store'}).then(r=>r.json()).then(list=>{const docs=list.filter(isDoc);drawScreen(st,'working',docs[docs.length-1],list.filter(e=>e.tool==='Bash').slice(-1)[0]);}).catch(()=>{});
+   else drawScreen(st,'waiting',null,null);}
+  else if(status==='working'){const la=[...a.events].reverse().find(e=>e.kind==='act');const pre=st.key==='architect'&&a.r.order?`خطة الطلب ${a.r.order} · `:a.r.fix?`إصلاح ${a.r.fix} · `:a.r.round>1?`جولة ${a.r.round} · `:'';
    p.bub.innerHTML=la?`${pre}${VERB[la.verb]||''} <b>${esc(String(la.text).slice(0,60))}</b>`:`${pre}أبدأ العمل…`;p.hasBub=true;
    fetch('/screen?key='+st.key,{cache:'no-store'}).then(r=>r.json()).then(list=>{const docs=list.filter(isDoc);drawScreen(st,'working',docs[docs.length-1],list.filter(e=>e.tool==='Bash').slice(-1)[0]);}).catch(()=>{});}
   else{p.hasBub=false;drawScreen(st,status,null,null);}}
  const files=new Set(s.agents.flatMap(a=>a.files)).size;
- document.getElementById('chips').innerHTML=`<span class="chip"><span class="d" style="background:#F97316"></span>يعملون الآن <b>${w}</b></span><span class="chip"><span class="d" style="background:#22C55E"></span>أنهوا <b>${d}</b></span><span class="chip">${ic('pen',13)} ملفات <b>${files}</b></span>`;
- drawBoard();drawTV();meetPoll();
+ {const ch=document.getElementById('chips'),html=`<button class="chip btn${wpop.style.display==='block'?' on':''}" id="wChip" onclick="toggleWorking(event)" title="من يعمل الآن"><span class="d" style="background:#F97316"></span>يعملون الآن <b>${w}</b></button><span class="chip"><span class="d" style="background:#22C55E"></span>أنهوا <b>${d}</b></span><span class="chip">${ic('pen',13)} ملفات <b>${files}</b></span>`;if(ch._h!==html){ch._h=html;ch.innerHTML=html;}}
+ drawBoard();drawTV();meetPoll();if(wpop.style.display==='block')drawWorking();
  fetch('/team',{cache:'no-store'}).then(r=>r.json()).then(t=>{applyTeam(t);if(sheetMode==='manage')manage();}).catch(()=>{});
  if(sheetMode==='mail')mail();else if(sheetMode==='team')team();else if(open){if(tabNow==='work')screen(open);else thread();}
 }
@@ -607,22 +1308,36 @@ const KIND_AR={task:'تغيير المهمة',replace:'تبديل الموظف'}
 let mgFocus=null;
 window.openManage=k=>{open=null;sheetMode='manage';mgFocus=k||null;head(ic('brief',20),'#18181B','إدارة العمل','مهام الفريق، آلية كل موظف، وكل العمل البرمجي الجاري');plainSheet();sheet.classList.add('wide');threadEl.dataset.h='';manage();
  if(k)setTimeout(()=>{const el=document.getElementById('mem_'+k);if(el){el.scrollIntoView({block:'center'});el.style.outline='2px solid #F97316';setTimeout(()=>el.style.outline='',1800);}},60);};
-function manage(){if(sheetMode!=='manage'||!TEAM)return;if(threadEl.querySelector('form'))return; // never redraw over an open form
+const flowChips=o=>`<div class="phases" style="margin:6px 0 2px">${orderFlow(o).map(({n,st})=>`<span class="ph ${st}">${st==='done'?ic('check',12):st==='now'?ic('loader',12):ic('clock',12)} ${esc(n)}</span>`).join('')}</div>`;
+window.showPlan=async id=>{let t='';try{const r=await fetch('/plan?id='+encodeURIComponent(id),{cache:'no-store'});t=r.ok?await r.text():'الخطة غير موجودة.';}catch(e){t='تعذّر فتح الخطة.';}
+ open=null;sheetMode='plan';head(ic('file',20),'#18181B','خطة الطلب '+id,'كتبها المخطط '+BY.architect.name);plainSheet();sheet.classList.add('wide');threadEl.innerHTML=`<pre dir="auto" style="white-space:pre-wrap;font-size:12.5px;line-height:1.6;margin:0">${esc(t)}</pre>`;};
+function manage(){if(sheetMode!=='manage'||!TEAM)return; // never redraw over an open form or a request being typed
+ const nt=threadEl.querySelector('#newOrder textarea');if(threadEl.querySelector('.slot form')||(nt&&(nt.value||document.activeElement===nt||document.activeElement===threadEl.querySelector('#newOrder select'))))return;
  const last={};for(const o of TEAM.orders)last[o.key]=o;
- const mem=STAFF.map(s=>{const m=TEAM.members[s.key]||{},p=people[s.key],st=p.status,o=last[s.key];
-  return `<div class="mem" id="mem_${s.key}"><div class="hd"><div class="av" style="background:#${s.shirt.toString(16).padStart(6,'0')}">${esc((m.name||s.name).split(' ').slice(-1)[0][0])}</div><div style="flex:1;min-width:0"><b>${esc(m.name)}</b> · <span style="color:var(--muted)">${esc(m.title)}</span></div>${stIc(st)}<span class="badge">${st==='working'?'يعمل الآن':st==='done'?'أنهى':'ينتظر'}</span></div>
+ const opts=STAFF.filter(s=>s.key!=='manager').map(s=>`<option value="${s.key}">${esc(s.name)} · ${esc(s.title)}</option>`).join('');
+ const newOrder=`<div class="mem" id="newOrder"><div class="hd">${ic('pen',15)}<b>طلب جديد</b></div><form onsubmit="return mgNew(event)"><textarea name="text" required placeholder="اكتب ما تريد…"></textarea>
+  <label>إلى</label><select name="key"><option value="manager" selected>${esc(BY.manager.title||'مدير التنفيذ')} (${esc(BY.manager.name)})</option>${opts}</select>
+  <div class="kv" style="color:var(--muted)">كل طلب يمر أولاً على المخطط ${esc(BY.architect.name)} لكتابة خطة التنفيذ، ثم يُسلَّم للموظف، ثم المختبر ${esc(BY.tester.name)}، ثم الحَكَم ${esc(BY.arbiter.name)}.</div>
+  <div class="btns"><button class="pri" type="submit">إرسال الطلب</button></div></form></div>`;
+ const mem=STAFF.map(s=>{const m=TEAM.members[s.key]||{},p=people[s.key],st=p.status,o=last[s.key],mg=s.key==='manager';
+  return `<div class="mem" id="mem_${s.key}"><div class="hd"><div class="av" style="background:#${s.shirt.toString(16).padStart(6,'0')}">${esc((m.name||s.name).split(' ').slice(-1)[0][0])}</div><div style="flex:1;min-width:0"><b>${esc(m.name)}</b> · <span style="color:var(--muted)">${esc(m.title)}</span>${mg?' <span class="badge">الجلسة الرئيسية</span>':''}</div>${stIc(st)}<span class="badge">${st==='working'?'يعمل الآن':st==='done'?'أنهى':'ينتظر'}</span></div>
   <div class="kv"><b>المهمة:</b> ${esc(m.task)}</div><div class="kv"><b>الآلية:</b> ${esc(m.method)}</div>
   ${o?`<div class="kv" style="color:var(--muted)">آخر طلب (${o.id}): ${KIND_AR[o.kind]} <span class="badge ${o.status}">${OST_AR[o.status]||o.status}</span>${o.note?' — '+esc(o.note):''}</div>`:''}
-  <div class="btns"><button onclick="mgForm('${s.key}','task')">${ic('pen',13)}تغيير المهمة</button><button onclick="mgForm('${s.key}','replace')">${ic('swap',13)}تبديل الموظف</button><button onclick="closeSheet();goTalk('${s.key}')">${ic('message',13)}كلّمه</button></div><div class="slot"></div></div>`;}).join('');
- const ords=[...TEAM.orders].reverse().slice(0,20).map(o=>`<div class="row"><span class="badge ${o.status}">${OST_AR[o.status]||o.status}</span><div class="grow"><b>${o.id}</b> · ${KIND_AR[o.kind]} · ${esc((TEAM.members[o.key]||{}).name||o.key)}<div class="sub">${esc(o.kind==='task'?o.after.task:`${o.before.name} ← ${o.after.name}، ${o.after.title}`)}</div>${o.note?`<div class="sub">${esc(o.note)}</div>`:''}</div><span class="sub">${tm(o.ts)}</span></div>`).join('')||'<div class="hintx">لا طلبات بعد.</div>';
- const ses=(TEAM.sessions||[]).map(x=>`<div class="row">${x.status==='working'?ic('keyboard',15,'#FB923C'):ic('clock',15,'#A1A1AA')}<div class="grow"><b>${esc(x.title)}</b>${x.main?' <span class="badge">الجلسة الرئيسية · مدير المشروع</span>':''}<div class="sub">${x.last?esc((VERB[x.last.verb]||'')+' '+x.last.text):esc(x.said||'')}</div></div><span class="sub">${x.status==='working'?'يعمل الآن':'آخر نشاط قبل '+x.idleMin+' د'}</span></div>`).join('')||'<div class="hintx">لا جلسات خلال آخر يومين.</div>';
+  <div class="btns">${mg?`<button class="pri" onclick="mgFocusNew()">${ic('pen',13)}طلب جديد</button>`:`<button onclick="mgForm('${s.key}','task')">${ic('pen',13)}تغيير المهمة</button>`}<button onclick="mgForm('${s.key}','replace')">${ic('swap',13)}تبديل الموظف</button><button onclick="closeSheet();goTalk('${s.key}')">${ic('message',13)}كلّمه</button></div><div class="slot"></div></div>`;}).join('');
+ const ords=[...TEAM.orders].reverse().slice(0,20).map(o=>`<div class="row"><span class="badge ${o.status}">${OST_AR[o.status]||o.status}</span><div class="grow"><b>${o.id}</b> · ${KIND_AR[o.kind]} · إلى ${esc((TEAM.members[o.key]||{}).name||o.key)}${o.stage||o.stageLive?` · <span style="color:var(--muted)">${esc(STAGE_AR[o.stageLive||o.stage]||'')}</span>`:''}${o.plan?` · <a href="#" onclick="showPlan('${esc(o.id)}');return false">الخطة</a>`:''}<div class="sub">${esc(o.kind==='task'?o.after.task:`${o.before.name} ← ${o.after.name}، ${o.after.title}`)}</div>${o.stage&&!['done','declined'].includes(o.status)?flowChips(o):''}${o.note?`<div class="sub">${esc(o.note)}</div>`:''}</div><span class="sub">${tm(o.ts)}</span></div>`).join('')||'<div class="hintx">لا طلبات بعد.</div>';
+ const ses=(TEAM.sessions||[]).map(x=>`<div class="row">${x.status==='working'?ic('keyboard',15,'#FB923C'):ic('clock',15,'#A1A1AA')}<div class="grow"><b>${esc(x.title)}</b>${x.main?' <span class="badge">الجلسة الرئيسية · '+esc(BY.manager.name+' '+(BY.manager.title||'مدير التنفيذ'))+'</span>':''}<div class="sub">${x.last?esc((VERB[x.last.verb]||'')+' '+x.last.text):esc(x.said||'')}</div></div><span class="sub">${x.status==='working'?'يعمل الآن':'آخر نشاط قبل '+x.idleMin+' د'}</span></div>`).join('')||'<div class="hintx">لا جلسات خلال آخر يومين.</div>';
  const html=`<div class="mg"><div class="intro">أي تغيير هنا يُحفظ فوراً عند الموظف، ويصل كطلب للجلسة الرئيسية التي تشغّل العمل باسم هذا الموظف فيظهر على مكتبه وشاشته. النشر على السيرفر الحي يبقى بموافقتك.</div>
-  <h3>${ic('users',15)}الفريق (${STAFF.length})</h3>${mem}<h3>${ic('notes',15)}طلباتك</h3>${ords}<h3>${ic('terminal',15)}كل العمل البرمجي الجاري (جلسات المشروع)</h3>${ses}</div>`;
+  ${newOrder}<h3>${ic('users',15)}الفريق (${STAFF.length})</h3>${mem}<h3>${ic('notes',15)}طلباتك</h3>${ords}<h3>${ic('terminal',15)}كل العمل البرمجي الجاري (جلسات المشروع)</h3>${ses}</div>`;
  if(threadEl.dataset.h!==html){threadEl.innerHTML=html;threadEl.dataset.h=html;}}
 window.mgForm=(k,kind)=>{const m=TEAM.members[k],box=document.querySelector('#mem_'+k+' .slot');if(!box)return;threadEl.querySelectorAll('.slot').forEach(x=>x.innerHTML='');
  box.innerHTML=kind==='task'?`<form onsubmit="return mgSave(event,'${k}','task')"><label>المهمة الجديدة</label><textarea name="text" required placeholder="اكتب ما تريد أن يعمل عليه ${esc(m.name)}…"></textarea><label>الآلية (اختياري، اتركها لتبقى كما هي)</label><textarea name="method" placeholder="${esc(m.method)}"></textarea><div class="btns"><button class="pri" type="submit">حفظ وإرسال</button><button type="button" onclick="mgCancel()">إلغاء</button></div></form>`
  :`<form onsubmit="return mgSave(event,'${k}','replace')"><label>اسم الموظف الجديد</label><input name="name" required value="" placeholder="${esc(m.name)}"><label>المسمى</label><input name="title" value="${esc(m.title)}"><label>الآلية التي يعمل بها</label><textarea name="method">${esc(m.method)}</textarea><label>مهمته</label><textarea name="task">${esc(m.task)}</textarea><div class="btns"><button class="pri" type="submit">تبديل وإرسال</button><button type="button" onclick="mgCancel()">إلغاء</button></div></form>`;
  box.querySelector('textarea,input').focus();};
+window.mgFocusNew=()=>{const t=document.querySelector('#newOrder textarea');if(t){t.scrollIntoView({block:'center'});t.focus();}};
+window.mgNew=async e=>{e.preventDefault();const f=new FormData(e.target),body={key:f.get('key')||'manager',kind:'task',text:f.get('text')};const btn=e.target.querySelector('.pri');btn.textContent='جارٍ الإرسال…';
+ try{const r=await fetch('/team/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;
+  const t=await (await fetch('/team',{cache:'no-store'})).json();e.target.reset();applyTeam(t);threadEl.dataset.h='';threadEl.innerHTML='';manage();wbHash='';drawBoard();}catch(err){btn.textContent='تعذّر الإرسال، أعد المحاولة';}
+ return false;};
 window.mgCancel=()=>{threadEl.querySelectorAll('.slot').forEach(x=>x.innerHTML='');threadEl.dataset.h='';manage();};
 window.mgSave=async(e,k,kind)=>{e.preventDefault();const f=new FormData(e.target),body={key:k,kind};for(const [a,b] of f.entries())body[a]=b;
  const btn=e.target.querySelector('.pri');btn.textContent='جارٍ الحفظ…';
@@ -638,36 +1353,26 @@ function mail(){const s=lastState;if(!s)return;const out=[];
   else if(r.key==='arbiter'){to='أصحاب الإصلاحات';body=`${rep.ready?ic('check',13,'#22C55E')+' جاهز.':ic('alert',13,'#D97706')+' ليس جاهزاً بعد.'} ${esc(rep.summary||'')}<ul>${(rep.verdicts||[]).map(v=>`<li>${v.real?ic('check',13,'#22C55E'):ic('xcircle',13,'#A1A1AA')} ${esc((BY[v.owner]||{}).name||v.owner)}: ${esc(String(v.real?v.fix:v.reason).slice(0,200))}</li>`).join('')}</ul>`;}
   else{to=BY.tester.name;body=`${r.fix?`أنهيت إصلاح ${r.fix}. `:'أنهيت التنفيذ. '}عدّلت ${(rep.files_changed||a.files).length} ملف.`+((rep.not_done||[]).length?`<br>${ic('alert',13,'#D97706')} لم يكتمل:<ul>${rep.not_done.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+((rep.contract_deviations||[]).length?`${ic('swap',13)} اختلافات عن العقد:<ul>${rep.contract_deviations.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'');}
   out.push({ts:a.lastTs,html:`<div class="msg"><div class="hd">${ic('mail',13)} من <b>${esc(st.name)}</b> إلى <b>${esc(to)}</b><span style="margin-inline-start:auto;direction:ltr">${tm(a.lastTs)}</span></div><div class="bd">${body}</div></div>`});}
+ // the manager's hand-offs, derived from the orders
+ const mgName=BY.manager.name,pl=BY.architect.name;
+ for(const o of (TEAM&&TEAM.orders)||[]){if(!o.stage)continue;const st=o.stageLive||o.stage,i=FLOW_STAGES.indexOf(st);const task=esc(String((o.after&&o.after.task)||'').slice(0,160));
+  if(i>=1||st==='done')out.push({ts:o.ts,html:`<div class="msg"><div class="hd">${ic('mail',13)} من <b>${esc(mgName)}</b> إلى <b>${esc(pl)}</b><span style="margin-inline-start:auto;direction:ltr">${tm(o.ts)}</span></div><div class="bd">الطلب ${esc(o.id)}: اكتب خطة التنفيذ. ${task}</div></div>`});
+  if(o.assignee&&BY[o.assignee]&&(i>=2||st==='done'))out.push({ts:o.updated||o.ts,html:`<div class="msg"><div class="hd">${ic('mail',13)} من <b>${esc(mgName)}</b> إلى <b>${esc(BY[o.assignee].name)}</b><span style="margin-inline-start:auto;direction:ltr">${tm(o.updated||o.ts)}</span></div><div class="bd">الطلب ${esc(o.id)}: نفّذ حسب خطة ${esc(pl)}${o.plan?` (<a href="#" onclick="showPlan('${esc(o.id)}');return false">الخطة</a>)`:''}.</div></div>`});}
  out.sort((x,y)=>String(y.ts).localeCompare(String(x.ts)));const html=out.length?out.map(o=>o.html).join(''):'<div class="hintx">لا رسائل بعد.</div>';if(threadEl.dataset.h!==html){threadEl.innerHTML=html;threadEl.dataset.h=html;}}
 // ---------- meeting room ----------
 const noteEl=document.getElementById('note'),NOTE1=noteEl.textContent;
 let meeting=false;const meet={messages:[],actions:[],busy:false,lastTs:null,tab:'mchat'};
 const MEET_ROOM=ROOMS.find(r=>r.name==='غرفة الاجتماعات');
 function inMeetRoom(){return roomOf(meData)===MEET_ROOM;}
-// walking routes (plan units): desk ↔ corridor (y=475) ↔ meeting chair
-function leaveDesk(s){const cx=s.desk.x;return s.row==='top'?[{x:cx,y:s.door.y-34}]:[{x:cx+95,y:s.seat.y},{x:cx+95,y:600},{x:cx,y:s.door.y+34}];}
-function enterDesk(s){return[...leaveDesk(s).reverse(),{x:s.seat.x,y:s.seat.y}];}
-function enterMeeting(i){const a=chairAng(i),side=Math.cos(a)>=-1e-6?1:-1,pts=[{x:MCX,y:BOT.y0+34}];
- if(Math.sin(a)>.3)pts.push({x:MCX+side*118,y:690},{x:MCX+side*118,y:MCY+Math.sin(a)*84});
- pts.push({x:MCX+Math.cos(a)*118,y:MCY+Math.sin(a)*84},chairSeat(i));return pts;}
-function leaveMeeting(i){return enterMeeting(i).slice(0,-1).reverse();}
-const hall=(xa,xb)=>[{x:xa,y:475},{x:xb,y:475}];
-function takeChair(s){const p=people[s.key];if(p.chair!=null)return true;const used=new Set(STAFF.map(x=>people[x.key].chair).filter(c=>c!=null));const c=CHAIR_ORDER.find(c=>!used.has(c));if(c==null)return false;p.chair=c;return true;}
-function sendTo(s,where){const p=people[s.key],m=p.mv;if(m.at==='walking'){m.next=where===m.dest?null:where;return;}if(m.at===where)return;
- if(where==='meeting'){if(!takeChair(s))return;m.path=[...leaveDesk(s),...hall(s.door.x,MCX),...enterMeeting(p.chair)];m.face=chairFace(p.chair);}
- else{m.path=[...leaveMeeting(p.chair),...hall(MCX,s.door.x),...enterDesk(s)];m.face=Math.PI;}
- m.at='walking';m.dest=where;}
-function arrived(s){const p=people[s.key],m=p.mv;m.at=m.dest;m.heading=m.face;if(m.at==='desk')p.chair=null;
- const n=m.next;m.next=null;if(n&&n!==m.at)sendTo(s,n);else if(m.at==='meeting'&&!meeting)sendTo(s,'desk');}
-function startMeeting(){meeting=true;for(const s of STAFF){const p=people[s.key];if(p.status!=='working')sendTo(s,'meeting');}
- if(view!=='follow')setView('follow');
- routeTo({x:MEETR.x1-30,y:640});meData.path.push({x:MEETR.x1-30,y:MCY});meData.then=()=>{meData.heading=-Math.PI/2;};
+// the manager always attends and chairs the meeting; members who are working join from their desks on the TV
+function startMeeting(){meeting=true;for(const s of STAFF){const p=people[s.key];if(p.status!=='working'||s.key==='manager')sendTo(s,'meeting');}
+ if(view!=='follow'&&!meData.seat)setView('follow');ownerGoSit();
  wbHash=tvHash='';drawBoard();drawTV();}
-window.endMeeting=()=>{meeting=false;for(const s of STAFF){const m=people[s.key].mv;if(m.at==='meeting'||m.dest==='meeting')sendTo(s,'desk');}
+window.endMeeting=()=>{meeting=false;for(const s of STAFF){const m=people[s.key].mv;if(goingTo(m)==='meeting')sendTo(s,'desk');}if(meData.seat)ownerStand();else if(meData.goingSit)cancelOwnerPlan();
  wbHash=tvHash='';drawBoard();drawTV();if(sheetMode==='meeting')closeSheet();};
-function meetSub(){const inRoom=STAFF.filter(s=>people[s.key].mv.at==='meeting').length,walking=STAFF.filter(s=>people[s.key].mv.dest==='meeting'&&people[s.key].mv.at==='walking').length,remote=STAFF.filter(s=>people[s.key].status==='working').length;
+function meetSub(){const inRoom=STAFF.filter(s=>people[s.key].mv.at==='meeting').length,walking=STAFF.filter(s=>goingTo(people[s.key].mv)==='meeting'&&people[s.key].mv.at!=='meeting').length,remote=STAFF.filter(s=>people[s.key].status==='working').length;
  return `${inRoom} في الغرفة${walking?` · ${walking} في الطريق`:''} · ${remote} عن بُعد من مكاتبهم`;}
-window.openMeeting=t=>{if(!meeting)startMeeting();open=null;sheetMode='meeting';head('<img src="/mark.svg" alt="">','#fff',(CFG.meetingTitle||'اجتماع الفريق'),meetSub());
+window.openMeeting=t=>{if(!meeting)startMeeting();else if(inMeetRoom()&&!meData.seat)ownerGoSit();open=null;sheetMode='meeting';head('<img src="/mark.svg" alt="">','#fff',(CFG.meetingTitle||'اجتماع الفريق'),meetSub());
  sheet.classList.remove('wide');document.getElementById('seg').style.display='none';document.getElementById('mseg').style.display='';document.getElementById('mEnd').style.display='';
  threadEl.style.padding='';scr.built=null;sheet.classList.add('open');mtab(t||meet.tab);};
 window.mtab=t=>{meet.tab=t;for(const k of['mchat','mboard','mtasks'])document.getElementById('m_'+k).classList.toggle('on',k===t);
@@ -680,10 +1385,10 @@ function meetingChat(){let html=meet.messages.length?meet.messages.map(m=>{
   return `<div class="b ${m.from==='user'?'user':'system'}">${esc(m.text)}<time>${tm(m.ts)}</time></div>`;}).join('')
   :'<div class="hintx">اسأل الفريق كله: أين وصل العمل؟ ما الذي يقلقكم؟ أي تغيير تطلبه يُسجَّل لجولة الإصلاح.</div>';
  if(meet.busy)html+='<div class="b agent">الفريق يتشاور…</div>';return html;}
-function meetingBoard(){const P=project(lastState);
- const ph=PH_NAMES.map(([k,n])=>{const st=P.ph[k];return `<span class="ph ${st}">${st==='done'?ic('check',13):st==='now'?ic('loader',13):ic('clock',13)} ${n}</span>`;}).join('');
+function meetingBoard(){const P=project(lastState),AO=activeOrder();
+ const ph=orderFlow(AO).map(({n,st})=>{return `<span class="ph ${st}">${st==='done'?ic('check',13):st==='now'?ic('loader',13):ic('clock',13)} ${n}</span>`;}).join('');
  const mem=STAFF.map(s=>{const p=people[s.key];return `<div class="msg"><div class="hd"><b>${s.name}</b> · ${s.title}<span style="margin-inline-start:auto">${stIc(p.status)} ${stWord(p.status)}${p.mv.at==='meeting'?' · في الاجتماع':p.mv.at==='walking'?' · في الطريق':''}</span></div></div>`;}).join('');
- return `<div class="phases">${ph}</div><div class="msg"><div class="hd">${ic('alert',13)} <b>الجولة ${P.round}</b> · مشكلات مفتوحة ${P.issues} · الحكم: ${P.verdict} · العقد ${P.contract?'مكتوب':'لم يُكتب'}</div></div>${mem}`;}
+ return `<div class="phases">${ph}</div><div class="msg"><div class="hd">${ic('notes',13)} ${AO?`<b>الطلب ${AO.id}</b> · ${esc(STAGE_AR[AO.stageLive||AO.stage]||'')} · ${esc(String((AO.after&&AO.after.task)||'').slice(0,80))}`:'لا طلبات مفتوحة'}</div></div><div class="msg"><div class="hd">${ic('alert',13)} <b>الجولة ${P.round}</b> · مشكلات مفتوحة ${P.issues} · الحكم: ${P.verdict} · العقد ${P.contract?'مكتوب':'لم يُكتب'}</div></div>${mem}`;}
 function meetingTasks(){const acts=meet.actions,openN=acts.filter(a=>a.status==='open').length,mins=[...meet.messages].reverse().find(m=>m.kind==='minutes');
  return `<div class="msg"><div class="hd">${ic('notes',13)} <b>طلباتك المسجلة لجولة الإصلاح</b><span style="margin-inline-start:auto">${openN} مفتوح</span></div>${acts.length?`<ul class="acts">${acts.map(a=>`<li dir="auto" class="${a.status==='open'?'':'closed'}">${esc(a.text)}</li>`).join('')}</ul>`:'<div class="bd hintx">لا طلبات بعد. أي تغيير تطلبه في النقاش يظهر هنا.</div>'}</div>
  <div class="msg"><div class="hd">${ic('pen',13)} <b>محضر الاجتماع</b>${mins?`<span style="margin-inline-start:auto;direction:ltr">${tm(mins.ts)}</span>`:''}</div><div class="bd">${mins?esc(mins.text):'لم يُكتب بعد.'}</div></div>
@@ -736,14 +1441,15 @@ async function screen(k){if(!k||tabNow!=='work'||sheetMode)return;let data;try{d
 
 // magnetic dock
 const dock=document.getElementById('dock');
-dock.addEventListener('mousemove',e=>{for(const b of dock.querySelectorAll('button')){const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),k=Math.max(0,1-d/120);b.style.width=b.style.height=(46+16*k)+'px';}});
+if(!reduced)dock.addEventListener('mousemove',e=>{for(const b of dock.querySelectorAll('button')){const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),k=Math.max(0,1-d/120);b.style.width=b.style.height=(46+16*k)+'px';}});
 dock.addEventListener('mouseleave',()=>{for(const b of dock.querySelectorAll('button'))b.style.width=b.style.height='46px';});
 
 renderer.domElement.tabIndex=0;
-const redrawAll=()=>{wbHash=tvHash='';for(const s of STAFF)s.scr.hash='';signDraws.forEach(f=>f());window.__inlay();drawBoard();drawTV();};
+const redrawAll=()=>{wbHash=tvHash='';for(const s of STAFF)s.scr.hash='';signDraws.forEach(f=>f());window.__inlay();window.__namecard();drawBoard();drawTV();};
 document.fonts.ready.then(redrawAll);
 Promise.all([LOGO,MARK,LOGOW].map(i=>i.decode().catch(()=>{}))).then(redrawAll);
 poll();setInterval(poll,2000);requestAnimationFrame(frame);
+loadModels();loadAvatars();
 </script>
 </body>
 </html>

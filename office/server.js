@@ -155,6 +155,7 @@ function readRun(dir) {
     let meta = {};
     try { meta = JSON.parse(fs.readFileSync(path.join(dir, `agent-${m[1]}.meta.json`), 'utf8')); } catch {}
     const c = readAgent(path.join(dir, n));
+    let ageMs = 0; try { ageMs = Date.now() - fs.statSync(path.join(dir, n)).mtimeMs; } catch {}
     const types = journal[m[1]] || [];
     const failed = types.includes('failed') && !c.report;
     const finished = types.some((t) => t !== 'started') || !!c.report;
@@ -163,6 +164,7 @@ function readRun(dir) {
       label: meta.description || m[1],
       phase: meta.workflowPhase || '',
       status: failed ? 'failed' : finished ? 'done' : 'working',
+      ageMs,
       idleMs: c.lastTs ? Date.now() - Date.parse(c.lastTs) : 0,
       firstTs: c.firstTs,
       lastTs: c.lastTs,
@@ -196,7 +198,11 @@ function state() {
       if (!prev || newest || a.status === 'done' || prev.status !== 'done') byLabel.set(a.label, a);
     }
   }
-  const agents = [...byLabel.values()].filter((a) => !(a.status === 'working' && a.run !== DIR));
+  // An unfinished agent is "working" while its transcript keeps changing, in ANY run (several workflows can
+  // run at once). One silent for LIVE_MS was stopped or killed: shown as not working, or dropped if a newer copy exists.
+  const LIVE_MS = 20 * 60e3;
+  for (const a of byLabel.values()) if (a.status === 'working' && a.ageMs > LIVE_MS) a.status = 'failed';
+  const agents = [...byLabel.values()].filter((a) => !(a.status === 'failed' && a.run !== DIR && !a.report));
   agents.sort((a, b) => String(a.firstTs).localeCompare(String(b.firstTs)));
   let contract = null;
   try { const s = fs.statSync(CONTRACT); contract = { size: s.size, mtime: s.mtime }; } catch {}
@@ -214,10 +220,22 @@ function chatAll() {
 function chatAdd(m) { fs.appendFileSync(CHAT, JSON.stringify({ ts: new Date().toISOString(), ...m }) + '\n'); }
 function roleKey(label) {
   if (label === 'architect') return 'architect';
+  if (label === 'manager' || /^manager:/.test(label)) return 'manager';
   let m = /^build:(.+)$/.exec(label) || /^fix:([^:]+):/.exec(label) || /^task:([^:]+):/.exec(label); if (m) return m[1];
   m = /^(tester|arbiter):/.exec(label); return m ? m[1] : label;
 }
 function agentBrief(key) {
+  if (key === 'manager') {
+    const lines = mainEvents().slice(-30).map((e) => e.kind === 'say' ? `said: ${e.text}` : `${e.verb}: ${e.text}`);
+    const t = teamAll();
+    lines.push('--- latest orders ---');
+    for (const o of t.orders.slice(-15)) lines.push(`${o.id} to=${o.key} assignee=${o.assignee || '-'} stage=${o.stage || '-'} status=${o.status} note=${o.note || ''} :: ${short((o.after && o.after.task) || '', 160)}`);
+    const acts = actionsAll().filter((a) => a.status === 'open');
+    if (acts.length) lines.push('--- open meeting actions ---', ...acts.map((a) => '- ' + a.text));
+    let contract = '';
+    try { contract = fs.readFileSync(CONTRACT, 'utf8').slice(0, 4000); } catch {}
+    return { started: true, log: lines.join('\n').slice(-14000), contract };
+  }
   const s = state();
   const mine = s.agents.filter((a) => roleKey(a.label) === key);
   const lines = [];
@@ -234,6 +252,16 @@ function agentBrief(key) {
 // The main session may add a fuller answer afterwards through /chat/reply.
 const VERB_AR = { read: 'أقرأ', write: 'أكتب', edit: 'أعدّل', run: 'أشغّل', search: 'أبحث عن', report: 'أكتب تقريري', tools: 'أجهّز أدواتي', skill: 'أستخدم مهارة', delegate: 'أكلّف مساعداً', other: 'أستخدم' };
 function quickReply(key) {
+  if (key === 'manager') {
+    const m = sessions().find((x) => x.main), t = teamAll();
+    const open = t.orders.filter((o) => !['done', 'declined'].includes(o.status));
+    const T = t.members, nm = (k) => (T[k] && T[k].name) || '';
+    const lines = [`أهلاً، أنا ${nm('manager')}، ${(T.manager && T.manager.title) || 'مدير التنفيذ'}.`];
+    if (m && m.last) lines.push(`آخر ما أعمل عليه: ${VERB_AR[m.last.verb] || ''} ${m.last.text}`.trimEnd() + '.');
+    lines.push(open.length ? `لدينا ${open.length} طلب مفتوح، وأحدثها ${open[open.length - 1].id} في مرحلة: ${STAGE_AR[stageOf(open[open.length - 1])] || 'الاستلام'}.` : 'لا طلبات مفتوحة الآن.');
+    lines.push(`كل طلب يمر أولاً على المخطط ${nm('architect')} ليكتب خطة التنفيذ، ثم الموظف، ثم المختبر ${nm('tester')}، ثم الحَكَم ${nm('arbiter')}.`);
+    return lines.join('\n');
+  }
   const name = String(TITLES[key] || key).split('،')[0];
   const mine = state().agents.filter((a) => roleKey(a.label) === key);
   const a = mine[mine.length - 1];
@@ -262,7 +290,18 @@ const CLEAN_ENV = { HOME: process.env.HOME, USER: process.env.USER, PATH: proces
 function reply(key, question) {
   const b = agentBrief(key);
   const thread = chatAll().filter((m) => m.key === key).slice(-10).map((m) => `${m.from === 'user' ? 'Owner' : 'You'}: ${m.text}`).join('\n');
-  const prompt = `You are ${TITLES[key] || key}, a member of ${TEAM_NAME}, chatting with the owner inside the virtual office.
+  const T = teamAll().members, nm = (k, d) => (T[k] && T[k].name) || d;
+  const prompt = key === 'manager' ? `You are ${TITLES.manager}, the Executive Manager and team lead of ${TEAM_NAME}, chatting with the owner inside the virtual office.
+Answer in ${LANG}, first person, short and concrete (max ~120 words), friendly and professional.
+${RULES}
+The flow of every request: the owner gives it to you, then ${nm('architect', 'the Planner')} the Planner writes the execution plan, then the right member executes it, then ${nm('tester', 'the tester')} tests, then ${nm('arbiter', 'the judge')} rules.
+Base every claim ONLY on your log and the orders below. You CAN take new requests: when the owner asks for something new, confirm it is registered as a new order that goes first to the Planner for the plan, and end your answer with exactly one line: ORDER: <the request in one English sentence>. Otherwise do not write that line.
+--- YOUR LOG (main session, latest last) and ORDERS ---
+${b.log}
+--- CHAT SO FAR ---
+${thread}
+Owner: ${question}
+You:` : `You are ${TITLES[key] || key}, a member of ${TEAM_NAME}, chatting with the owner inside the virtual office.
 Answer in ${LANG}, first person, short and concrete (max ~120 words), friendly and professional.
 ${RULES}
 Base every claim ONLY on your work log and the contract below; if you have not started, say you are waiting for your turn and what you will do.
@@ -276,10 +315,15 @@ ${thread}
 Owner: ${question}
 You:`;
   execFile('claude', ['-p', '--model', CHAT_MODEL, '--tools', '', '--no-session-persistence', '--output-format', 'text'], { timeout: 120000, maxBuffer: 1 << 20, cwd: DATA, env: CLEAN_ENV }, (err, stdout, stderr) => {
-    const out = String(stdout || '').trim();
+    let out = String(stdout || '').trim();
     if (err || !out || /Failed to authenticate|OAuth/i.test(out + stderr)) {
       chatAdd({ key, from: 'agent', text: quickReply(key) });
     } else {
+      if (key === 'manager') {
+        const m = /^\s*ORDER:\s*(.+)$/m.exec(out);
+        out = out.replace(/^\s*ORDER:.*$/gm, '').trim();
+        if (m) { try { createOrder({ key: 'manager', kind: 'task', text: m[1] }); } catch {} }
+      }
       chatAdd({ key, from: 'agent', text: out });
     }
   }).stdin.end(prompt);
@@ -302,7 +346,12 @@ function actionsAdd(list) {
 function teamDigest() {
   const s = state();
   const out = [];
-  for (const key of Object.keys(TITLES)) {
+  {
+    const m = sessions().find((x) => x.main), t = teamAll();
+    const ords = t.orders.filter((o) => !['done', 'declined'].includes(o.status)).slice(-8).map((o) => `${o.id} to=${o.key} assignee=${o.assignee || '-'} stage=${stageOf(o)} :: ${short((o.after && o.after.task) || '', 120)}`).join(' | ');
+    out.push(`## manager — ${TITLES.manager}\nstatus=${m ? m.status : 'idle'}; last: ${m && m.last ? m.last.verb + ': ' + m.last.text : '-'}\nopen orders: ${ords || 'none'}`);
+  }
+  for (const key of ORDER.filter((k) => k !== 'manager' && TITLES[k])) {
     const mine = s.agents.filter((a) => roleKey(a.label) === key);
     const a = mine[mine.length - 1];
     const st = !a || a.status === 'failed' ? 'waiting' : a.status;
@@ -332,8 +381,8 @@ function meetingAsk(question) {
 Team members (key — who):\n${Object.entries(TITLES).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 Rules: answer in ${LANG}, first person per speaker, short and concrete (each reply max ~70 words).
 ${RULES}
-Only the 1 to 4 members the question concerns speak, most relevant first. Base every claim ONLY on the team state below; a member who has not started says so.
-Members cannot change their running task mid-way: if the owner asks for a change or a new requirement, the most relevant member confirms it is recorded for the next fix round, and you add it to action_items as one clear instruction in English.
+The manager (key "manager", the Executive Manager) chairs the meeting and ALWAYS replies first (max ~60 words): he summarises, says who handles it and in which order (the Planner first writes the plan, then the member, then the tester, then the judge). Then only the 1 to 3 members the question concerns speak, most relevant first. Base every claim ONLY on the team state below; a member who has not started says so.
+Members cannot change their running task mid-way: if the owner asks for a change or a new requirement, the manager confirms it is registered and goes first to the Planner for the plan, and you add it to action_items as one clear instruction in English.
 Return ONLY JSON: {"replies":[{"key":"<member key>","text":"<reply in ${LANG}>"}],"action_items":["..."]}
 --- TEAM STATE ---
 ${teamDigest().slice(0, 16000)}
@@ -345,6 +394,7 @@ Owner: ${question}`;
   runClaude(prompt, (out) => {
     const j = parseJson(out);
     if (j && Array.isArray(j.replies) && j.replies.length) {
+      j.replies.sort((a, b) => (b.key === 'manager') - (a.key === 'manager'));
       for (const r of j.replies.slice(0, 4)) if (TITLES[r.key] && r.text) meetAdd({ from: 'agent', agent: r.key, text: String(r.text).slice(0, 1200) });
       if (Array.isArray(j.action_items) && j.action_items.length) {
         actionsAdd(j.action_items);
@@ -353,8 +403,9 @@ Owner: ${question}`;
     } else {
       // no CLI: each member who has started gives the status from his own work log
       const s = state();
-      const keys = Object.keys(TITLES).filter((k) => s.agents.some((a) => roleKey(a.label) === k && a.status !== 'failed'));
-      for (const k of keys.slice(0, 4)) meetAdd({ from: 'agent', agent: k, text: quickReply(k).replace(/\n?سأرسل لك رداً أوفى على سؤالك بعد قليل\.$/, '') });
+      meetAdd({ from: 'agent', agent: 'manager', text: quickReply('manager') });
+      const keys = ORDER.filter((k) => k !== 'manager' && s.agents.some((a) => roleKey(a.label) === k && a.status !== 'failed'));
+      for (const k of keys.slice(0, 3)) meetAdd({ from: 'agent', agent: k, text: quickReply(k).replace(/\n?سأرسل لك رداً أوفى على سؤالك بعد قليل\.$/, '') });
     }
     meetingBusy = false;
   });
@@ -364,7 +415,7 @@ function meetingMinutes() {
   const thread = meetAll().filter((m) => m.kind !== 'minutes').slice(-60)
     .map((m) => (m.from === 'user' ? 'المالك' : m.from === 'agent' ? (String(TITLES[m.agent] || m.agent).split('،')[0]) : 'ملاحظة') + ': ' + m.text).join('\n');
   const prompt = `Write the minutes of this meeting of ${TEAM_NAME} in ${LANG}, plain text (no markdown headings, no emojis), at most 180 words:
-1) what was discussed, 2) decisions, 3) open requests from the owner with the member responsible.
+1) what was discussed, 2) decisions, 3) open requests from the owner; the Executive Manager owns every follow-up and names the member who executes it (after the Planner's plan).
 ${RULES}
 Open action items already recorded: ${JSON.stringify(actionsAll().filter((a) => a.status === 'open').map((a) => a.text))}
 --- MEETING ---
@@ -399,20 +450,28 @@ function meetingRoute(req, res) {
 // (new name, title, method). Every change is also queued as an order for the main session,
 // which runs the work through that member (agents labelled task:<key>:<order id>) so it shows at his desk.
 const TEAM = path.join(DATA, 'team.json');
-// The three core roles always exist; builders come from office.config.json "members"
+// The four core roles always exist; builders come from office.config.json "members"
 // (or team.json once the owner edits the team). At most 5 builders get a desk.
 const CORE_TEAM = {
-  architect: { name: 'Architect', title: 'Architect', method: 'Reads the request and the code, writes the shared contract (data, interfaces, who owns which file) before anyone builds', task: 'Write the contract' },
+  manager: { name: 'Manager', title: 'Executive Manager', method: 'Takes every request from the owner, sends it first to the Planner for an execution plan, hands the plan to the right member, then follows it through testing and the judge', task: 'Lead the team and route every request' },
+  architect: { name: 'Planner', title: 'Planner', method: 'Reads the request and the code, writes an ordered execution plan (steps, files, tests, who builds it) and hands it to the Executive Manager', task: 'Plan every request' },
   tester: { name: 'Tester', title: 'Tester', method: 'Reads everyone\'s work, runs the tests on staging only, files every issue with a severity and an owner', task: 'Test what was built' },
   arbiter: { name: 'Judge', title: 'Judge', method: 'Reads the builders\' reports and the test report, rules whether the work is ready, sends real fixes back for another round', task: 'Rule on readiness' },
 };
 const DEFAULT_TEAM = { ...(CFG.members || {}) };
 for (const k of Object.keys(CORE_TEAM)) DEFAULT_TEAM[k] = { ...CORE_TEAM[k], ...(DEFAULT_TEAM[k] || {}) };
+let ORDER = ['manager', 'architect', 'tester', 'arbiter'];
 function teamAll() {
   let t = {};
   try { t = JSON.parse(fs.readFileSync(TEAM, 'utf8')); } catch {}
   t.members = t.members || {};
   for (const k of Object.keys(DEFAULT_TEAM)) t.members[k] = { ...DEFAULT_TEAM[k], ...(t.members[k] || {}) };
+  // fixed order: manager, planner, the builders (at most 5 get a desk), tester, judge
+  ORDER = ['manager', 'architect', ...Object.keys(t.members).filter((k) => !CORE_TEAM[k]), 'tester', 'arbiter'];
+  const ordered = {};
+  for (const k of ORDER) if (t.members[k]) ordered[k] = t.members[k];
+  for (const k of Object.keys(t.members)) if (!ordered[k]) ordered[k] = t.members[k];
+  t.members = ordered;
   t.orders = t.orders || [];
   return t;
 }
@@ -464,10 +523,98 @@ function sessions() {
   }
   return out.sort((a, b) => a.idleMin - b.idleMin);
 }
+// The main session (the Executive Manager): its latest tool calls, parsed from a tail read and cached by mtime.
+const mainCache = { file: '', mtime: 0, rich: [], events: [] };
+function mainFile() {
+  try {
+    const n = fs.readdirSync(PROJ).filter((x) => x.endsWith('.jsonl') && x.startsWith(MAIN_ID))
+      .map((x) => ({ x, t: fs.statSync(path.join(PROJ, x)).mtimeMs })).sort((a, b) => b.t - a.t)[0];
+    return n ? path.join(PROJ, n.x) : '';
+  } catch { return ''; }
+}
+function mainParse() {
+  const f = mainFile();
+  if (!f) return mainCache;
+  let st; try { st = fs.statSync(f); } catch { return mainCache; }
+  if (mainCache.file === f && mainCache.mtime === st.mtimeMs) return mainCache;
+  const rich = [], events = [], byId = new Map();
+  for (const l of readTail(f, st.size, 1.5 * 1024 * 1024)) {
+    let d; try { d = JSON.parse(l); } catch { continue; }
+    const content = (d.message && d.message.content) || [];
+    if (!Array.isArray(content)) continue;
+    if (d.type === 'user') {
+      for (const b of content) {
+        if (b.type !== 'tool_result') continue;
+        const r = byId.get(b.tool_use_id); if (!r) continue;
+        const txt = typeof b.content === 'string' ? b.content : (Array.isArray(b.content) ? b.content.map((x) => x.text || '').join('\n') : '');
+        r.result = txt.slice(0, 9000); r.error = !!b.is_error;
+      }
+      continue;
+    }
+    if (d.type !== 'assistant') continue;
+    for (const b of content) {
+      if (b.type === 'text' && b.text && b.text.trim()) events.push({ ts: d.timestamp, kind: 'say', text: short(b.text, 400) });
+      if (b.type !== 'tool_use' || /^mcp__ccd_turn|^mcp__ccd_session/.test(b.name)) continue;
+      const i = b.input || {};
+      const r = { id: b.id, ts: d.timestamp, tool: b.name, file: i.file_path || i.path || '', pattern: i.pattern || '', cmd: i.command || '', desc: i.description || '' };
+      if (b.name === 'Edit') { r.old = String(i.old_string || '').slice(0, 5000); r.new = String(i.new_string || '').slice(0, 5000); }
+      if (b.name === 'Write') r.content = String(i.content || '').slice(0, 12000);
+      rich.push(r); byId.set(b.id, r);
+      events.push({ ts: d.timestamp, kind: 'act', tool: b.name, ...describe(b.name, i) });
+    }
+  }
+  Object.assign(mainCache, { file: f, mtime: st.mtimeMs, rich: rich.slice(-40), events: events.slice(-120) });
+  return mainCache;
+}
+const mainEvents = () => mainParse().events;
+
+// Orders: owner → manager → planner → member → tester → arbiter.
+const STAGES = ['manager', 'planner', 'member', 'tester', 'arbiter', 'done'];
+const STAGE_AR = { manager: 'عند مدير التنفيذ', planner: 'المخطط يكتب الخطة', member: 'عند الموظف', tester: 'عند المختبر', arbiter: 'عند القاضي', done: 'انتهى' };
+function stageOf(o, agents) {
+  if (agents) {
+    const live = agents.filter((a) => a.status === 'working' && new RegExp('^task:[^:]+:' + o.id + '$').test(a.label));
+    if (live.length) {
+      const k = roleKey(live[live.length - 1].label);
+      return k === 'architect' ? 'planner' : k === 'tester' ? 'tester' : k === 'arbiter' ? 'arbiter' : k === 'manager' ? 'manager' : 'member';
+    }
+  }
+  if (o.stage) return o.stage;
+  return o.status === 'done' ? 'done' : o.key === 'manager' ? 'manager' : 'planner';
+}
+function createOrder(m) {
+  const t = teamAll();
+  const clip = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const key = String(m.key || ''), kind = m.kind === 'replace' ? 'replace' : 'task';
+  const mem = t.members[key];
+  if (!mem) return { error: 'unknown member', code: 400 };
+  const before = { ...mem };
+  if (kind === 'task') {
+    const text = clip(m.text, 1500);
+    if (!text) return { error: 'empty', code: 400 };
+    mem.task = text;
+    if (clip(m.method, 600)) mem.method = clip(m.method, 600);
+  } else {
+    for (const f of ['name', 'title', 'method', 'task']) { const v = clip(m[f], f === 'name' ? 40 : f === 'title' ? 80 : 1500); if (v) mem[f] = v; }
+  }
+  mem.since = new Date().toISOString();
+  const id = 'o' + (t.orders.reduce((x, o) => Math.max(x, +String(o.id).slice(1) || 0), 0) + 1);
+  const assignee = key === 'manager' ? null : key;
+  const stage = key === 'manager' ? 'manager' : 'planner';
+  t.orders.push({ id, ts: mem.since, kind, key, before: { name: before.name, title: before.title, task: before.task }, after: { name: mem.name, title: mem.title, task: mem.task, method: mem.method }, status: 'new', note: '',
+    assignee, stage, flow: ['manager', 'architect', assignee, 'tester', 'arbiter'], plan: '' });
+  teamSave(t);
+  return { ok: true, id, stage };
+}
 function teamRoute(req, res) {
   const u = new URL(req.url, 'http://x');
   const json = (o, code = 200) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
-  if (req.method === 'GET') { const t = teamAll(); return json({ config: { title: CFG.title || '', product: CFG.product || '', meetingTitle: CFG.meetingTitle || '' }, members: t.members, orders: t.orders.slice(-60), sessions: sessions() }); }
+  if (req.method === 'GET') {
+    const t = teamAll(), ss = sessions(), ag = state().agents;
+    const m = ss.find((x) => x.main) || null;
+    return json(redact({ config: { title: CFG.title || '', product: CFG.product || '', meetingTitle: CFG.meetingTitle || '' }, members: t.members, orders: t.orders.slice(-60).map((o) => ({ ...o, stageLive: stageOf(o, ag) })), sessions: ss,
+      main: m && { id: m.id, title: m.title, status: m.status, idleMin: m.idleMin, lastTs: m.lastTs, last: m.last, said: m.said } }));
+  }
   let body = '';
   req.on('data', (c) => { body += c; if (body.length > 20000) req.destroy(); });
   req.on('end', () => {
@@ -475,35 +622,45 @@ function teamRoute(req, res) {
     const t = teamAll();
     const clip = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
     if (u.pathname === '/team/order') {
-      const key = String(m.key || ''), kind = m.kind === 'replace' ? 'replace' : 'task';
-      const mem = t.members[key];
-      if (!mem) return json({ error: 'unknown member' }, 400);
-      const before = { ...mem };
-      if (kind === 'task') {
-        const text = clip(m.text, 1500);
-        if (!text) return json({ error: 'empty' }, 400);
-        mem.task = text;
-        if (clip(m.method, 600)) mem.method = clip(m.method, 600);
-      } else {
-        for (const f of ['name', 'title', 'method', 'task']) { const v = clip(m[f], f === 'name' ? 40 : f === 'title' ? 80 : 1500); if (v) mem[f] = v; }
-      }
-      mem.since = new Date().toISOString();
-      const id = 'o' + (t.orders.reduce((x, o) => Math.max(x, +String(o.id).slice(1) || 0), 0) + 1);
-      t.orders.push({ id, ts: mem.since, kind, key, before: { name: before.name, title: before.title, task: before.task }, after: { name: mem.name, title: mem.title, task: mem.task, method: mem.method }, status: 'new', note: '' });
-      teamSave(t);
-      return json({ ok: true, id });
+      const r = createOrder(m);
+      return r.error ? json({ error: r.error }, r.code) : json(r);
     }
     if (u.pathname === '/team/order-status') { // written by the main session
       const o = t.orders.find((x) => x.id === m.id);
       if (!o) return json({ error: 'unknown order' }, 404);
       if (['new', 'accepted', 'working', 'done', 'declined'].includes(m.status)) o.status = m.status;
       if (m.note !== undefined) o.note = clip(m.note, 600);
+      if (STAGES.includes(m.stage)) o.stage = m.stage;
+      if (m.assignee !== undefined && t.members[m.assignee] && m.assignee !== 'manager') { o.assignee = m.assignee; o.flow = ['manager', 'architect', m.assignee, 'tester', 'arbiter']; }
+      if (m.plan !== undefined && typeof m.plan === 'string') o.plan = clip(m.plan, 300);
       o.updated = new Date().toISOString();
       teamSave(t);
       return json({ ok: true });
     }
     json({ error: 'not found' }, 404);
   });
+}
+
+// Security: the office shows real work logs, so hide what would help someone reach the servers:
+// ssh/scp/sftp command lines, IP addresses (also cut-off ones like "root@14"), private key paths and secret values.
+const REDACT = [
+  [/\b(ssh|scp|sftp|sshpass)\s[^\n]*/g, '$1 [hidden]'],
+  [/\b\d{1,3}(?:\.\d{1,3}){3}\b/g, '[hidden]'],
+  [/\b[\w.-]+@\d[\d.]*/g, '[hidden]'],
+  [/\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '[hidden]'], // user@host.name and e-mail addresses
+  [/\b[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){3,7}\b/gi, (m) => (/[0-9a-f]{2}/i.test(m) && (m.match(/:/g) || []).length >= 3 ? '[hidden]' : m)],
+  [/(?:~|\$HOME|\/[\w.@-]+)*\/\.ssh(?:\/[\w.@-]*)*/g, '[hidden]'],
+  [/(^|\s)-i\s+(?!\[hidden\])\S+/g, '$1-i [hidden]'],
+  [/[\w.\/~-]*\b(?:id_(?:rsa|ed25519|ecdsa|dsa)|[\w-]*deploy[\w-]*key)\b[\w.]*/g, '[hidden]'],
+  [/[\w.\/~-]+\.(?:pem|ppk|key)\b/g, '[hidden]'],
+  [/\b([A-Z0-9_]*(?:PASS|PASSWORD|SECRET|TOKEN|API_KEY|PRIVATE_KEY)[A-Z0-9_]*)\s*([=:])\s*(?!\[hidden\])[^\s'"]+/g, '$1$2[hidden]'],
+];
+function redactText(v) { let s = String(v); for (const [re, to] of REDACT) s = s.replace(re, to); return s; }
+function redact(o) {
+  if (typeof o === 'string') return redactText(o);
+  if (Array.isArray(o)) return o.map(redact);
+  if (o && typeof o === 'object') { const r = {}; for (const [k, v] of Object.entries(o)) r[k] = redact(v); return r; }
+  return o;
 }
 
 http.createServer((req, res) => {
@@ -530,6 +687,10 @@ http.createServer((req, res) => {
   if (req.url.startsWith('/screen')) {
     // the real screen of one employee: latest tool calls with their actual contents
     const key = new URL(req.url, 'http://x').searchParams.get('key');
+    if (key === 'manager') {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      return res.end(JSON.stringify(redact(mainParse().rich.map((r) => ({ ...r, shift: 'main' })))));
+    }
     state();
     const out = [];
     for (const n of Object.keys(cache)) {
@@ -539,11 +700,17 @@ http.createServer((req, res) => {
     }
     out.sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify(out.slice(-40)));
+    return res.end(JSON.stringify(redact(out.slice(-40))));
+  }
+  if (req.url.startsWith('/plan')) {
+    const id = new URL(req.url, 'http://x').searchParams.get('id') || '';
+    const ok = /^o\d{1,5}$/.test(id) && fs.existsSync(path.join(DATA, 'PLAN-' + id + '.md'));
+    res.writeHead(ok ? 200 : 404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(ok ? fs.readFileSync(path.join(DATA, 'PLAN-' + id + '.md'), 'utf8') : 'not found');
   }
   if (req.url.startsWith('/state')) {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify(state()));
+    return res.end(JSON.stringify(redact(state())));
   }
   if (req.url.startsWith('/contract')) {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
